@@ -208,15 +208,19 @@ def test_command_policy_narrow_allowances():
     # date は exact 形のみ。
     date_lines = [line for line in allowed_lines if line.startswith("date")]
     assert date_lines == [DATE_EXACT_FORM]
-    # pytest は repo-relative target 付きの 2 行のみ。target 省略形・任意 uv run・git・書込みは許可行に無い。
+    # pytest は repo-relative target 付きの 2 行のみ。任意 uv run・git mutation・書込みは許可行に無い。
     pytest_lines = [line for line in allowed_lines if "pytest" in line]
     assert pytest_lines == [
         "uv run --locked pytest <repo-relative target> [pytest args]",
         "uv run pytest <repo-relative target> [pytest args]",
     ]
+    assert [line for line in allowed_lines if line.startswith("git")] == ["git diff --check"]
+    assert [line for line in allowed_lines if line.startswith("gh repo")] == [
+        "gh repo view --json nameWithOwner",
+    ]
     for line in allowed_lines:
-        assert not line.startswith("git")
-        assert not line.startswith("uv run python")
+        assert not line.startswith(("uv run python", "uv run --locked python"))
+        assert not line.startswith(("gh pr edit", "gh pr create", "gh pr merge", "gh issue edit"))
         assert not re.search(r"(^|\s)(tee|sed -i|rm|mv|cp)(\s|$)", line)
         assert not re.search(r"(^|\s)>>?(\s|$)", line)  # shell redirect
 
@@ -230,7 +234,7 @@ def test_command_policy_narrow_allowances():
     for forbidden in (
         "target なしの `pytest` / `uv run pytest`",
         "`uv run python3 -c",
-        "ファイル書込み、git 操作",
+        "ファイル書込み、上記の明示された read-only VC 以外の git 操作",
         "リポジトリ外のパス",
     ):
         assert forbidden in policy, forbidden
@@ -243,6 +247,12 @@ def test_command_policy_narrow_allowances():
     assert "`uv run python3 ...`" in forbidden_section
     assert "`date -u +%Y-%m-%dT%H:%M:%SZ` 以外の `date`" in forbidden_section
     assert "git add" in forbidden_section
+    assert "上記の許可された read-only VC 以外の git 操作" in forbidden_section
+    assert "現行 preflight が拒否する invocation を test-runner の文言で許可に変更しない" in policy
+    assert "実行していない command の exit code・実行結果を作らない" in policy
+    assert "不一致、期待値未提供、出力欠落または不正は PASS にしない" in policy
+    assert "一般的な exit code 0 の分類に優先する" in policy
+    assert "通常の `TEST_VERDICT` を生成せず" in policy
 
 
 # ---------------------------------------------------------------------------

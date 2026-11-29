@@ -652,6 +652,15 @@ def test_ac1_pr_reviewer_is_hookless_keeps_preload_and_is_never_dispatched(
 
 def test_ac1_legacy_pnpm_and_game_contracts_are_not_the_destination_contract() -> None:
     assert legacy_contract_problems(ROOT) == []
+    runner = (ROOT / ".claude/agents/test-runner.md").read_text(encoding="utf-8")
+    allowed = runner.split("## 許可するコマンド", 1)[1].split("```", 2)[1].splitlines()
+    assert "git diff --check" in allowed
+    assert "gh repo view --json nameWithOwner" in allowed
+    assert not any(
+        line.startswith(("git push", "gh pr edit", "uv run python3")) for line in allowed
+    )
+    assert "現行 preflight が拒否する invocation を test-runner の文言で許可に変更しない" in runner
+    assert "実行していない command の exit code・実行結果を作らない" in runner
 
 
 def test_ac1_unmigrated_references_have_an_owner_and_are_really_absent(
