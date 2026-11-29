@@ -42,7 +42,8 @@
     "tests/stage1a/test_stage1a_2_canonical_preflight.py": 36,
     "tests/stage1a/test_stage1a_core_closure.py": 11,
     "tests/stage1a/test_stage1a_core_wiring.py": 20,
-    ".claude/skills/issue-refinement-loop/tests/test_thin_entrypoint.py": 10
+    ".claude/skills/issue-refinement-loop/tests/test_thin_entrypoint.py": 10,
+    ".claude/skills/issue-refinement-loop/tests/test_loop_handoff_contract.py": 39
   },
   "expected_ran": {
     ".claude/skills/issue-refinement-loop/scripts/tests/test_repair_issue_contract.py": 53,
@@ -74,9 +75,41 @@
     "tests/stage1a/test_stage1a_2_canonical_preflight.py": 36,
     "tests/stage1a/test_stage1a_core_closure.py": 11,
     "tests/stage1a/test_stage1a_core_wiring.py": 20,
-    ".claude/skills/issue-refinement-loop/tests/test_thin_entrypoint.py": 10
+    ".claude/skills/issue-refinement-loop/tests/test_thin_entrypoint.py": 10,
+    ".claude/skills/issue-refinement-loop/tests/test_loop_handoff_contract.py": 34
   },
-  "deferred_tests": [],
+  "deferred_tests": [
+    {
+      "id": ".claude/skills/issue-refinement-loop/tests/test_loop_handoff_contract.py::test_direct_impl_review_loop_invocation_runs_fresh_review_or_returns_typed_stop",
+      "owner_stage": "I-4 root transport / production entry connection (#60)",
+      "reason": "Original source CLI uses file-backed fake transport and fixture-only no-op callback; CLI is not migrated.",
+      "rerun_condition": "Migrate and accept the matching canonical transport/CLI/reviewer entry; restore original test without weakening its assertion."
+    },
+    {
+      "id": ".claude/skills/issue-refinement-loop/tests/test_loop_handoff_contract.py::test_production_entrypoint_uses_root_owned_transport_not_fake_fixture",
+      "owner_stage": "I-4 root transport / production entry connection (#60)",
+      "reason": "Production GhCliGitHubEntryTransport and CLI transport selection are not migrated.",
+      "rerun_condition": "Migrate and accept the matching canonical transport/CLI/reviewer entry; restore original test without weakening its assertion."
+    },
+    {
+      "id": ".claude/skills/issue-refinement-loop/tests/test_loop_handoff_contract.py::test_static_or_baseline_review_cannot_be_mislabeled_as_reviewed_exact_head",
+      "owner_stage": "I-4 root transport / production entry connection (#60)",
+      "reason": "Source CLI reviewer selector is not migrated; production execute binding remains a separate integration.",
+      "rerun_condition": "Migrate and accept the matching canonical transport/CLI/reviewer entry; restore original test without weakening its assertion."
+    },
+    {
+      "id": ".claude/skills/issue-refinement-loop/tests/test_loop_handoff_contract.py::test_production_repository_identity_cannot_be_bypassed_by_default",
+      "owner_stage": "I-4 root transport / production entry connection (#60)",
+      "reason": "Source CLI entrypoint is not migrated; no production invocation authority.",
+      "rerun_condition": "Migrate and accept the matching canonical transport/CLI/reviewer entry; restore original test without weakening its assertion."
+    },
+    {
+      "id": ".claude/skills/issue-refinement-loop/tests/test_loop_handoff_contract.py::test_production_cli_noop_cannot_count_as_real_step1_invocation",
+      "owner_stage": "I-4 root transport / production entry connection (#60)",
+      "reason": "Source CLI no-op sentinel is not migrated and must never stand for real dispatch.",
+      "rerun_condition": "At canonical transport/CLI/reviewer acceptance, resolve the legacy no-op expectation and validate real dispatch separately; a no-op callback must never count as real Step 1 invocation."
+    }
+  ],
   "excluded_untracked_copies": [
     {
       "file": ".claude/skills/issue-refinement-loop/scripts/tests/test_producer_fail_closed.py",
@@ -201,7 +234,7 @@
     "tests/test_run_refinement_preflight_credentialless_transport.py:1279: synthetic home path literal split (same value at runtime)"
   ],
   "not_migrated_source_tests": {
-    "count": 94,
+    "count": 93,
     "owner_stage": "follows the stage that migrates the implementation each file covers; per-file triage happens at that stage's closure (not assigned individually here)",
     "source": "pre-split-agent-platform-20261020 issue-refinement-loop/tests and scripts/tests",
     "files": [
@@ -241,7 +274,6 @@
       "test_issue_execution_decision_schema_parity.py",
       "test_issue_execution_decision_semantic_validator.py",
       "test_issue_kind_design_unknown_regression.py",
-      "test_loop_handoff_contract.py",
       "test_loop_handoff_schema_vocabulary.py",
       "test_loop_policy.py",
       "test_main_drift_evidence_epoch.py",
@@ -393,5 +425,238 @@
   "stage_2_7": {
     "issue": "squne121/agent-platform#37",
     "note": "issue_comment / issue_edit / issue_create routes became available (permission stays unverified); counts re-measured: canonical_executor 16->25, workflow_capability_preflight 22->65. See docs/dev/stage2-7-terminal-wiring-manifest.json. test_thin_entrypoint.py (10 tests, SKILL.md's own verification command) migrated into this lane: 731->793 in total (canonical_executor +9, workflow_capability_preflight +43, test_thin_entrypoint +10)."
+  },
+  "root_transition_source_closure": {
+    "source_commit": "6fa07b6a0ab932a62f08db6a8d521c0dfded2075",
+    "source_tests": ".claude/skills/issue-refinement-loop/tests/test_loop_handoff_contract.py",
+    "source_test_sha256": "d0816c5fd8f791c98e538cb4a76fd9627696a1f99cfee0f7eea2f0cfb111fa5c",
+    "moved_test_sha256": "e8554681d3593dc83ba4f22a2acdc3a1dfd41a9fa6dd90a8544a5ba5730fee50",
+    "source_router_sha256": "eaa38c29fc714a7f796e8b3a00254eae1c0ecd92a65293a74c6dac65caedb7b7",
+    "prior_router_sha256": "78b91b42222e92ec4e5e25b2e66e89faeef3b198260cc8fdd9cf7ae6e52b47bc",
+    "moved_router_sha256": "ef6d716f51fab15ebac0bdd4d39086aae952bcff6033b0f1619ab55724d45bc7",
+    "source_definitions": [
+      {
+        "symbol": "ROUTE_INVOKE",
+        "source_lines": [
+          71,
+          71
+        ],
+        "sha256": "ee62adbd8aac8b5cd0500f3358f775334a7ca13c21dacc145367a1faaf1caf83"
+      },
+      {
+        "symbol": "ROUTE_RERUN_CONTRACT_REVIEW",
+        "source_lines": [
+          72,
+          72
+        ],
+        "sha256": "03e412d9f06f8849fb43eef3f06f788eecc7bac4d7619df9101ea25d283c41e7"
+      },
+      {
+        "symbol": "ROUTE_RERUN_BASE_PREFLIGHT",
+        "source_lines": [
+          73,
+          73
+        ],
+        "sha256": "df2237df77ffe63e2d65f182b518646a777ee54bcdcc8e88c5099e0fea5d52e2"
+      },
+      {
+        "symbol": "ROUTE_STOP",
+        "source_lines": [
+          74,
+          74
+        ],
+        "sha256": "4458b4f579d6181ff33f5f6e6a26bbfaf5f1af588d3ed2f55ec58852845aa8a9"
+      },
+      {
+        "symbol": "VALID_ROUTES",
+        "source_lines": [
+          76,
+          78
+        ],
+        "sha256": "6a5f46051672f6b9ca3f6e4fe265c8e0929d762b6c6eb4432690c0688eef0d21"
+      },
+      {
+        "symbol": "MAX_BASE_PREFLIGHT_RETRIES",
+        "source_lines": [
+          80,
+          80
+        ],
+        "sha256": "aea2324e74307791e2b1add22da6a7412f7b6a915b39a484f6237c7dec028676"
+      },
+      {
+        "symbol": "compute_body_sha256",
+        "source_lines": [
+          140,
+          149
+        ],
+        "sha256": "f05501cdbfd0f351a1dfc528d9368dbe0d348fc24ad9f64f0e7e0b060f1d22c2"
+      },
+      {
+        "symbol": "generate_root_invocation_nonce",
+        "source_lines": [
+          152,
+          166
+        ],
+        "sha256": "863959066566faf13bb741f7f2754df622ee47e6415ede2f6ef2bd19c3730641"
+      },
+      {
+        "symbol": "RootEntryRequest",
+        "source_lines": [
+          169,
+          181
+        ],
+        "sha256": "1bdceff56044b8cecf451c680c85802aae1982bb99f803663b349edfc7687b19"
+      },
+      {
+        "symbol": "_route_result",
+        "source_lines": [
+          184,
+          203
+        ],
+        "sha256": "c1e15c50546dafd658aab02c9d456f8a5a6b52bd11551490174600755e301ba9"
+      },
+      {
+        "symbol": "_stop_route",
+        "source_lines": [
+          206,
+          227
+        ],
+        "sha256": "98244b42f0040c733d4ca2285be5d52cf8c6502108d3192826a653eeb7cf2496"
+      },
+      {
+        "symbol": "_MUTATION_RESUME_POINTS",
+        "source_lines": [
+          230,
+          236
+        ],
+        "sha256": "543226b9b32c66eadc56700321d756ba728772bd136b926000818f5a355ead2e"
+      },
+      {
+        "symbol": "resume_from_after_mutation_failure",
+        "source_lines": [
+          239,
+          249
+        ],
+        "sha256": "724732735636d4fb0810c151bf8992b63060d23c3a2eab3ad53c072add3f4a62"
+      },
+      {
+        "symbol": "compute_audit_invocation_marker",
+        "source_lines": [
+          252,
+          262
+        ],
+        "sha256": "66438a39dbb3f92f6c0d9531c2f50a68d029db60fe53c4f1812b362c2f578bcb"
+      },
+      {
+        "symbol": "_audit_marker_tag",
+        "source_lines": [
+          265,
+          266
+        ],
+        "sha256": "f968045c9c83f6885edfa46c88df8bc289cda744155b849995607444077b1649"
+      },
+      {
+        "symbol": "derive_resume_from_live_readback",
+        "source_lines": [
+          269,
+          288
+        ],
+        "sha256": "9eb738ba58fa959ec5f3f9f5aa9ac5c80f61ff6c23391188977530308157bfb0"
+      },
+      {
+        "symbol": "decide_root_entry_route",
+        "source_lines": [
+          291,
+          332
+        ],
+        "sha256": "9220deb63d5d87e1d3d8c8182aaef949345c31a14da04765bb5c44d336e67489"
+      },
+      {
+        "symbol": "validate_route_schema",
+        "source_lines": [
+          335,
+          357
+        ],
+        "sha256": "e05318ecf48f2863177af623faea2ce9230f56c4369b9133bdc06b67bf895c20"
+      },
+      {
+        "symbol": "GitHubEntryTransport",
+        "source_lines": [
+          360,
+          374
+        ],
+        "sha256": "aa26f3727e67545794d5bdfbb8a72d73301769ba69b15b7fa255b6a1f74f3bd5"
+      },
+      {
+        "symbol": "publish_audit_comment_best_effort",
+        "source_lines": [
+          707,
+          726
+        ],
+        "sha256": "5bc0c39acae9c13c0ad0180843dd3fc32083b42275001ba16a3abc3a0f3721b7"
+      },
+      {
+        "symbol": "run_root_transition",
+        "source_lines": [
+          729,
+          962
+        ],
+        "sha256": "7e0a1e218a1727646eeed763b7419baf4da0c51c7d026df2aa3a716d3f2cbf1b"
+      }
+    ],
+    "collected": 39,
+    "ran": 34,
+    "deferred": 5,
+    "note": "Prior Stage1a capability-only record is historical. In-process root transition core and source tests restored. Five CLI/reviewer/transport tests remain explicitly deferred. Six omitted capability tests still require the missing GhCliGitHubEntryTransport (five) or FileBackedFakeGitHubEntryTransport (one); no production transport, CLI, or dispatch. Later destination safety adaptation: explicit execute/callback, default audit off, audit recovery observation-only, reject malformed live facts and cached GO. Source audit-resume expectation intentionally corrected; fixed source retained separately. No real transport/dispatch.",
+    "destination_safety_adaptation": {
+      "changed_source_symbols": [
+        "derive_resume_from_live_readback",
+        "publish_audit_comment_best_effort",
+        "run_root_transition"
+      ],
+      "unchanged_source_symbols": 18,
+      "source_tests_collected": 31,
+      "source_tests_expected_ran": 26,
+      "destination_negative_controls": [
+        "test_i4_audit_failure_recovery_never_invokes_twice",
+        "test_i4_audit_recovery_checks_identity_before_reads",
+        "test_i4_audit_comment_error_is_unknown_not_absent",
+        "test_i4_explicit_execute_and_callback_required",
+        "test_i4_cached_review_is_not_current_run",
+        "test_i4_malformed_live_pair_fails_closed_before_or_after_review",
+        "test_i4_default_audit_is_disabled",
+        "test_i4_truthy_nonboolean_capability_is_not_ready"
+      ],
+      "source_tests_with_explicit_call_arguments_or_audit_contract_adaptation": [
+        "test_ac3_fresh_review_go_and_live_equality_invokes_step1",
+        "test_ac11_capability_preflight_blocked_stops_before_mutation",
+        "test_ac12_no_new_durable_authority_added",
+        "test_ac16_audit_publish_failure_does_not_change_route",
+        "test_replayed_envelope_same_live_state_after_process_restart_is_rejected",
+        "test_expected_token_must_not_be_derived_from_envelope",
+        "test_prompt_id_from_stdin_cannot_establish_current_root_identity",
+        "test_fabricated_go_with_current_hashes_without_current_review_is_rejected",
+        "test_retry_counter_cannot_be_reset_by_caller",
+        "test_base_preflight_reviewed_sha_propagates_to_route_result",
+        "test_partial_failure_resume_is_derived_from_post_mutation_readback",
+        "test_mutation_resume_from_is_derived_from_live_readback",
+        "test_missing_expected_repository_identity_fails_closed_not_skipped",
+        "test_prior_go_comment_cannot_replace_current_fresh_review",
+        "test_consumer_returns_typed_stop_on_transport_failure",
+        "test_consumer_rechecks_canonical_repository_identity"
+      ],
+      "source_assertion_change_only": "test_mutation_resume_from_is_derived_from_live_readback",
+      "review_corrections": [
+        "reject blank/padded/nonstring expected identity",
+        "reject unencodable or whitespace-only base input",
+        "no audit write after unverified post-review live read",
+        "clarify historical audit test name and changed assertions",
+        "reject incompatible mode, issue or repo metadata when present, and malformed reviewed body hash; fixture-only metadata is not provenance",
+        "check explicit current-head VC metadata against the pinned base; require exact True from audit publishing and report failures as telemetry"
+      ],
+      "formal_issue": 139,
+      "destination_formatting": "Ruff formatting changes bytes only; source definition parity is compared by AST.",
+      "audit_recovery_regression": "A lost POST response followed by a separate recovery invocation is checked against marker present, absent and unreadable; the reviewer, callback and audit POST are each attempted only once overall."
+    }
   }
 }
