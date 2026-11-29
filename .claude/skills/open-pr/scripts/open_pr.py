@@ -406,9 +406,9 @@ def run(args: argparse.Namespace) -> dict[str, object]:
             "writes": 0,
         }
 
+    guard_body_file(body)
     final_body, result = reference_body(body, args.linked_issue, issue_body, facts(body, None))
     require_valid(result)
-    guard_body_file(final_body)
     summary = {
         "repo": repo,
         "head": branch,

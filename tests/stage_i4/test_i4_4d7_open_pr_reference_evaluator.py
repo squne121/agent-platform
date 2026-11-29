@@ -773,6 +773,8 @@ def test_ac1_script_has_no_github_or_network_io() -> None:
         "typing",
         "yaml",
         "importlib",
+        "markdown_it",
+        "html",
     }, imported
     text = SCRIPT.read_text(encoding="utf-8")
     for forbidden in ("subprocess", "urllib", "socket", "requests", "os.system"):
@@ -1002,6 +1004,70 @@ def test_ac2_a_stop_is_still_exit_zero_so_the_exit_code_cannot_authorise(tmp_pat
     ):
         _, result = run_reference(tmp_path, body)
         assert (result["body_verdict"], result["body_reason"]) == expected, body
+    for body in (
+        '[docs](/path "Refs #330")',
+        "[docs](<a path with spaces> 'Refs #330')",
+        "[docs](/path(one(two)) (Refs #330))",
+        '[docs](/path "Example\nRefs #330")',
+        '[outer ![img](/img)](/path "Refs #330")',
+        '[docs](x "opening\n2. Refs #330\nclosing")',
+        "Refs #330\n\nCloses #oops",
+        "Refs #330\n\nCloses https://github.com/o/r/issues/not-a-number",
+        "[Refs #330](https://github.com/other/repo/issues/330)",
+        "[Refs #330](//github.com/other/repo/issues/330)",
+        "[Refs #330](/other/repo/issues/330)",
+        "Refs //github.com/other/repo/issues/330",
+        "Refs #330\n\nRefs //github.com/other/repo/issues/330",
+        "Refs #330\n\nCloses **#**",
+        "Refs #330\n\nCloses **#oops**",
+        '<a href="https://github.com/other/repo/issues/330">Refs #330</a>',
+        "Refs #330\n\nCloses [#999](https://github.com/other/repo/issues/999)",
+        f"Refs #330\n\n[Refs #330](https://github.com/{REPO}/issues/331)",
+        "Refs **#999**",
+        r"Refs \#330",
+        "Refs &#35;330",
+        "Refs #330\n\nRefs **#999**",
+        "Refs #330\n\nRefs: other/repo#330",
+        "Refs #330\n\nRefs https://github.com/other/repo/issues/330oops",
+        "Refs #33**0**",
+        "Refs #330\n\nRefs [#999](/somewhere)",
+        "Closes #",
+        "Closes https://github.com/o/r/issues/",
+        "Refs 999",
+        "- Refs 999",
+        "Refs #330\n\nCloses #",
+        "Refs #330\n\nCloses https://github.com/o/r/issues/",
+        "Refs #330\n\nRefs 999",
+        "Refs #330\n\n- Refs 999",
+    ):
+        _, result = run_reference(tmp_path, body)
+        assert (result["body_verdict"], result["body_reason"]) == (
+            "block",
+            "reference_candidate_invalid",
+        ), body
+    for body in (
+        "[Refs #330](/path)",
+        f"[Refs #330](https://github.com/{REPO}/issues/330)",
+        "<!-- issue linkage --> Refs #330",
+        "<pre>sample</pre> Refs #330 <!-- end -->",
+        "<pre>sample</pre> <b>Refs #330</b>",
+        'See [docs](x "opening\n2. ~~~sample\nclosing") and Refs #330',
+        '[docs](/path "Refs #330") means something else.\n\nRefs #330',
+        '[docs](/path "broken title\n\nRefs #330',
+        '[docs](x "opening\n# Refs #330\nclosing")',
+        '[docs](x "opening\n- Refs #330\nclosing")',
+        '[outer [inner][id]](/path "Refs #330")\n\n[id]: /inner',
+        r"Example: \<code>" + "\n\nRefs #330",
+        r"Example: \<!--" + "\n\nRefs #330",
+        r"\[docs](/path Refs #330)",
+        "This closes the loop.\n\nRefs #330",
+        "The build fixes #ifdef handling.\n\nRefs #330",
+        "fix-" * 8000 + "\n\nRefs #330",
+    ):
+        _, result = run_reference(tmp_path, body)
+        assert strict_reference_consumer(result), body
+    _, still_hidden = run_reference(tmp_path, r"Example: \\<code>" + "\n\nRefs #330")
+    assert still_hidden["body_verdict"] == "block"
     for contextual in (
         "Refs squne121/agent-platform#101",
         "Refs https://github.com/squne121/agent-platform/issues/101",
@@ -1395,6 +1461,11 @@ def test_ac3_only_the_adopted_squash_text_is_inspected(tmp_path: Path) -> None:
         merge_settings={"squash_merge_commit_message": "COMMIT_MESSAGES"}, commit_messages=kw_commit
     )
     assert status(adopted)["reason_code"] == "effective_message_closing_keyword"
+    for number, expected in (("9" * 4301, "clear"), ("0" * 4301 + "330", "blocked")):
+        huge = {**adopted, "commit_messages": [f"Fixes #{number}"]}
+        proc, result = run_native(tmp_path, huge)
+        assert proc.returncode == 0 and result["status"] == expected
+        assert set(result) == NATIVE_RESULT_KEYS
     # BLANK ignores the PR body, so a PR body keyword is no longer adopted
     blank = _native_facts(
         merge_settings={"squash_merge_commit_message": "BLANK"}, pr_body="Closes #330\n"
@@ -1457,6 +1528,20 @@ def test_ac3_merge_method_differences_use_the_live_settings(tmp_path: Path) -> N
     assert (result["status"], result["findings"]) == (
         "blocked",
         [{"kind": "effective_message", "method": "merge", "source": "commit_message"}],
+    )
+    # A merge commit can adopt both PR fields, including a split keyword/target.
+    _, split = run_native(
+        tmp_path,
+        _native_facts(
+            merge_settings=merge_enabled,
+            merge_method="merge",
+            pr_title="Fixes",
+            pr_body="#330\n\nRefs #330\n",
+        ),
+    )
+    assert (split["status"], split["findings"]) == (
+        "blocked",
+        [{"kind": "effective_message", "method": "merge", "source": "pr_body"}],
     )
     # an explicit squash method does not inspect commit history that squash does not adopt
     _, squash = run_native(
@@ -1627,9 +1712,24 @@ def test_ac3_lanes_without_an_open_promise_and_policy_pass_through(tmp_path: Pat
     for incomplete in (
         {"commit_messages": []},
         {"closing_relations": [*MANUAL_RELATION, {"number": ISSUE, "repository": REPO.upper()}]},
+        {"pr_title": "\udfff"},
+        {"pr_body": "\ud800"},
+        {"commit_messages": ["\ud800"]},
+        {"final_squash_message": {"title": "\ud800", "body": ""}},
+        {"final_squash_message": {"title": "feature", "body": "\udfff"}},
     ):
-        _, rejected = run_native(tmp_path, _native_facts(**incomplete), issue_body=NO_SECTION)
-        assert (rejected["status"], rejected["reason_code"]) == ("fail_closed", "facts_invalid")
+        proc, rejected = run_native(
+            tmp_path,
+            _native_facts(**incomplete),
+            pr_body=_native_facts()["pr_body"],
+            issue_body=NO_SECTION,
+        )
+        assert proc.returncode == 0, incomplete
+        assert (rejected["status"], rejected["reason_code"]) == (
+            "fail_closed",
+            "facts_invalid",
+        ), incomplete
+        assert set(rejected) == NATIVE_RESULT_KEYS and rejected["findings"] == []
     # Explicit closing: native probe is not an Issue-completion check.
     facts = _native_facts(closing_relations=MANUAL_RELATION)
     _, a3 = run_native(tmp_path, facts, pr_body="Closes #330\n", issue_body=A3_BODY)
@@ -1677,6 +1777,8 @@ def test_ac3_cli_prints_json_with_exit_zero_for_every_status(tmp_path: Path) -> 
     # a non-JSON or missing native facts file is facts_invalid, still exit 0
     for kwargs in (
         {"native_facts": "{not json"},
+        {"native_facts": _native_facts(pr_title="\ud800")},
+        {"native_facts": _native_facts(commit_messages=["\udfff"])},
         {"native_facts": _native_facts(), "omit_native": True},
     ):
         proc, result = run_native(

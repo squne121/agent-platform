@@ -9,10 +9,13 @@ import json
 import re
 import sys
 from dataclasses import asdict, dataclass
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Literal
 
 import yaml
+from markdown_it import MarkdownIt
+from markdown_it.token import Token
 
 SCHEMA_DECISIONS = {"schema_change", "not_schema_change", "uncertain"}
 # Canonical required-section inventory (Issue #2808 AC1). `.github/pull_request_template.md`
@@ -809,41 +812,62 @@ _CLOSING_REFERENCE = re.compile(
 _NON_CLOSING_REFERENCE = re.compile(
     r"(?<![A-Za-z0-9_])Refs[ \t\r\n]+#(?P<num>[0-9]+)(?![A-Za-z0-9_/#-])", re.IGNORECASE
 )
-# Non-authoritative forms still count as candidates: do not repair them by appending a second link.
+# Non-authoritative forms still count as candidates, but colon prose alone does not.
+_GITHUB_ORIGIN = r"(?:(?:https?:)?//github\.com/|/)"
+_GITHUB_TARGET_PREFIX = _GITHUB_ORIGIN + r"[\w.-]+/[\w.-]+/(?:issues|pull)(?:/|(?=[?#\s\x00\x01]|$))"
+_REFS_TARGET_START = rf"(?:#|https?://|[\w.-]+/[\w.-]+#|{_GITHUB_TARGET_PREFIX})"
 _REFS_CANDIDATE = re.compile(
-    r"\bRefs(?![\w-])[ \t\r\n]*(?::|#|https?://|[\w.-]+/[\w.-]+#)", re.IGNORECASE
-)
-# Colon prose and links to another target are incidental context, never an Issue binding.
-_CONTEXTUAL_REFS = re.compile(
-    r"Refs(?:[ \t\r\n]*:|[ \t\r\n]+(?:"
-    r"https://github\.com/(?P<url_repo>[\w.-]+/[\w.-]+)/issues/(?P<url_num>[0-9]+)(?![\w-])"
-    r"|https?://"
-    r"|(?P<x_repo>[\w.-]+/[\w.-]+)#(?P<x_num>[0-9]+)(?![\w/#-])))",
+    rf"\bRefs(?![\w-])[ \t\r\n]*(?:{_REFS_TARGET_START}|:[ \t\r\n]*(?:[0-9]|{_REFS_TARGET_START}))",
     re.IGNORECASE,
 )
-# Deeper quote containers are treated as hidden so hostile nesting cannot exhaust the stack.
-_MAX_QUOTE_NESTING = 64
-_LIST_MARKER = r"(?:[-+*]|[0-9]{1,9}[.)])"
-_LIST_ITEM = re.compile(rf" {{0,3}}{_LIST_MARKER}( +|$)")
-_THEMATIC_BREAK = re.compile(r" {0,3}(?:(?:\* *){3,}|(?:- *){3,}|(?:_ *){3,})$")
-_FENCE_OPEN = re.compile(r" {0,3}(?:(`{3,})[^`\n]*|(~{3,})[^\n]*)$")
-_QUOTE_PREFIX = re.compile(r" {0,3}> ?")
+# Anchor the verb to a token, not each interior hyphen of a long word. A hash
+# followed by a word (e.g. prose about #ifdef) is not a started Issue target.
+_INCOMPLETE_CLOSING = re.compile(
+    r"(?<![\w.-])(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)(?![\w.-])"
+    r"[ \t]*(?::[ \t]*)?(?:(?:[\w.-]+/[\w.-]+)?#|https://github\.com/[\w.-]+/[\w.-]+/issues/)(?!\w)",
+    re.IGNORECASE,
+)
+# Qualified targets and generic URLs can supply context, never an Issue binding.
+_GITHUB_ISSUE_URL = re.compile(
+    _GITHUB_ORIGIN + r"(?P<repo>[\w.-]+/[\w.-]+)/issues/(?P<num>[0-9]+)"
+    r"(?=$|[\s\]\[()<>?!,;#\x00\x01]|[.:](?![\w/%-]))",
+    re.IGNORECASE,
+)
+_CONTEXTUAL_REFS = re.compile(
+    r"Refs(?:[ \t\r\n]*:[ \t\r\n]*|[ \t\r\n]+)(?:"
+    + _GITHUB_ISSUE_URL.pattern
+    + rf"|(?!(?:{_GITHUB_TARGET_PREFIX}))https?://[^\s\x00\x01]+"
+    r"|(?P<x_repo>[\w.-]+/[\w.-]+)#(?P<x_num>[0-9]+)(?![\w/#-]))",
+    re.IGNORECASE,
+)
+_COLON_REFS = re.compile(r"Refs[ \t]*:[ \t]*#[0-9]+(?![\w/#-])", re.IGNORECASE)
+_GITHUB_TARGET = re.compile(_GITHUB_TARGET_PREFIX, re.IGNORECASE)
+_BARE_REFS_NUMBER = re.compile(r"(?im)^[ \t]*(?:-[ \t]+)?Refs[ \t]+[0-9]+[ \t]*$")
+# Compatibility: a fence-looking continuation under an ordered marker is not
+# authority even if CommonMark does not let that marker interrupt a paragraph.
+_ORDERED_MARKER = r"(?m)^ {0,3}(?:[2-9]|[1-9][0-9]{1,8})[.)] +"
+_ORDERED_FENCE_EXAMPLE = re.compile(_ORDERED_MARKER + r"(?:`{3,}|~{3,})[^\n]*\n(?: {2,}[^\n]*(?:\n|$))*")
+_VISIBLE_ORDERED_FENCE_START = re.compile(_ORDERED_MARKER + r"(?:`{3,}|~{3,}|\x00)")
 _PARAGRAPH_GAP = re.compile(r"\n[ \t]*\n")
-_LINK_TITLE_END = {'"': '"', "'": "'", "(": ")"}
+_CLOSING_VERB = r"(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)"
+_MALFORMED_CLOSING = re.compile(
+    rf"(?im)^[ \t]*(?:-[ \t]+)?{_CLOSING_VERB}[ \t]*(?::[ \t]*)?#(?![0-9])[^\s]+"
+    rf"|(?<![\w.-]){_CLOSING_VERB}[ \t]*(?::[ \t]*)?"
+    r"(?:https://github\.com/[\w.-]+/[\w.-]+/issues/|[\w.-]+/[\w.-]+#)"
+    r"(?![0-9]+(?![\w/-]))",
+)
+# Keep text_special distinct: decoded escapes/entities may not manufacture a reference.
+_REFERENCE_MARKDOWN = MarkdownIt("commonmark", {"maxNesting": 64}).disable("text_join")
+_REFERENCE_BOUNDARY = "\x00"
+_REFERENCE_MARKUP = "\x01"
+_BAD_REFERENCE_LINK = "\x02"
+_TRANSPARENT_MARKUP = frozenset({"em_open", "em_close", "strong_open", "strong_close", "link_open", "link_close"})
 _HTML_TAG_TAIL = r"(?=[\s/>])(?:[^\"'<>]|\"[^\"]*\"|'[^']*')*>"
-_HTML_COMMENT = r"<!--(?s:.*?)(?:-->|\Z)"
 _HTML_TAG = rf"</?[A-Za-z][A-Za-z0-9-]*{_HTML_TAG_TAIL}"
 _HTML_CODE_BOUNDARY = re.compile(
-    rf"{_HTML_COMMENT}|<(?P<close>/)?(?P<tag>pre|code){_HTML_TAG_TAIL}|{_HTML_TAG}",
+    rf"<!--(?s:.*?)(?:-->|\Z)|<(?P<close>/)?(?P<tag>pre|code){_HTML_TAG_TAIL}|{_HTML_TAG}",
     re.IGNORECASE,
 )
-_REFERENCE_INLINE = (
-    rf"{_HTML_COMMENT}|<(?P<html_code>(?i:pre|code)){_HTML_TAG_TAIL}|{_HTML_TAG}|(?P<ticks>`+)"
-)
-_TICK_RUN = re.compile(r"`+")
-# Scan from left to right: markup inside an already hidden span cannot open a new span.
-_REFERENCE_MARKUP = re.compile(r"(?P<line>^(?!\Z))|" + _REFERENCE_INLINE, re.MULTILINE)
-_INLINE_AT_LINE_START = re.compile(_REFERENCE_INLINE, re.MULTILINE)
 _A1_URL = re.compile(
     r"https://github\.com/(?P<owner>[A-Za-z0-9][A-Za-z0-9._-]*)/(?P<name>[A-Za-z0-9._-]+)"
     r"/issues/(?P<number>[0-9]+)#issuecomment-(?P<comment_id>[0-9]+)"
@@ -852,355 +876,145 @@ _LINE_SPLIT = re.compile(r"\r\n|\n|\r")
 _prose_boundary_policy_module = None
 
 
-@dataclass(frozen=True)
-class _ReferenceLine:
-    indents: tuple[int, ...]
-    kind: Literal[
-        "blank", "prose", "boundary", "hidden", "fence", "quote", "quote-fence", "definition"
-    ]
-    continues: bool = False
-    fence: str = ""
-    definition_end: int = 0
+class _AnchorTag(HTMLParser):
+    """Read a parser-recognized raw HTML anchor's destination for rejection only."""
+
+    href = ""
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.href = next((value or "" for name, value in attrs if name == "href"), "")
 
 
-def _reference_line_end(text: str, start: int) -> int:
-    end = text.find("\n", start)
-    return len(text) if end < 0 else end
+def _visible_reference_text(text: str, repo: str) -> str:
+    """Project CommonMark text; mark formatting and contradictory links for rejection only."""
+    blocks: list[str] = []
+    quote_depth = 0
+    html_code: list[str] = []
+    prefix = ""
 
+    def html_boundary(raw: str) -> None:
+        match = _HTML_CODE_BOUNDARY.fullmatch(raw)
+        if match is not None and match["tag"]:
+            tag = match["tag"].lower()
+            if not match["close"]:
+                html_code.append(tag)
+            elif html_code and html_code[-1] == tag:
+                html_code.pop()
 
-def _reference_line(
-    raw: str,
-    previous: _ReferenceLine,
-    *,
-    text: str = "",
-    end: int = 0,
-    quotes: tuple[tuple[int, int], ...] = (),
-) -> _ReferenceLine:
-    """Classify one physical line for reference visibility, not general Markdown rendering."""
-    line = raw.expandtabs(4)
-    indents = previous.indents
-    paragraph = previous.kind in {"prose", "quote"}
-    if not line.strip():
-        return _ReferenceLine(indents, "blank")
-    leading = len(line) - len(line.lstrip(" "))
-    depth = len(indents)
-    while depth and leading < indents[depth - 1]:
-        depth -= 1
-    same_item = depth == len(indents)
-    container = indents[depth - 1] if depth else 0
-    local = line[container:]
-    if previous.kind == "prose" and same_item and not local.startswith("    "):
-        underline = local.strip(" ")
-        if underline and underline[0] in "=-" and not underline.strip(underline[0]):
-            return _ReferenceLine(indents, "boundary")
-    opened: list[int] = []
-    while not _THEMATIC_BREAK.fullmatch(line, container):
-        item = _LIST_ITEM.match(line, container)
-        if item is None:
-            break
-        padding = item.end(1) - item.start(1)
-        container = item.start(1) + (padding if item.end() < len(line) and padding <= 4 else 1)
-        opened.append(container)
-    if opened or not same_item:
-        indents = indents[:depth] + tuple(opened)
-    # Plain outdented text can be a lazy continuation. An explicit block or new list
-    # marker below ends the paragraph; an ordinary wrap keeps its original list context.
-    continues = paragraph and not opened
-    content = line[container:]
-    if fence := _FENCE_OPEN.fullmatch(content):
-        return _ReferenceLine(indents, "fence", fence=fence[1] or fence[2])
-    # An indented code block cannot interrupt an open paragraph in the same list item.
-    if content.startswith("    "):
-        if not continues:
-            return _ReferenceLine(indents, "hidden")
-    else:
-        left = content.lstrip(" ")
-        if _QUOTE_PREFIX.match(content):
-            if len(quotes) >= _MAX_QUOTE_NESTING:
-                return _ReferenceLine(indents, "hidden")
-            offset = quote_depth = 0
-            while prefix := _QUOTE_PREFIX.match(content, offset):
-                offset = prefix.end()
-                quote_depth += 1
-            quoted = content[offset:]
-            if previous.kind == "quote-fence" and same_item and not opened:
-                marker = previous.fence
-                run = quoted.strip(" ")
-                if len(run) >= len(marker) and not run.strip(marker[0]):
-                    return _ReferenceLine(indents, "hidden")
-                return _ReferenceLine(indents, "quote-fence", fence=marker)
-            inner = _reference_line(
-                quoted,
-                _ReferenceLine((), "prose" if previous.kind == "quote" else "blank"),
-                text=text,
-                end=end,
-                quotes=(*quotes, (container, quote_depth)),
-            )
-            if inner.kind == "fence":
-                return _ReferenceLine(indents, "quote-fence", fence=inner.fence)
-            if inner.kind == "definition":
-                return _ReferenceLine(indents, "definition", definition_end=inner.definition_end)
-            return _ReferenceLine(indents, "quote" if inner.kind == "prose" else "hidden")
-        if not continues and left.startswith("["):
-            definition_end = _link_definition_end(left, text, end, indents, quotes)
-            if definition_end is not None:
-                return _ReferenceLine(indents, "definition", definition_end=definition_end)
-        marks = len(left) - len(left.lstrip("#"))
-        tag = _INLINE_AT_LINE_START.match(left) if left.startswith("<") else None
-        if (
-            not left
-            or (0 < marks <= 6 and (marks == len(left) or left[marks] == " "))
-            or _THEMATIC_BREAK.fullmatch(content)
-            or left.startswith("<!--")
-            or (tag and (tag.group("html_code") or "").lower() == "pre")
-        ):
-            return _ReferenceLine(indents, "boundary")
-    if continues and previous.kind == "quote":
-        return _ReferenceLine(previous.indents, "quote")
-    return _ReferenceLine(previous.indents if continues else indents, "prose", continues=continues)
+    def inline(children: list[Token]) -> str:
+        parts: list[str] = []
+        links: dict[str, tuple[str, int]] = {}
 
+        def finish_link(source: str) -> None:
+            link = links.pop(source, None)
+            if link is None:
+                return
+            href, start = link
+            label = "".join(parts[start:]).replace(_REFERENCE_MARKUP, "")
+            targets = _closing_candidates(label, repo, require_target_boundary=True)
+            targets.extend((repo.lower(), m["num"]) for m in _NON_CLOSING_REFERENCE.finditer(label))
+            destination = _GITHUB_ISSUE_URL.match(href)
+            if targets and (
+                destination is None
+                or (destination.end() != len(href) and href[destination.end()] not in "?#")
+                or any(target != (destination["repo"].lower(), destination["num"]) for target in targets)
+            ):
+                parts.append(_BAD_REFERENCE_LINK)
 
-def _link_continuation(
-    text: str, end: int, paragraph: _ReferenceLine, quotes: tuple[tuple[int, int], ...]
-) -> tuple[str, int] | None:
-    if end == len(text):
-        return None
-    next_end = _reference_line_end(text, end + 1)
-    line = text[end + 1:next_end].expandtabs(4)
-    # Explicit quote markers are container syntax, not title text. Missing markers
-    # or list indentation can still be a lazy continuation of ordinary prose.
-    for indent, depth in quotes:
-        if len(line) - len(line.lstrip(" ")) < indent:
-            break
-        line = line[indent:]
-        offset = matched = 0
-        while matched < depth and (prefix := _QUOTE_PREFIX.match(line, offset)):
-            offset = prefix.end()
-            matched += 1
-        line = line[offset:]
-        if matched != depth:
-            break
-    if not _reference_line(line, paragraph).continues:
-        return None
-    return line.lstrip(" "), next_end
+        def start_link(source: str, href: str) -> None:
+            finish_link(source)
+            href = href.strip()
+            if _GITHUB_TARGET.match(href):
+                links[source] = (href, len(parts) + 1)
 
+        for child in children:
+            kind = child.type
+            if kind == "link_open":
+                start_link("markdown", child.attrGet("href") or "")
+            elif kind == "link_close":
+                finish_link("markdown")
+            elif kind == "html_inline":
+                html_boundary(child.content)
+                if not html_code and re.match(r"<a(?=[\s/>])", child.content, re.I):
+                    anchor = _AnchorTag()
+                    anchor.feed(child.content)
+                    start_link("html", anchor.href)
+                elif re.fullmatch(r"</a\s*>", child.content, re.I):
+                    finish_link("html")
+            if not html_code and kind == "text":
+                parts.append(child.content)
+            elif not html_code and kind == "text_special":
+                # Decoded escapes/entities can expose an ambiguous candidate,
+                # but they cannot turn into authoritative text.
+                parts.extend((_REFERENCE_MARKUP, child.content, _REFERENCE_MARKUP))
+            elif not html_code and kind in {"softbreak", "hardbreak"}:
+                parts.append("\n")
+            elif not html_code and kind in _TRANSPARENT_MARKUP:
+                parts.append(_REFERENCE_MARKUP)
+            else:
+                parts.append(_REFERENCE_BOUNDARY)
+        finish_link("html")
+        return "".join(parts)
 
-def _link_escape_at(line: str, i: int) -> bool:
-    # Backslash escapes ASCII punctuation only, never a line ending or arbitrary text.
-    return (
-        line[i] == "\\"
-        and i + 1 < len(line)
-        and "!" <= (escaped := line[i + 1]) <= "~"
-        and not escaped.isalnum()
-    )
-
-
-def _link_label_end(
-    line: str, text: str, end: int, paragraph: _ReferenceLine, quotes: tuple[tuple[int, int], ...]
-) -> tuple[str, int] | None:
-    """Return the text after `]:` only for a complete label in this paragraph."""
-    i = 1  # The caller has already identified the unescaped opening bracket.
-    length = 0
-    nonblank = False
-    while True:
-        while i < len(line):
-            char = line[i]
-            if char == "]":
-                if nonblank and line.startswith(":", i + 1):
-                    return line[i + 2:].lstrip(" "), end
-                return None
-            if char == "[":
-                return None
-            nonblank = nonblank or not char.isspace()
-            width = 2 if _link_escape_at(line, i) else 1
-            i += width
-            length += width
-            if length > 999:
-                return None
-        if length == 999:
-            return None
-        continuation = _link_continuation(text, end, paragraph, quotes)
-        if continuation is None:
-            return None
-        line, end = continuation
-        length += 1  # line ending inside the label
-        i = 0
-
-
-def _link_destination_end(line: str) -> int | None:
-    angle = line.startswith("<")
-    depth = 0
-    i = int(angle)
-    while i < len(line):
-        char = line[i]
-        if _link_escape_at(line, i):
-            i += 2
+    for token in _REFERENCE_MARKDOWN.parse(text):
+        if token.type == "blockquote_open":
+            quote_depth += 1
+        elif token.type == "blockquote_close":
+            quote_depth -= 1
+        elif quote_depth:
             continue
-        if angle:
-            if char == ">":
-                return i + 1
-            if char == "<":
-                return None
-        elif char == " ":
-            break
-        elif ord(char) < 32 or ord(char) == 127:
-            return None
-        elif char == "(":
-            depth += 1
-        elif char == ")":
-            if not depth:
-                return None
-            depth -= 1
-        i += 1
-    return i if i and not angle and not depth else None
-
-
-def _link_title_end(
-    line: str, text: str, end: int, paragraph: _ReferenceLine, quotes: tuple[tuple[int, int], ...]
-) -> int | None:
-    if not line or (close := _LINK_TITLE_END.get(line[0])) is None:
-        return None
-    i = 1
-    while True:
-        while i < len(line):
-            char = line[i]
-            if _link_escape_at(line, i):
-                i += 2
-                continue
-            if char == close:
-                return end if not line[i + 1:].strip(" ") else None
-            if close == ")" and char == "(":
-                return None
-            i += 1
-        continuation = _link_continuation(text, end, paragraph, quotes)
-        if continuation is None:
-            return None
-        line, end = continuation
-        i = 0
-
-
-def _link_definition_end(
-    line: str, text: str, end: int, indents: tuple[int, ...], quotes: tuple[tuple[int, int], ...]
-) -> int | None:
-    """Commit only a complete label, destination and any valid title in the same block."""
-    paragraph = _ReferenceLine(indents, "prose")
-    label = _link_label_end(line, text, end, paragraph, quotes)
-    if label is None:
-        return None
-    line, end = label
-    if not line:
-        continuation = _link_continuation(text, end, paragraph, quotes)
-        if continuation is None:
-            return None
-        line, end = continuation
-    destination = _link_destination_end(line)
-    if destination is None:
-        return None
-    tail = line[destination:]
-    if tail.strip(" "):
-        # A same-line title must be separated by whitespace and complete, or the
-        # whole definition is prose. A failed next-line title leaves a bare definition.
-        if not tail.startswith(" "):
-            return None
-        return _link_title_end(tail.lstrip(" "), text, end, paragraph, quotes)
-    if continuation := _link_continuation(text, end, paragraph, quotes):
-        title_line, title_end = continuation
-        if (title := _link_title_end(title_line, text, title_end, paragraph, quotes)) is not None:
-            return title
-    return end
-
-
-def _reference_fence_end(text: str, end: int, container: int, marker: str) -> int:
-    close = re.compile(rf" {{{container},{container + 3}}}{marker[0]}{{{len(marker)},}} *$")
-    while end < len(text):
-        start = end + 1
-        end = _reference_line_end(text, start)
-        line = text[start:end].expandtabs(4)
-        if line.strip() and len(line) - len(line.lstrip(" ")) < container:
-            # An unclosed fence ends with its list item, not the whole document.
-            return start
-        if close.fullmatch(line):
-            break
-    return end
-
-
-def _reference_tick_end(text: str, start: int, width: int, block: _ReferenceLine) -> int | None:
-    """Find an equal-length run only in this line or its paragraph continuations."""
-    while True:
-        end = _reference_line_end(text, start)
-        for run in _TICK_RUN.finditer(text, start, end):
-            if run.end() - run.start() == width:
-                return run.end()
-        if block.kind != "prose" or end == len(text):
-            return None
-        start = end + 1
-        next_end = _reference_line_end(text, start)
-        if not _reference_line(text[start:next_end], block).continues:
-            return None
-
-
-def _visible_reference_text(text: str) -> str:
-    """Hide code, quotes, comments and HTML tags without joining disjoint visible tokens."""
-    text = _LINE_SPLIT.sub("\n", text)
-    out: list[str] = []
-    pos = scan = 0
-    block = _ReferenceLine((), "blank")
-    while match := _REFERENCE_MARKUP.search(text, scan):
-        start, end = match.span()
-        if match.group("line") is not None:
-            line_end = _reference_line_end(text, start)
-            block = _reference_line(text[start:line_end], block, text=text, end=line_end)
-            if block.kind == "fence":
-                container = block.indents[-1] if block.indents else 0
-                end = _reference_fence_end(text, line_end, container, block.fence)
-            elif block.kind == "definition":
-                end = block.definition_end
-            elif block.kind in {"hidden", "quote", "quote-fence"}:
-                end = line_end
-            elif block.kind == "blank":
-                scan = line_end + 1
-                continue
+        elif token.type == "heading_open":
+            prefix = "#" * int(token.tag[1:]) + " "
+        elif token.type == "list_item_open" and token.markup == "-":
+            prefix = "- "
+        elif token.type in {"list_item_close", "fence", "code_block"}:
+            prefix = ""
+        elif token.type == "inline":
+            visible = inline(token.children or [])
+            if _ORDERED_FENCE_EXAMPLE.search(token.content):
+                # Inline break tokens discard indentation; use the parser's block
+                # source only for identifying this intentionally conservative mask.
+                marked = _ORDERED_FENCE_EXAMPLE.sub(
+                    lambda m: (_REFERENCE_BOUNDARY + "\n") * m[0].count("\n")
+                    + ("" if m[0].endswith("\n") else _REFERENCE_BOUNDARY),
+                    token.content,
+                ).split("\n")
+                lines = visible.split("\n")
+                if len(marked) == len(lines):
+                    visible = "\n".join(
+                        _REFERENCE_BOUNDARY if source == _REFERENCE_BOUNDARY else line
+                        for source, line in zip(marked, lines, strict=True)
+                    )
+                elif _VISIBLE_ORDERED_FENCE_START.search(visible):
+                    # An apparent fence remains outside an opaque token, but its
+                    # extent is uncertain. A marker swallowed by a title is not a fence.
+                    visible = _REFERENCE_BOUNDARY
+            blocks.append(prefix + visible)
+            prefix = ""
+        elif token.type == "html_block":
+            prefix = ""
+            # Only the suffix on a comment or pre/code closing line can be prose.
+            # Do not reinterpret arbitrary HTML block content as Markdown.
+            tail = None
+            if token.content.lstrip().startswith("<!--") and not html_code:
+                close = token.content.find("-->")
+                if close != -1:
+                    tail = close + len("-->")
             else:
-                # The zero-width line event must not hide an inline opener at the same offset.
-                match = _INLINE_AT_LINE_START.match(text, start)
-                if match is None:
-                    scan = start + 1
-                    continue
-                end = match.end()
-        if match is not None and match.group("ticks"):
-            backslashes = start
-            while backslashes > 0 and text[backslashes - 1] == "\\":
-                backslashes -= 1
-            # In prose, an odd number of backslashes escapes just the first tick. Inside
-            # a code span, backslashes are literal: any equal-length run closes the span.
-            start += (start - backslashes) % 2
-            if start == end:
-                scan = end
-                continue
-            closing_end = _reference_tick_end(text, end, end - start, block)
-            if closing_end is None:
-                scan = end
-                continue
-            end = closing_end
-        if match is not None and (tag := match.group("html_code")) and not match[0].endswith("/>"):
-            depth = 1
-            tag = tag.lower()
-            for boundary in _HTML_CODE_BOUNDARY.finditer(text, end):
-                if (name := boundary.group("tag")) is None or name.lower() != tag:
-                    continue
-                if boundary.group("close"):
-                    depth -= 1
-                elif not boundary[0].endswith("/>"):
-                    depth += 1
-                if depth == 0:
-                    end = boundary.end()
-                    break
-            else:
-                end = len(text)
-        out.extend((text[pos:start], "\x00", "\n" * text.count("\n", start, end)))
-        pos = scan = end
-    out.append(text[pos:])
-    return "".join(out)
+                for match in _HTML_CODE_BOUNDARY.finditer(token.content):
+                    hidden_before = bool(html_code)
+                    html_boundary(match[0])
+                    if hidden_before and not html_code:
+                        tail = match.end()
+                        break
+            if tail is not None:
+                trailing = token.content[tail:].split("\n", 1)[0]
+                if trailing.strip():
+                    blocks.extend(
+                        inline(t.children or []) for t in _REFERENCE_MARKDOWN.parseInline(trailing)
+                    )
+    return "\n\n".join(blocks)
 
 
 def _closing_candidates(
@@ -1223,11 +1037,13 @@ def _closing_candidates(
 
 
 def _is_contextual_refs(text: str, start: int, repo: str, issue_number: int) -> bool:
+    if _COLON_REFS.match(text, start):
+        return True
     match = _CONTEXTUAL_REFS.match(text, start)
     if match is None or _PARAGRAPH_GAP.search(match[0]):
         return False
-    linked_repo = match["url_repo"] or match["x_repo"]
-    number = match["url_num"] or match["x_num"]
+    linked_repo = match["repo"] or match["x_repo"]
+    number = match["num"] or match["x_num"]
     # The same number in another repository is easily mistaken for this Issue.
     return not (linked_repo and linked_repo.lower() != repo.lower() and number == str(issue_number))
 
@@ -1235,18 +1051,43 @@ def _is_contextual_refs(text: str, start: int, repo: str, issue_number: int) -> 
 def _assess_reference_text(text: str, repo: str, issue_number: int) -> dict[str, bool]:
     target = (repo.lower(), str(issue_number))
     raw_candidates = _closing_candidates(text, repo)
-    visible_text = _visible_reference_text(text)
+    visible_text = _visible_reference_text(text, repo)
     outside_candidates = _closing_candidates(visible_text, repo, require_target_boundary=True)
-    ref_starts = [candidate.start() for candidate in _REFS_CANDIDATE.finditer(visible_text)]
-    visible_refs = [_NON_CLOSING_REFERENCE.match(visible_text, start) for start in ref_starts]
-    refs_target = any(
-        m and m.group("num") == target[1] and not _PARAGRAPH_GAP.search(m[0]) for m in visible_refs
+    refs_target = False
+    # Ignore formatting boundaries for candidate detection only; a candidate
+    # assembled across those boundaries can never supply a reference.
+    if _REFERENCE_MARKUP in visible_text:
+        offsets = [i for i, ch in enumerate(visible_text) if ch != _REFERENCE_MARKUP]
+        candidate_text = visible_text.replace(_REFERENCE_MARKUP, "")
+    else:
+        offsets = range(len(visible_text))
+        candidate_text = visible_text
+    ref_starts = [m.start() for m in _REFS_CANDIDATE.finditer(candidate_text)]
+    bare_number = bool(_BARE_REFS_NUMBER.search(candidate_text))
+    bad_refs = (
+        bare_number
+        or _BAD_REFERENCE_LINK in visible_text
+        or bool(_INCOMPLETE_CLOSING.search(candidate_text) or _MALFORMED_CLOSING.search(candidate_text))
     )
-    # Other well-formed Refs may be contextual links, but cannot satisfy this Issue binding.
-    bad_refs = any(
-        m is None and not _is_contextual_refs(visible_text, start, repo, issue_number)
-        for start, m in zip(ref_starts, visible_refs, strict=True)
-    )
+    if candidate_text != visible_text and any(
+        offsets[m.end() - 1] - offsets[m.start()] != len(m[0]) - 1
+        for m in _CLOSING_REFERENCE.finditer(candidate_text)
+    ):
+        # Formatted closing spellings are not authority and cannot coexist with a valid Refs.
+        bad_refs = True
+    for start in ref_starts:
+        literal = _NON_CLOSING_REFERENCE.match(candidate_text, start)
+        if literal is not None:
+            # The entire spelling, including digits, must occupy contiguous
+            # token text. Formatting immediately before/after it is harmless.
+            if offsets[literal.end() - 1] - offsets[start] != len(literal[0]) - 1:
+                bad_refs = True
+            elif literal["num"] == target[1] and not _PARAGRAPH_GAP.search(literal[0]):
+                refs_target = True
+        elif not _is_contextual_refs(candidate_text, start, repo, issue_number) or not _is_contextual_refs(
+            visible_text, offsets[start], repo, issue_number
+        ):
+            bad_refs = True
     sections, _ = _extract_sections(visible_text)
     notes_info = sections.get("Notes")
     notes_value = _extract_notes_related_issue(notes_info[0]) if notes_info else None
@@ -1260,7 +1101,8 @@ def _assess_reference_text(text: str, repo: str, issue_number: int) -> dict[str,
         "closing_target_outside_fence_quote": any(candidate == target for candidate in outside_candidates),
         "refs_target": refs_target,
         "bad_refs": bad_refs,
-        "refs_candidate": notes_value is not None or bool(_REFS_CANDIDATE.search(text)),
+        "refs_candidate": notes_value is not None
+        or bool(_REFS_CANDIDATE.search(text) or _BARE_REFS_NUMBER.search(text)),
         "notes_only": notes_only,
     }
 
@@ -1643,28 +1485,30 @@ def _validated_native_close_facts(facts: object) -> dict | None:
     method = facts["merge_method"]
     if method is not None and (not isinstance(method, str) or method not in NATIVE_CLOSE_MERGE_METHODS):
         return None
-    if not isinstance(facts["pr_title"], str) or not isinstance(facts["pr_body"], str):
+
+    # A JSON string can contain lone surrogates even though it cannot be hashed as UTF-8.
+    def message_text(value: object) -> bool:
+        return isinstance(value, str) and re.search(r"[\ud800-\udfff]", value) is None
+
+    if not message_text(facts["pr_title"]) or not message_text(facts["pr_body"]):
         return None
     commits = facts["commit_messages"]
-    if (
-        not isinstance(commits, list)
-        or not commits
-        or not all(isinstance(message, str) for message in commits)
-    ):
+    if not isinstance(commits, list) or not commits or not all(map(message_text, commits)):
         return None
     final_message = facts["final_squash_message"]
     if final_message is not None:
         if not isinstance(final_message, dict) or set(final_message) != NATIVE_CLOSE_FINAL_MESSAGE_KEYS:
             return None
-        if not all(isinstance(final_message[key], str) for key in NATIVE_CLOSE_FINAL_MESSAGE_KEYS):
+        if not all(map(message_text, final_message.values())):
             return None
     return facts
 
 
 def _targets_issue(text: str, repo: str, issue_number: int) -> bool:
     """Whether `text` contains a closing keyword aimed at `(repo, issue_number)` (raw text, unmasked)."""
+    target = (repo.lower(), str(issue_number))
     return any(
-        candidate_repo == repo.lower() and int(number) == issue_number
+        (candidate_repo, number.lstrip("0")) == target
         for candidate_repo, number in _closing_candidates(text, repo)
     )
 
@@ -1710,9 +1554,9 @@ def evaluate_native_auto_close_risk(policy_result: object, native_facts: object)
     Issue would still be auto-closed), `fail_closed` (facts / settings / policy unusable) or
     `not_applicable` (the lane does not promise OPEN). Nothing here closes or merges anything.
 
-    The guarantee is time-bound: a human can change the final squash message or the relation after
-    this ran, so the merge-time caller must re-run it on the final message / relation, or merge the
-    verified message unchanged (`adopted_message_sha256`). A PR / Issue body hash alone proves neither.
+    The guarantee is time-bound: the merge-time caller must always recheck the final native relation.
+    Recheck the final message too, or use the verified message unchanged (`adopted_message_sha256`).
+    A PR / Issue body hash alone proves neither.
     """
     policy = policy_result if isinstance(policy_result, dict) else {}
     decision = policy.get("decision")
@@ -1789,7 +1633,12 @@ def evaluate_native_auto_close_risk(policy_result: object, native_facts: object)
                 )
             continue
         elif method == "merge":
-            sources = [("pr_title", facts["pr_title"]), ("pr_body", facts["pr_body"])]
+            title, body = facts["pr_title"], facts["pr_body"]
+            sources = [("pr_title", title), ("pr_body", body)]
+            # Do not assume merge-commit defaults: conservatively account for a
+            # title and body adopted together as well as separately.
+            if not any(_targets_issue(text, repo, issue_number) for _, text in sources):
+                sources.append(("pr_body", f"{title}\n\n{body}"))
             sources += [("commit_message", message) for message in facts["commit_messages"]]
         else:
             sources = [("commit_message", message) for message in facts["commit_messages"]]

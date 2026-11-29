@@ -12,8 +12,10 @@ result here is never a runtime PASS. No Reviewer SubAgent is dispatched, nothing
 from __future__ import annotations
 
 import copy
+import hashlib
 import importlib.util
 import json
+import os
 import re
 import subprocess
 import sys
@@ -100,6 +102,38 @@ def split_section(section: str) -> tuple[str, dict[str, str], str]:
     return prohibition, steps, rest
 
 
+# Check the authored procedure, not a parallel implementation of the Reviewer.
+REVIEW_BINDING_TERMS = {
+    "M2": ("--json number,url,state,body",),
+    "M3": (
+        "同じ判断入力",
+        "fresh 再取得分をすべて照合してから使う",
+        "linked Issue の repo・番号／URL・state・本文 SHA-256",
+        "identity（`id`／`html_url`／`issue_url`）・本文 SHA-256",
+        "投稿者（`user.id`／`user.login`）・authority（`author_association`）の実測値と照合結果",
+        "取得不能・欠落を非適用としない",
+    ),
+    "M4": ("M3 で束縛した base OID と HEAD", "`diff_base_sha` と固定比較範囲"),
+    "M6": ("判断入力の照合", '--pr-body="$PR_BODY"', '--issue-body="$ISSUE_BODY"'),
+    "M7": ("判断入力の照合", "Issue 本文 SHA-256 も照合"),
+    "M8": (
+        "両方の HEAD、REST の base ref/OID が判断入力と同じ",
+        "merge base が M4 の `diff_base_sha` と一致し、比較範囲も同一",
+        "base OID が変われば比較基点が同じでも不一致",
+        "linked Issue を fresh 取得し、repo・Issue identity・state・正確な本文 SHA-256 を照合",
+        "適用 decision comment は同じ REST GET で fresh 取得し、identity・正確な内容・投稿者・authority を照合",
+        "Issue とコメントそれぞれの文字列 `body` は末尾改行を保持する `jq -j '.body'` の SHA-256",
+        "M8 手順ログには M3 と同じ項目の fresh 実測値と一致結果、または確認済みの非適用を記録",
+        "同じ固定 query の全ページ、live merge settings",
+        "closing relation の集合、順序を保った commit の OID・message",
+        "`merge_settings`／`merge_method`／`final_squash_message` が M3/M6/M7 で使用した facts と一致",
+        "取得不能・不完全なら `APPROVE` せず最初から再レビュー",
+        "既存の上限どおり 1 回まで。再び不一致・照合不能なら `HUMAN_REVIEW_REQUIRED`",
+        "atomic snapshot や確認後の不変性を保証しない",
+    ),
+}
+
+
 def skill_problems(text: str) -> list[str]:
     problems: list[str] = []
     fm = frontmatter(text)
@@ -135,6 +169,10 @@ def skill_problems(text: str) -> list[str]:
     for step, needle in order:
         if needle not in steps.get(step, ""):
             problems.append(f"{step} no longer names {needle}")
+    for step, terms in REVIEW_BINDING_TERMS.items():
+        for term in terms:
+            if term not in steps.get(step, ""):
+                problems.append(f"{step} judgment binding lost: {term}")
     for status in (
         "pending_timeout",
         "no_checks",
@@ -324,6 +362,20 @@ def test_ac2_reference_evaluator_fails_closed_on_unusable_facts(tmp_path: Path, 
     )
     assert (malformed["decision"], malformed["reason_code"]) == ("fail_closed", "facts_invalid")
 
+    # A body-only edit preserving the marker can leave the policy result unchanged. The
+    # terminal procedure must compare independent M3/M8/body hashes, not just re-evaluate.
+    comment = d7._comment()
+    edited = {**comment, "body": comment["body"] + "追記された説明。\n"}
+    pr_body = f"Refs #{d7.ISSUE}\n{d7.A1_LINE}\n"
+    _, before = d7.run_reference(_case(tmp_path, "comment_before"), pr_body, comment=comment)
+    _, after = d7.run_reference(_case(tmp_path, "comment_after"), pr_body, comment=edited)
+    assert before == after
+    assert (after["reason_code"], after["body_verdict"]) == ("a1_explicit_decision", "valid")
+    assert (
+        hashlib.sha256(comment["body"].encode()).digest()
+        != hashlib.sha256(edited["body"].encode()).digest()
+    )
+
 
 def _git(cwd: Path, *args: str) -> str:
     return subprocess.run(
@@ -497,7 +549,8 @@ def test_ac2_deterministic_gate_reports_head_mismatch_and_never_exits_zero_on_mi
     rc, mismatch = run("abc", "def")
     assert rc == 1 and mismatch["g4"] == "fail"
     text = (ROOT / SKILL).read_text(encoding="utf-8")
-    m6 = next(ln for ln in text.splitlines() if "**M6 deterministic gate**" in ln)
+    _, steps, _ = split_section(manual_section(text))
+    m6, m7 = steps["M6"], steps["M7"]
     # Negative control (kept through D14): a g1/g2/g6 fail is never silently read as PASS, never
     # demoted to a warning without the explicit manual-only conditions, and M4 / M5 / M7 stay
     # mandatory. The D14 conditions themselves are pinned in test_i4_4d14_manual_review_operability.py.
@@ -511,6 +564,21 @@ def test_ac2_deterministic_gate_reports_head_mismatch_and_never_exits_zero_on_mi
     assert "M4／M5／M7 のいずれかが否定的・証拠不足なら" in m6
     assert "`APPROVE` は禁止" in m6
     assert "偽造せず" in m6
+    for needle in (
+        "g2 が (i)(iii)(iv) を満たし、他に blocker がなく、(ii) の M7 だけが未実行",
+        "M6 で g2 の確定を保留して M7 に進む",
+        "g2 を `PASS`・警告・blocker のいずれにも確定しない",
+        "不正・読取不能な旧 artifact や他の blocker は保留・緩和しない",
+    ):
+        assert needle in m6
+    for needle in (
+        "M6 で保留した g2 は M7 の結果後に確定",
+        "実 diff／AC evidence の肯定的な確認が完了し、(i)〜(iv) をすべて満たす場合だけ",
+        "M6 所定の `warnings[]` に記録する（`PASS` にはしない）",
+        "否定的・証拠不足・M7 未完了なら g2 は blocker",
+        "保留のまま M8 や verdict へ進まない",
+    ):
+        assert needle in m7
 
 
 # --- AC3: writes are forbidden and the claim stays bounded -------------------------------------
@@ -554,6 +622,8 @@ def test_ac4_output_contract_fields_and_step_log_are_declared() -> None:
     assert "`jq -j '.body'` の SHA-256 を M3" in steps["M8"]
     assert "同一 HEAD の編集を含む" in steps["M8"]
     assert "closing keyword の欠落だけを blocker にせず" in skill
+    assert "merge 直前に人間が final native relation を必ず再確認する" in skill
+    assert "message が同一でも relation の再確認は省略しない" in skill
     manual = manual_section(skill)
     dispatch = skill.split("\n## Dispatched Read-only Review (D15)\n", 1)[1].split("\n## ", 1)[0]
     assert "PR 番号／URL だけで開始し" in manual
@@ -577,6 +647,7 @@ def test_ac4_output_contract_fields_and_step_log_are_declared() -> None:
         "HTTP POST transport の例外は、D13/D15 の正規入口で M1 が確定した単一 PR",
         "2 つの固定 read-only GraphQL query と、それぞれのページ取得だけ",
         "固定 query で native facts（`closingIssuesReferences`・`commits`・照合用 identity）",
+        "適用時の M8 の再確認でも同じ query だけを使う",
         "既存 `ci_verdict_summary.py` の固定 `STATUS_CHECK_ROLLUP_QUERY` で current-head CI facts",
         "相互の代用はしない",
         "許可されない場合は迂回せず該当 step の blocker として停止",
@@ -646,7 +717,15 @@ def test_ac4_output_contract_fields_and_step_log_are_declared() -> None:
     assert "`ensure_closing_keyword` は発行せず" in step5
     terminal = step5.split("\n### PR 参照と Issue 完了の照合", 1)[1].split("\n### ", 1)[0]
     for needle in (
-        "repo・PR・HEAD・base 比較範囲（M8 と同じ規則）・state・Draft・title を独立に照合",
+        "repo・PR・HEAD・base ref・OID および固定比較基点・範囲（M8 と同じ規則）・state・Draft・title を独立に照合",
+        "linked Issue を fresh に取得し、repo・番号／URL・state（M8 と同じ表記に正規化）・文字列 `body` の SHA-256 を当該 reviewer completion の M3 と M8 の両方の実測値と照合",
+        "対象の A1 コメントを Reviewer と同じ REST GET で fresh に取得",
+        "identity（`id`／`html_url`／`issue_url`）・本文 SHA-256・投稿者（`user.id`／`user.login`）・authority（`author_association`）も M3 と M8 の両方の実測値と照合",
+        "Issue とコメントの本文は `jq -j '.body'` で末尾改行を保持して hash 化",
+        "marker が同じでもコメント本文 SHA-256 が異なれば不一致",
+        "照合済みの PR 本文と reference facts、および M3 と M8 の両方が非適用を示す",
+        "Issue／コメントの必要値・型・取得結果・M3/M8 の照合証跡が欠けるか不一致なら、非適用や evaluator の `valid` で代用せず停止",
+        "すべて一致した場合だけ、照合した同じ `$PR_JSON` の本文と fresh に取得して照合済みの Issue 本文・reference facts で `open-pr` の単一 evaluator を再実行",
         "同じ正規 Reviewer completion の M3 手順ログにある native check の `status: clear`",
         "control-plane は native facts の収集・再構成や native checker の再実行を行わない",
         "結果が欠落・不正・stale でも terminal approval に進めない",
@@ -654,6 +733,7 @@ def test_ac4_output_contract_fields_and_step_log_are_declared() -> None:
         "本文修正などの準備完了後に正規の D13/D15 で行った fresh review の M3/M8 に限る",
         "過去回のログは同一 HEAD／本文でも使わず",
         "Step 5 から自動 dispatch しない",
+        "native facts の固定 GraphQL query は Reviewer の M3 と M8 の再照合に限る",
         "M5 の固定 CI query は CI facts 専用で、いずれも Step 5 から実行しない",
         "merge 直前には人間が最終 native relation と最終メッセージを再確認",
     ):
@@ -663,6 +743,43 @@ def test_ac4_output_contract_fields_and_step_log_are_declared() -> None:
     assert "`status`／`reason_code`" in steps["M3"]
     assert "raw facts の受け渡しや出力 field の追加はしない" in steps["M3"]
     assert "state（表記を正規化）・Draft・title も M1 と照合" in steps["M8"]
+
+    binding = skill.split("**判断入力の照合**", 1)[1].split("出力は JSON object", 1)[0]
+    for term in (
+        "repo・PR・HEAD・base ref/OID・M4 の比較基点／範囲",
+        "PR state／Draft／title／本文 SHA-256",
+        "linked Issue identity／state／本文 SHA-256",
+        "decision comment の束縛と適用 native facts",
+        "完全一致した場合だけ使う。取得不能・必要値の欠落・不一致は blocker",
+        "取得失敗を `null` に置き換えない",
+    ):
+        assert term in binding
+    decision = skill.split("`decision_comment` は PR 本文", 1)[1].split("**判断入力の照合**", 1)[0]
+    assert "`user.id`／`user.login`" in decision and "`author_association`" in decision
+    assert "投稿者は照合だけに使い evaluator の既存 JSON には加えない" in decision
+
+    # Execute the actual shell example for both bodies: byte equality matters even on a fixed HEAD.
+    commands = re.findall(r"(?m)^IFS= read .+$", binding)
+    assert len(commands) == 2
+    for command, name in zip(commands, ("PR", "ISSUE"), strict=True):
+        expected = "本文\n\n"
+        for value in (expected, expected.rstrip("\n"), None, 7, "prefix\0suffix"):
+            proc = subprocess.run(
+                ["bash", "-ec", command + f"\nprintf '%s' \"${name}_BODY\""],
+                env={**os.environ, f"{name}_JSON": json.dumps({"body": value})},
+                capture_output=True,
+                check=False,
+                timeout=10,
+            )
+            if isinstance(value, str) and "\0" not in value:
+                assert proc.returncode == 0, proc.stderr
+                assert proc.stdout == value.encode()
+                assert (
+                    hashlib.sha256(proc.stdout).digest()
+                    == hashlib.sha256(expected.encode()).digest()
+                ) == (value == expected)
+            else:
+                assert proc.returncode != 0 and proc.stdout == b""
 
 
 # --- AC5: manifest, history, CI lane ------------------------------------------------------------
@@ -759,6 +876,11 @@ def test_neg_swapping_or_dropping_steps_and_dispatch_are_detected() -> None:
     dispatch = text.replace("8. **M8 ", "8. **M8 Agent(subagent_type=pr-reviewer) ", 1)
     assert any("SubAgent dispatch" in p for p in skill_problems(dispatch))
     assert any("section is missing" in p for p in skill_problems(text.replace(SECTION, "## X", 1)))
+    for step, terms in REVIEW_BINDING_TERMS.items():
+        for term in terms:
+            assert any(
+                f"{step} judgment binding lost: {term}" in p for p in _mutated(term, "omitted")
+            ), term
 
 
 def test_neg_a_new_script_is_detected(tmp_path: Path) -> None:

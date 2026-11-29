@@ -374,6 +374,13 @@ def test_ac2_reference_free_body_appends_only_refs(rig: Rig) -> None:
     again = _evaluate(body, A3_ISSUE)
     assert again["body_verdict"] == "valid" and again["pr_body_sha256"] == out["final_body_sha256"]
 
+    prose = BODY + "\nThe old Refs: format is no longer accepted.\n"
+    rig.set_state(prs=[])
+    rig.body_path.write_text(prose)
+    assert _evaluate(prose, A3_ISSUE)["body_reason"] == "reference_missing"
+    proc, _ = rig.run()
+    assert proc.returncode == 0 and _created_body(rig) == prose + f"\nRefs #{ISSUE}\n"
+
 
 def test_ac2_a_valid_caller_reference_is_preserved_byte_for_byte(rig: Rig) -> None:
     own = BODY + f"\nCloses #{ISSUE}\nRefs #60\n"
@@ -390,6 +397,10 @@ def test_ac2_existing_valid_refs_need_no_a1_or_runtime_applicability(rig: Rig) -
         f"- parent\n  - Context before this reference\n        Refs #{ISSUE}",
         f"- parent\n  - `\n  - Refs #{ISSUE}",
         f"Refs\n  #{ISSUE}",
+        f"<!-- issue linkage --> Refs #{ISSUE}",
+        f"<pre>sample</pre> Refs #{ISSUE} <!-- end -->",
+        f"<pre>sample</pre> <b>Refs #{ISSUE}</b>",
+        f'See [docs](x "opening\n2. ~~~example\nclosing") and Refs #{ISSUE}',
         f"> Quoted example\n\nRefs #{ISSUE}",
         f"> Quoted example\n## Outside quote\nRefs #{ISSUE}",
         f'[docs]: /path "example"\nRefs #{ISSUE}',
@@ -478,6 +489,22 @@ def test_ac2_evaluator_exit_zero_alone_is_not_permission(rig: Rig) -> None:
         f"> Quoted example\nCloses #{ISSUE}",
         f"Refs\n\n#{ISSUE}",
         f'[docs]: /path "Refs #{ISSUE}"',
+        f'[docs](x "opening\n2. Refs #{ISSUE}\nclosing")',
+        "Closes #oops",
+        "Closes https://github.com/o/r/issues/not-a-number",
+        f"Refs #{ISSUE}\n\nCloses #oops",
+        f"[Refs #{ISSUE}](https://github.com/other/repo/issues/{ISSUE})",
+        f"[Refs #{ISSUE}](//github.com/other/repo/issues/{ISSUE})",
+        f"Refs //github.com/other/repo/issues/{ISSUE}",
+        f"Refs #{ISSUE}\n\nRefs //github.com/other/repo/issues/{ISSUE}",
+        f"Refs #{ISSUE}\n\nCloses **#**",
+        f"Refs #{ISSUE}\n\nCloses [#999](https://github.com/other/repo/issues/999)",
+        "Refs **#999**",
+        rf"Refs \#{ISSUE}",
+        f"Refs &#35;{ISSUE}",
+        f"Refs #{ISSUE}\n\nRefs **#999**",
+        f"Refs #{ISSUE}\n\nRefs: other/repo#{ISSUE}",
+        f"Refs #{ISSUE}\n\nRefs https://github.com/other/repo/issues/{ISSUE}oops",
         f'[docs]: /path\n  "Refs #{ISSUE}"',
         f'[docs]: /path "Example\nRefs #{ISSUE}"',
         f'[docs]: /path "Example\nCloses #{ISSUE}"',
@@ -500,6 +527,14 @@ def test_ac2_evaluator_exit_zero_alone_is_not_permission(rig: Rig) -> None:
         "Refs #999",
         f"Refs other/repo#{ISSUE}",
         "Refs: 999",
+        "Refs 999",
+        "- Refs 999",
+        "Closes #",
+        "Closes https://github.com/o/r/issues/",
+        f"Refs #{ISSUE}\n\nRefs 999",
+        f"Refs #{ISSUE}\n\nCloses #",
+        f'[docs](/path "Refs #{ISSUE}")',
+        f'[outer ![img](/img)](/path "Refs #{ISSUE}")',
         f"Outdented paragraph\n\n    Refs #{ISSUE}",
         f"- parent\n  - child\n\n        Refs #{ISSUE}",
         f"- `\n- `Refs #{ISSUE}`",
@@ -670,6 +705,15 @@ def test_ac3_ambiguous_foreign_or_conflicting_prs_stop_with_no_write(
     proc, out = rig.run()
     stopped(proc, out, code)
     assert rig.creates() == [] and rig.writes() == []
+
+    if scenario == "cross_issue":
+        body = (
+            f'## 概要\n\n<a href="https://github.com/other/repo/issues/{ISSUE}">Refs #{ISSUE}</a>\n'
+        )
+        rig.set_state(prs=[mk_pr(rig, body=body)])
+        proc, out = rig.run()
+        stopped(proc, out, code)
+        assert rig.creates() == [] and rig.writes() == []
 
 
 def test_ac3_a_verified_empty_list_is_the_only_absence_that_creates(rig: Rig) -> None:
@@ -901,6 +945,13 @@ def test_ac4_guard_rejects_empty_or_escaped_bodies(rig: Rig) -> None:
         with pytest.raises(module.Stop):
             module.guard_body_file(bad)
     module.guard_body_file(BODY)
+
+    rig.set_state(issue={"number": ISSUE, "state": "OPEN", "body": NO_RVA_ISSUE})
+    for empty in ("", "x"):
+        rig.body_path.write_text(empty)
+        proc, out = rig.run()
+        stopped(proc, out, "E_BODY_GUARD")
+        assert rig.creates() == [] and rig.writes() == []
 
 
 # =============================================================================================
