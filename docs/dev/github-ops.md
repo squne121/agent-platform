@@ -76,6 +76,41 @@ key: value
 ~~~
 ```
 
+### PR 本文更新（明示操作）
+
+対話型 Claude Code の main session に既存 PR の**本文を変更する明示指示**があり、対象操作が承認済みで、セッションの既存人間認証と実効権限で実行できる場合に限る。既存 PR の再利用、PR 番号の通知、レビュー結果の受領は本文更新の指示ではない。再利用では何も書き込まない。Skill 起動の許可、CLI の allow、読み取り成功、Draft 作成成功はいずれも本文更新権限の証明ではない。この手順は Reviewer の read-only 境界を変更せず、controlled `pr_edit` や Bot/Broker の経路を有効化しない。Codex の操作経路は GitHub Trust Boundary に従う。
+
+#### 更新前の対象照合
+
+1. 指示・契約と trusted repo の設定から、`REPO`（`OWNER/REPO`）、`PR` と `ISSUE`（正の整数）、期待する head repository・head branch/SHA・base branch を確定する。現在 branch、候補本文、`GH_HOST` / `GH_REPO` の既定値から対象を推定しない。次の JSON を fresh read し、`number` と正規 URL（`https://github.com/$REPO/pull/$PR`、`https://github.com/$REPO/issues/$ISSUE`）、PR の `state: OPEN` と期待する head/base を照合する。head repository は owner と name の両方で照合し、同名の fork branch への取り違えを防ぐ。フィールド欠落・取得不能・不一致なら書かない。
+
+   ```bash
+   gh pr view "$PR" --repo "github.com/$REPO" --json number,url,state,headRepository,headRepositoryOwner,headRefName,headRefOid,baseRefName,body
+   gh issue view "$ISSUE" --repo "github.com/$REPO" --json number,url,state,body
+   ```
+
+2. **現行本文と候補本文の両方**を既存の D7 evaluator で個別に評価する。取得した JSON の `body` はデコードした文字列を UTF-8 のまま保存し、改行を足したり削ったりしない（例: 取得とフィールドの確認後に `jq -j '.body'`）。`EVAL_BODY` に評価する本文のファイル、`ISSUE_BODY` に fresh Issue 本文のファイル、`FACTS_FILE` に本文ごとの facts JSON を指定する。facts は `repo`（`OWNER/REPO`）、`issue_state`（`OPEN` / `CLOSED`）、`pr_number`（照合済みの JSON 整数）、`decision_comment` の 4 キーだけとする。
+
+   `Reference-Decision` がなければ `decision_comment` は `null`。ある場合は同じ `github.com/$REPO/issues/$ISSUE` のコメント URL であることを先に照合し、そこから得た `COMMENT_ID` を使い `gh api --hostname github.com --method GET "repos/$REPO/issues/comments/$COMMENT_ID"` で fresh read する。コメントの `html_url` を facts の `url` に入れ、`id`、`issue_url`、`author_association`、`body` と合わせて渡す。`html_url`・`id`・`issue_url`（`https://api.github.com/repos/$REPO/issues/$ISSUE`）も照合する。不明・不一致を `null` で代用しない。
+
+   ```bash
+   uv run --locked python3 .claude/skills/open-pr/scripts/validate_pr_body.py --evaluate-reference-policy \
+     --body-file "$EVAL_BODY" --linked-issue "$ISSUE" \
+     --linked-issue-body-file "$ISSUE_BODY" --reference-facts-file "$FACTS_FILE"
+   ```
+
+   両結果の `repo`・`issue_number`・`pr_number` が照合済みの対象と一致し、`decision` が `closing_required` または `nonclosing_required`、かつ `body_verdict` が `valid` の場合だけ続ける。終了コード 0 は許可を意味しない。不明・不正・別 Issue への紐付けは停止とし、候補の書き換えだけで紐付けを確定しない。参照規則は稼働中の evaluator が正本であり、未統合の `Refs` 既定値を前提にせず、判定を通すための `Closes` への変更もしない。
+
+3. `BODY_FILE` は検証済み候補のパスとする。上記 Pre-edit guard にかけ、読めない場合や guard 自体のエラーでも停止する。内容比較では CRLF を LF に置換し、末尾の LF だけをすべて除去する（空白や途中の改行は保持）。同一なら更新しない。送信直前に手順 1 と 2 の取得を繰り返し、対象・現行本文・Issue 本文・両本文の参照 facts に変化がなく、`sha256sum "$BODY_FILE"` の digest が候補の `pr_body_sha256` と一致するときだけ送信する。drift と hash の照合には内容比較用の正規化を使わない。
+
+```bash
+gh pr edit "$PR" --repo "github.com/$REPO" --body-file "$BODY_FILE"
+```
+
+#### 更新後の readback
+
+手順 1 と同じホスト・repo・番号で PR を fresh read し、対象と OPEN 状態が維持され、上記の限定正規化後の本文が検証済み候補と一致することを確認する。読み戻した本文は、手順 2 と同じ取得・評価方法で fresh Issue・コメント facts を使って再評価し、有効と確認できたときだけ成功とする。コマンド失敗、タイムアウト、取得不能、不一致を「未反映」と断定せず、read-only で判明した状態と未確認事項を報告する。再書き込みや自動巻き戻しはしない。直前照合と更新は不可分の処理ではない。
+
 ## Parent Issue の Machine-Readable Contract
 親 Issue が持つ機械可読な契約定義を扱う節。
 
