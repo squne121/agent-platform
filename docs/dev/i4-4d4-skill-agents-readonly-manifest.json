@@ -69,10 +69,35 @@
       "source_blob_sha1": "4d13baf0ac1754cda4265537d3a70538329018f8",
       "source_sha256": "906c91853e206c74aa05b00e4dd23d1b63c5fe4174d72c774d11cc8f98370795",
       "source_lines": 483,
-      "moved_sha256": "ecf3372c3a70f7a298c5cf2d789b2a1790b861ede5d80f4a86a684451e09d692",
-      "moved_lines": 483,
+      "moved_sha256": "70b53fee49441b27284d14e527f9747e91722208794e1a621e02c2ea4f875e00",
+      "moved_lines": 491,
       "verbatim": false,
       "intentional_diff": [
+        {
+          "moved": "- git mutation（add / commit / push / checkout）、上記の許可された read-only VC 以外の git 操作\n",
+          "source": "- git 操作（add / commit / push / checkout）\n",
+          "what": "Align destination read-only VC instructions; preserve existing role and effective permission boundaries"
+        },
+        {
+          "moved": "- `git add` / `git commit` / `git push` / `git checkout` 等の git mutation、および上記の許可された read-only VC 以外の git 操作\n",
+          "source": "- `git add` / `git commit` / `git push` / `git checkout` 等の git 操作\n",
+          "what": "Align destination read-only VC instructions; preserve existing role and effective permission boundaries"
+        },
+        {
+          "moved": "- ファイル書込み、上記の明示された read-only VC 以外の git 操作\n",
+          "source": "- ファイル書込み、git 操作\n",
+          "what": "Align destination read-only VC instructions; preserve existing role and effective permission boundaries"
+        },
+        {
+          "moved": "#### 現行 repository の read-only VC\n\n`git diff --check` と `gh repo view --json nameWithOwner` は、対象 Issue の有効な Verification Commands に逐語で記載され、呼び出し元が対象 repository / worktree と実行対象の契約を確認した場合に限り実行できる。既存 preflight の分類と実効 tool permission に従う。追加の引数・別コマンドへの一般化、認証変更、permission の回避は禁止する。`git diff --check` の結果は実際に検査した作業差分についてのみ報告し、commit 済み PR 全体の差分検証に読み替えない。`gh repo view --json nameWithOwner` は、exit code 0 に加えて、stdout JSON の `nameWithOwner` が呼び出し元の期待する repository に一致する場合に限り PASS とする。不一致、期待値未提供、出力欠落または不正は PASS にしない。実行済みの exit code は改変しない。この判定は下記の一般的な exit code 0 の分類に優先する。\n\n既存の manifest runner（`scripts/ci/run_stage1b1_tests.py`）は CI の正規 lane で利用する。現行 preflight が拒否する invocation を test-runner の文言で許可に変更しない。Issue VC と preflight / 実効 permission が不整合の場合は、該当 AC・逐語 command・既存 hash と未実行理由を呼び出し元に返し、契約の是正を求める。実効 permission の拒否などで必要な VC が未実行なら、通常の `TEST_VERDICT` を生成せず、該当 AC・逐語 command・既存 hash・未実行理由を呼び出し元に返して停止する。実行していない command の exit code・実行結果を作らない。別の command や CI 成功を、その VC の実行済み PASS に読み替えない。独立実行の結果契約は変更しない。\n\n#### pytest 実行規則（Issue #2892 が Issue #2467 AC8 を supersede）",
+          "source": "#### pytest 実行規則（Issue #2892 が Issue #2467 AC8 を supersede）",
+          "what": "Align destination read-only VC instructions; preserve existing role and effective permission boundaries"
+        },
+        {
+          "moved": "git diff --check\ngh repo view --json nameWithOwner\ngh pr view <番号> --json mergeable,mergeStateStatus\n",
+          "source": "gh pr view <番号> --json mergeable,mergeStateStatus\n",
+          "what": "Align destination read-only VC instructions; preserve existing role and effective permission boundaries"
+        },
         {
           "moved": "description: Issue contract の Verification Commands を実行し、AC ごとの PASS/FAIL を構造化報告する SubAgent。agent-platform では `uv run --locked ruff check .` / `uv run --locked ruff format --check .` / `uv run --locked pytest` / `bash scripts/check_public_hygiene.sh` を基本とし、追加の grep / test -f 等の決定論的検証も実行する。Bash 経由のファイル書き込みは行わない。mergeable 状態の検知も担当（CONFLICTING / DIRTY / BLOCKED / BEHIND）。\n",
           "source": "description: Issue contract の Verification Commands を実行し、AC ごとの PASS/FAIL を構造化報告する SubAgent。LOOP_PROTOCOL では pnpm typecheck / lint / test / build を基本とし、追加の grep / test -f 等の決定論的検証も実行する。Bash 経由のファイル書き込みは行わない。mergeable 状態の検知も担当（CONFLICTING / DIRTY / BLOCKED / BEHIND）。\n",
@@ -193,10 +218,30 @@
       "source_blob_sha1": "804f383ae1a1033890c97bd406fbbb672f054e54",
       "source_sha256": "e7aa4b4aa849dc379386ae14da6e5e325fd25e2342de5a389ebe9aec6c918fae",
       "source_lines": 473,
-      "moved_sha256": "c91487bfca245e2b44a23269cce3f3dbc60a0a05cfcea843584f71e41098bfb6",
-      "moved_lines": 473,
+      "moved_sha256": "d6dbbe3071158cc4666b17336c2d54653cdccb60dbac10a2783659448c61c210",
+      "moved_lines": 483,
       "verbatim": false,
       "intentional_diff": [
+        {
+          "moved": "    assert \"git add\" in forbidden_section\n    assert \"上記の許可された read-only VC 以外の git 操作\" in forbidden_section\n    assert \"現行 preflight が拒否する invocation を test-runner の文言で許可に変更しない\" in policy\n    assert \"実行していない command の exit code・実行結果を作らない\" in policy\n    assert \"不一致、期待値未提供、出力欠落または不正は PASS にしない\" in policy\n    assert \"一般的な exit code 0 の分類に優先する\" in policy\n    assert \"通常の `TEST_VERDICT` を生成せず\" in policy\n",
+          "source": "    assert \"git add\" in forbidden_section\n",
+          "what": "Destination read-only VC alignment; retain denial of all other git operations and arbitrary Python"
+        },
+        {
+          "moved": "        \"ファイル書込み、上記の明示された read-only VC 以外の git 操作\",",
+          "source": "        \"ファイル書込み、git 操作\",",
+          "what": "Destination read-only VC alignment; retain denial of all other git operations and arbitrary Python"
+        },
+        {
+          "moved": "    assert [line for line in allowed_lines if line.startswith(\"git\")] == [\"git diff --check\"]\n    assert [line for line in allowed_lines if line.startswith(\"gh repo\")] == [\n        \"gh repo view --json nameWithOwner\",\n    ]\n    for line in allowed_lines:\n        assert not line.startswith((\"uv run python\", \"uv run --locked python\"))\n        assert not line.startswith((\"gh pr edit\", \"gh pr create\", \"gh pr merge\", \"gh issue edit\"))",
+          "source": "    for line in allowed_lines:\n        assert not line.startswith(\"git\")\n        assert not line.startswith(\"uv run python\")",
+          "what": "Destination read-only VC alignment; retain denial of all other git operations and arbitrary Python"
+        },
+        {
+          "moved": "# pytest は repo-relative target 付きの 2 行のみ。任意 uv run・git mutation・書込みは許可行に無い。",
+          "source": "# pytest は repo-relative target 付きの 2 行のみ。target 省略形・任意 uv run・git・書込みは許可行に無い。",
+          "what": "Destination read-only VC alignment; retain denial of all other git operations and arbitrary Python"
+        },
         {
           "moved": "$ uv run --locked ruff check .\n",
           "source": "$ pnpm lint\n",

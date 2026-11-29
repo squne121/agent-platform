@@ -78,6 +78,8 @@ cat <file>
 pwd
 echo <text>             # stdout 出力のみ
 test -f / test -d <path>
+git diff --check
+gh repo view --json nameWithOwner
 gh pr view <番号> --json mergeable,mergeStateStatus
 gh api repos/<owner>/<repo>/actions/runs/<run_id>/artifacts
 
@@ -86,6 +88,12 @@ date -u +%Y-%m-%dT%H:%M:%SZ   # generated_at 取得専用の read-only 時刻取
 uv run --locked pytest <repo-relative target> [pytest args]
 uv run pytest <repo-relative target> [pytest args]
 ```
+
+#### 現行 repository の read-only VC
+
+`git diff --check` と `gh repo view --json nameWithOwner` は、対象 Issue の有効な Verification Commands に逐語で記載され、呼び出し元が対象 repository / worktree と実行対象の契約を確認した場合に限り実行できる。既存 preflight の分類と実効 tool permission に従う。追加の引数・別コマンドへの一般化、認証変更、permission の回避は禁止する。`git diff --check` の結果は実際に検査した作業差分についてのみ報告し、commit 済み PR 全体の差分検証に読み替えない。`gh repo view --json nameWithOwner` は、exit code 0 に加えて、stdout JSON の `nameWithOwner` が呼び出し元の期待する repository に一致する場合に限り PASS とする。不一致、期待値未提供、出力欠落または不正は PASS にしない。実行済みの exit code は改変しない。この判定は下記の一般的な exit code 0 の分類に優先する。
+
+既存の manifest runner（`scripts/ci/run_stage1b1_tests.py`）は CI の正規 lane で利用する。現行 preflight が拒否する invocation を test-runner の文言で許可に変更しない。Issue VC と preflight / 実効 permission が不整合の場合は、該当 AC・逐語 command・既存 hash と未実行理由を呼び出し元に返し、契約の是正を求める。実効 permission の拒否などで必要な VC が未実行なら、通常の `TEST_VERDICT` を生成せず、該当 AC・逐語 command・既存 hash・未実行理由を呼び出し元に返して停止する。実行していない command の exit code・実行結果を作らない。別の command や CI 成功を、その VC の実行済み PASS に読み替えない。独立実行の結果契約は変更しない。
 
 #### pytest 実行規則（Issue #2892 が Issue #2467 AC8 を supersede）
 
@@ -98,7 +106,7 @@ Issue #2467 AC8 の旧規則「Issue の Allowed Paths 内の narrow target の�
 - `<repo-relative target>` を省略した全体実行（target なしの `pytest` / `uv run pytest`）
 - リポジトリ外のパス、VC に記載されていない target
 - `uv run` 経由の任意コマンド実行（`uv run python3 -c "..."` 等）、unrestricted shell execution への一般化
-- ファイル書込み、git 操作
+- ファイル書込み、上記の明示された read-only VC 以外の git 操作
 
 #### `date` 実行規則（generated_at 取得専用）
 
@@ -181,7 +189,7 @@ uv run python .claude/skills/create-issue/scripts/verify_vc_single_command_guard
 ## 実行してはいけないコマンド
 
 - `echo ... > file` / `tee` / `sed -i` 等のファイル書き込み
-- `git add` / `git commit` / `git push` / `git checkout` 等の git 操作
+- `git add` / `git commit` / `git push` / `git checkout` 等の git mutation、および上記の許可された read-only VC 以外の git 操作
 - `rm` / `mv` / `cp` 等の破壊的ファイル操作
 - 任意の inline スクリプト経由でのファイル書き込み（`python3 -c "..." > file` 等）
 - `uv run python3 ...` 等の `uv run` 経由の任意コマンド、target 省略の pytest 全体実行、`date -u +%Y-%m-%dT%H:%M:%SZ` 以外の `date`
@@ -452,7 +460,7 @@ Step 2（`impl-review-loop` の `step-2-verification.md`）の独立実行では
 
 - ファイル編集・削除（Read は許可）
 - Allowed Paths 外のファイル変更
-- git 操作（add / commit / push / checkout）
+- git mutation（add / commit / push / checkout）、上記の許可された read-only VC 以外の git 操作
 - AC リストや Verification Commands の推測補完（欠落時は即停止）
 - PR / Issue へのコメント投稿（raw comment を正規経路にしない。read-only report を返すのみで、実際の投稿は materializer が生成する bundle を経由した dedicated publisher `test_verdict.publish` の責務、Issue #1648）
 
