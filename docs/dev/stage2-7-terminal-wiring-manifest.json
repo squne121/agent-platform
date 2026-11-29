@@ -201,9 +201,9 @@
         "deferred": 0
       },
       "stage1a-core-manifest.json": {
-        "collect": 956,
-        "ran": 956,
-        "deferred": 0
+        "collect": 995,
+        "ran": 990,
+        "deferred": 5
       },
       "stage1b1-leaf-manifest.json": {
         "collect": 299,
@@ -271,9 +271,9 @@
         "deferred": 0
       }
     },
-    "collect": 4776,
-    "ran": 4700,
-    "deferred": 76,
+    "collect": 4815,
+    "ran": 4734,
+    "deferred": 81,
     "note": "sums of the existing stage manifests plus this manifest; the per-lane runners (run_stage0_tests.py, run_stage1a_tests.py, run_stage1b1_tests.py <manifest>) verify each lane's real collect/ran/deferred/skip counts in CI. stage0 pins collect counts only."
   },
   "intentional_diffs": [
