@@ -1,0 +1,618 @@
+判定	移管元パス	理由コード	移管先基準パス	元 Git mode	元 blob SHA-1	保全バイト列 SHA-256	ゲーム側処置
+保全	.agents/mcp_config.json	remaining-tree-operational-source-or-fixture	-	100644	b002bd629d9b1360779375891e665d8bf708c905	5762c88c1df3deb229e9fd4aab566fd173440002862c21bb187314165dc11193	追跡ツリーから撤去（元履歴保持）
+元履歴参照	.agents/skills	obsolete-skill-discovery-symlink-not-followed	-	120000	454b8427cd757f30dc7fdb9a325d19c399770417		追跡ツリーから撤去（元履歴保持）
+元履歴参照	.claude/artifacts/context-mode/config-diff.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	0bde37bdc9de460b1d5046c329331068641f0352		追跡ツリーから撤去（元履歴保持）
+元履歴参照	.claude/artifacts/context-mode/ctx-doctor-result.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	509fce4780f1db378f47a6e7aa150bf9b07d6b23		追跡ツリーから撤去（元履歴保持）
+元履歴参照	.claude/artifacts/context-mode/cwd-comparison-result.json	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,environment	-	100644	ff27386beb83710cf6baeb36a826817c09be1991		追跡ツリーから撤去（元履歴保持）
+元履歴参照	.claude/artifacts/context-mode/deny-negative-test.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	baae01adb66f33ac9bb47b0911e7aa3d31046fcf		追跡ツリーから撤去（元履歴保持）
+元履歴参照	.claude/artifacts/context-mode/fetch-strict-negative-test.json	no-republication-selected; tracked-experiment-or-observation-record; indicators=network	-	100644	2ea56506c3af88dad0a29f096aae66b224fb6d80		追跡ツリーから撤去（元履歴保持）
+元履歴参照	.claude/artifacts/context-mode/permission-policy.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	03707bc23d1800166f0025af500e0213f544de42		追跡ツリーから撤去（元履歴保持）
+元履歴参照	.claude/artifacts/context-mode/persistence-proof.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	9bdda655136b427c001f8ee74ea0c702848509f5		追跡ツリーから撤去（元履歴保持）
+元履歴参照	.claude/artifacts/context-mode/profile-isolation.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	3f8de49e856e925be96a97667b27b7a54e20cda4		追跡ツリーから撤去（元履歴保持）
+元履歴参照	.claude/artifacts/context-mode/profile-scope-definition.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	9452495f433fd131935b0e4139392bd4b9d195ea		追跡ツリーから撤去（元履歴保持）
+元履歴参照	.claude/artifacts/context-mode/registered-tools.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	7bc9af0acb405a8d2003de3627b4a38131590c3e		追跡ツリーから撤去（元履歴保持）
+元履歴参照	.claude/artifacts/context-mode/version-provenance.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	69c8a688d23f275d50fbae8768acaad9d0217398		追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	.claude/rules/project-constitution.md	minimal-game-instructions-and-existing-secret-boundary	-	100644	520bfbe6b54cd439a3ecc9024243bfeaecfa988f		保持・必要箇所の参照整理
+保全	.claude/scripts/check_secret_policy.py	remaining-tree-operational-source-or-fixture	-	100644	185beb8928c250d6c0bdaa49bc9814a4434102bb	1fbd4b3af39bf55fd14da756a90a98eeac2faa24e409fb94fcdd029e3bb19b58	追跡ツリーから撤去（元履歴保持）
+保全	.claude/scripts/check_session_recording_policy.py	remaining-tree-operational-source-or-fixture	-	100644	baa5be36126fa05d2fafc9e55592557079cbdcdc	ce218c9bbbb71d161956efc598b76de00be41610c4d15f5d60fd8b2b9717cefe	追跡ツリーから撤去（元履歴保持）
+元履歴参照	.claude/scripts/check_session_recording_runtime_safety.py	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=credential,possible-secret-assignment,email	-	100644	b71c9aff9d4fdc833c013e2841c45b8f79f9d2b3		追跡ツリーから撤去（元履歴保持）
+保全	.claude/scripts/kill_switch_runtime_smoke.py	remaining-tree-operational-source-or-fixture	-	100644	44924a26511fa4872e99d28f7bf2eab5c43a5942	f271d8f518bc5579e39ff06c84ee17cbb200764696c1a6da208cb3eef0c8596f	追跡ツリーから撤去（元履歴保持）
+保全	.claude/scripts/lib/__init__.py	remaining-tree-operational-source-or-fixture	-	100644	21461c86d53e55bb5f38941e1e21d27ddf3be10f	7bd0bad7cc563806561cf9bca656aa2d2753e274d84a1b33384b304b6b460f0f	追跡ツリーから撤去（元履歴保持）
+元履歴参照	.claude/scripts/lib/latitude_telemetry_safety.py	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=possible-secret-assignment	-	100644	cd2fb770b9df7865098ea55909ab3746e3dc2ac4		追跡ツリーから撤去（元履歴保持）
+保全	.claude/scripts/secret_exposure_scanner.py	remaining-tree-operational-source-or-fixture	-	100644	2cffc16d51264605dc23cf7a2a977e40fdd1c2dc	745e07b9037e0ff7b95e982a0711fa794b610361ba7f942660c88b9a60e71204	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	.claude/settings.json	minimal-game-instructions-and-existing-secret-boundary	-	100644	f2821c017c3121a100f243ac23c78d46ead97212		保持・必要箇所の参照整理
+ゲーム側残置	.devcontainer/devcontainer.json	game-build-dev-environment	-	100644	6249d8bac7ae330cd373749b66a58f5da7679c50		保持・必要箇所の参照整理
+保全	.gemini/settings.json	remaining-tree-operational-source-or-fixture	-	100644	b4363896ef1ae712d07c8d721c9837151a62b8ee	c2fbd4c4938bb706f68ac4fd7f2a98cfb8f04f5ef299e751c7a67b457c5ecf12	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	.gitattributes	game-build-dev-environment	-	100644	fb511f6f6d1520e5290f8588a80d90e473224978		保持・必要箇所の参照整理
+ゲーム側残置	.github/CLAUDE.md	game-ci-deployment-or-review-config	-	100644	d7ea09f7796b56414c6cdd189d0efc91a086b917		保持・必要箇所の参照整理
+ゲーム側残置	.github/CODEOWNERS	game-ci-deployment-or-review-config	-	100644	14f798876422d111e9c284be972de059f434cf04		保持・必要箇所の参照整理
+ゲーム側残置	.github/ISSUE_TEMPLATE/bug-report.yml	ordinary-issue-template-to-simplify	-	100644	34dfa441250ff967de862baa9d7b3bcb137645e3		保持・必要箇所の参照整理
+ゲーム側残置	.github/ISSUE_TEMPLATE/config.yml	ordinary-issue-template-to-simplify	-	100644	3f6fca879f58dbaf9a3f14eb4dc293c50295b332		保持・必要箇所の参照整理
+ゲーム側残置	.github/ISSUE_TEMPLATE/feature-request.yml	ordinary-issue-template-to-simplify	-	100644	57156d83ce4129579006413c234d4bee5a76e780		保持・必要箇所の参照整理
+ゲーム側残置	.github/ISSUE_TEMPLATE/implementation.yml	ordinary-issue-template-to-simplify	-	100644	1132bab1ca1f25067e0f6a49694c977b56aca87e		保持・必要箇所の参照整理
+ゲーム側残置	.github/ISSUE_TEMPLATE/parent.yml	ordinary-issue-template-to-simplify	-	100644	a4d8b6469d22e559fc9c38eed40a2a67e639ce2a		保持・必要箇所の参照整理
+ゲーム側残置	.github/ISSUE_TEMPLATE/research.yml	ordinary-issue-template-to-simplify	-	100644	014c6d85106b3d5409b2c34ffd78d859a8393c7f		保持・必要箇所の参照整理
+ゲーム側残置	.github/actions/setup-node-pnpm/action.yml	game-ci-deployment-or-review-config	-	100644	a7fdce4e5f381a3b0bff1f66e37ec6977ffd855f		保持・必要箇所の参照整理
+ゲーム側残置	.github/actions/setup-python-uv/action.yml	game-ci-deployment-or-review-config	-	100644	ad902fa24ee310c3dd62c069ebcf35bd5bf57289		保持・必要箇所の参照整理
+保全	.github/ci/python-test-plan.json	remaining-tree-operational-source-or-fixture	-	100644	7e69587d07bd95709586c0e09e75e44080e414c9	6f7772bba5945c0cf10da5c25c0df8bea2d76bea1d302f6b5b85774bca49f22b	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	.github/pull_request_template.md	game-ci-deployment-or-review-config	-	100644	1410165d1f3bf08bff2ee4c19e571b739ff361e3		保持・必要箇所の参照整理
+保全	.github/workflows/agent-retro-index.yml	remaining-tree-operational-source-or-fixture	-	100644	4786b9a913005d61af30796e2b58f4a895d21d40	5f33c88f1cd5bc5cf8236de237ecb5c03a686cd54018eb03a4e3c4fa57ea2268	追跡ツリーから撤去（元履歴保持）
+保全	.github/workflows/check-hook-integrity.yml	remaining-tree-operational-source-or-fixture	-	100644	e5a97fa7dc891f20722e77b930de14e8bb95cba1	ee0100abf08a39c3c5e0737923795bb52cdbd04f6d02e7f66ca70b471b9ea0dc	追跡ツリーから撤去（元履歴保持）
+保全	.github/workflows/check-japanese.yml	remaining-tree-operational-source-or-fixture	-	100644	e3791cc48ebf1357c55ab0ba500e1589cfef97df	27eb232f09b9f613b203003ec3ed71feefc8b3867502abc9511a25a28576e4a2	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	.github/workflows/ci.yml	game-ci-deployment-or-review-config	-	100644	18044c2441784821878fb55cc376e6c87ca73ec1		保持・必要箇所の参照整理
+ゲーム側残置	.github/workflows/deploy-pages.yml	game-ci-deployment-or-review-config	-	100644	975a9424a2865e38ab4a24066934bb6ad0b81c41		保持・必要箇所の参照整理
+保全	.github/workflows/retro-live-verification.yml	remaining-tree-operational-source-or-fixture	-	100644	5eab81cd362678fd3928a131bd3f5b859817f181	f31f9d929284d21308a8569f3ca41274c806c9cb6e4d8bcb058b6385c96f0a51	追跡ツリーから撤去（元履歴保持）
+保全	.github/workflows/session-manifest.yml	remaining-tree-operational-source-or-fixture	-	100644	c9fc9c939e744f8cdd9f56a60df09aff03663864	3a5d9bc71356726e3a2cf4b5fd654375f42ff395f4837c0e2e4b2e02662aca80	追跡ツリーから撤去（元履歴保持）
+保全	.github/workflows/test-verdict-execution-record.yml	remaining-tree-operational-source-or-fixture	-	100644	50f51876d2e84d2f2fc27301f809a6896215affa	943aac8657ef814864888787d7e10d66ff398f2c872a7da537768397faf2796d	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	.github/workflows/visual-impact-trusted-consumer.yml	game-ci-deployment-or-review-config	-	100644	18ac76e70961c27da186fb1fa6ffc693f4c342ea		保持・必要箇所の参照整理
+ゲーム側残置	.gitignore	game-build-dev-environment	-	100644	d8bfaf50fa39882660bc2a4c16d19f9862b84255		保持・必要箇所の参照整理
+ゲーム側残置	.markdownlint-cli2.yaml	game-build-dev-environment	-	100644	05063991c794d597d43301171e87b3a99c862472		保持・必要箇所の参照整理
+ゲーム側残置	.python-version	game-build-dev-environment	-	100644	e4fba2183587225f216eeada4c78dfab6b2e65f5		保持・必要箇所の参照整理
+保全	.specify/init-options.json	remaining-tree-operational-source-or-fixture	-	100644	c616c73cd2c14ef898648313d8fe9fec72eb1e59	903a4628863c3c4649870ff691e89636da752b27bfea075f1c017e472214ef1e	追跡ツリーから撤去（元履歴保持）
+保全	.specify/integration.json	remaining-tree-operational-source-or-fixture	-	100644	47d2ba5263f38835c7c9ad2e13619e722c1af964	084f61847b2754e7a54cf3f0392553f4aedfd583a2876440137d925de9c8601f	追跡ツリーから撤去（元履歴保持）
+保全	.specify/integrations/claude.manifest.json	remaining-tree-operational-source-or-fixture	-	100644	c3a52fc42bdc6bc681bde8b5515e98a754c5bd46	b55071de55079a843c9b42c6ad23a7f1bfec580fe8623c5c86d7d97f48088418	追跡ツリーから撤去（元履歴保持）
+保全	.specify/integrations/speckit.manifest.json	remaining-tree-operational-source-or-fixture	-	100644	2b0bf3d22a08f514f9312392050cbca022653d10	5c3370908f4112100baec2f38500f7193b9d1531da083cfd19c3561e760ea97b	追跡ツリーから撤去（元履歴保持）
+保全	.specify/memory/constitution.md	remaining-tree-operational-source-or-fixture	-	100644	6754d7303d56bdd0ec6a7d6431e979456aaaea60	2a6cc7be6dd8ef14f5103a96fcdb24d1a9f84f640f57de722723412c2075e847	追跡ツリーから撤去（元履歴保持）
+保全	.specify/provenance/spec-kit-main-introduction.yml	remaining-tree-operational-source-or-fixture	-	100644	3a561840be02388e7eda03497d3cce18c832ec7a	5ecdcdda6331c6d0fea7f5ca97ed7d16908a25d77c0a734ceb2a1afe5713c8a3	追跡ツリーから撤去（元履歴保持）
+保全	.specify/provenance/upstream-generated-files.sha256	remaining-tree-operational-source-or-fixture	-	100644	afdec941929a9f63bcd901567563794550ffeac1	8fa2a8c38b2161bd2669cfa16e888b2197fcda50df18b75220ff4832b568d0ab	追跡ツリーから撤去（元履歴保持）
+保全	.specify/scripts/bash/check-prerequisites.sh	remaining-tree-operational-source-or-fixture	-	100755	88a555946070c3d6de2479a53b9345b404c6d737	aff361639c504b95a2901493f5022788adc01a6792fd37f132de8f57782e4b80	追跡ツリーから撤去（元履歴保持）
+保全	.specify/scripts/bash/common.sh	remaining-tree-operational-source-or-fixture	-	100755	03141e4462d35a40aa020226119c104a90008603	dd638316259e699fd466542c77ef16af5eb198efe0447c081f86b890db414ba8	追跡ツリーから撤去（元履歴保持）
+保全	.specify/scripts/bash/create-new-feature.sh	remaining-tree-operational-source-or-fixture	-	100755	c3537704f6e432d3bbdedec4d55c529055a6df13	bcf4964ca0c6c78717bb42d9e66b8c7e5ee82779cd96afc5aa7b08b75abe5790	追跡ツリーから撤去（元履歴保持）
+保全	.specify/scripts/bash/setup-plan.sh	remaining-tree-operational-source-or-fixture	-	100755	f2d2f6e6fcb5d426053b80ce34be7416384852cd	0d1d7a66de157b0be1385bb91aa71e5bf95550217abf47a73270dab0dc52895a	追跡ツリーから撤去（元履歴保持）
+保全	.specify/scripts/bash/setup-tasks.sh	remaining-tree-operational-source-or-fixture	-	100755	3f6a40b12d18efa3b0a35461dbbe9e84f50cc93c	e8d050c63c5afb664a8b671b0b0155513fb9cab0567b335e16b9eb035482aad2	追跡ツリーから撤去（元履歴保持）
+保全	.specify/templates/checklist-template.md	remaining-tree-operational-source-or-fixture	-	100644	c4aa1666eaa973bf249d1683fcab49b4717898e0	c37695297e5d3153d64f82c21223509940b13932046c7961c42d1d669516130c	追跡ツリーから撤去（元履歴保持）
+保全	.specify/templates/constitution-template.md	remaining-tree-operational-source-or-fixture	-	100644	a4670ff46919b276a4c9663b4ca51830108fcfc0	ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3	追跡ツリーから撤去（元履歴保持）
+保全	.specify/templates/plan-template.md	remaining-tree-operational-source-or-fixture	-	100644	92b96c716d4f01a83d82d298bfa72d3bb3521bd9	cc7f7979cf8d8836ec26492785affd80791d3422a2b745062ec695be8c985ef7	追跡ツリーから撤去（元履歴保持）
+保全	.specify/templates/spec-template.md	remaining-tree-operational-source-or-fixture	-	100644	ceb28776215a098e977650ac090c785dcbf53651	3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e	追跡ツリーから撤去（元履歴保持）
+保全	.specify/templates/tasks-template.md	remaining-tree-operational-source-or-fixture	-	100644	d46a1f1fb0a027e08fd758be547ac2ab198b445d	fc29a233f6f5a27ca31f1aa46b596af6500c627441c6e62b2bc4a1d721525842	追跡ツリーから撤去（元履歴保持）
+保全	.specify/workflows/speckit/workflow.yml	remaining-tree-operational-source-or-fixture	-	100644	f69efeaf46cff25f57487ab3f311716a069fb826	a3b7c17724df02c7f2ad4cfc58435dd428f11eaa13bd07fa5e46f7726142b2b7	追跡ツリーから撤去（元履歴保持）
+保全	.specify/workflows/workflow-registry.json	remaining-tree-operational-source-or-fixture	-	100644	af0df9030018b6a61100e2a3bfe89014dd753283	947b77e6f1b6bac8b4cadaebbda29b1dd67421874e721d7fc170af0da177039c	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	.textlint/prh.yml	game-build-dev-environment	-	100644	ef4d89304ced9a8947fcdf6b3ec8f9f16474a53f		保持・必要箇所の参照整理
+ゲーム側残置	.textlintignore	game-build-dev-environment	-	100644	6434f7f4fc1ffa645c5b68d98793df4fd236322b		保持・必要箇所の参照整理
+ゲーム側残置	.textlintrc	game-build-dev-environment	-	100644	ce6064fd988b9bcd11c482f18096fdaac3634014		保持・必要箇所の参照整理
+ゲーム側残置	AGENTS.md	game-build-dev-environment	-	100644	2e87b6d993b7b584ff43bfcdc68a2dc39403ad1a		保持・必要箇所の参照整理
+ゲーム側残置	CLAUDE.md	game-build-dev-environment	-	100644	e6758f8f4f5c304a53d144e34d5b3a1290db46bc		保持・必要箇所の参照整理
+ゲーム側残置	LICENSES/.gitkeep	game-source-spec-test-or-asset	-	100644	8b137891791fe96927ad78e64b0aad7bded08bdc		保持・必要箇所の参照整理
+ゲーム側残置	LICENSES/CLAUDE.md	game-source-spec-test-or-asset	-	100644	b8ecb1774493241a823572adba50e8eed43bb85e		保持・必要箇所の参照整理
+ゲーム側残置	LICENSES/README.md	game-source-spec-test-or-asset	-	100644	88ae928bd26a857ffd0fa7446a2cb5b3ae8edf99		保持・必要箇所の参照整理
+ゲーム側残置	README.md	game-build-dev-environment	-	100644	72ea65be13f04d037d202a186e2837707fdbbb48		保持・必要箇所の参照整理
+ゲーム側残置	SECURITY.md	game-build-dev-environment	-	100644	96bf2103fde0da3897be3b21e03445f0ca5f639a		保持・必要箇所の参照整理
+元履歴参照	artifacts/claude-code-spawn-observability-research/build_assessments.py	no-republication-selected; tracked-experiment-or-observation-record	-	100644	7ebd250a677ec4cdfb308b78d07cfd60dc853627		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/build_summary.py	no-republication-selected; tracked-experiment-or-observation-record	-	100644	63108bfabfc553a7351e8a4f26db80b5828b91df		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/code-analysis.md	no-republication-selected; tracked-experiment-or-observation-record	-	100644	d78917cf1dd1bf53cb0d3bd8e7446164e8c5d3bb		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/conclusion.md	no-republication-selected; tracked-experiment-or-observation-record	-	100644	5d66b488841599029e9274c4653c6083176e9313		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/control_lane_agents.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	d8ce2c3cb823e2ff2f481c0beb0a37331ffc336a		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-01.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-01.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	7ce0be3840da9d5e24aee7ea87e9650862d7e637		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-02.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-02.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	379a24963daa027e04747ce710b5beb0fe85303d		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-03.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-03.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	08aa846e665e50f5c96eb893888c2650d67d92ce		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-04.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-04.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	6b9c0f6ca41fc32ca4ee11c46341539221223e08		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-05.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-05.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	381e96690cd4660c445c0706f224521696c9a4c7		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-06.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-06.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	c544267695082cc00134a877c05a1905a5ea0995		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-07.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-07.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	d893fa33aaf51552539681fa76273f57f898a781		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-08.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-08.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	06ccac8adffe97bf99aa3014c99d1d80349cbdc9		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-09.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-09.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	85fcec8db2b47898abcafb724307e3a6514d1666		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-10.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-10.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	1bdcfbb68866f900f9d9d347a6c7e835482f2251		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-11.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-11.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	8a90cd1138589d309f46bdd1f986b974c4a3b444		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-12.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-12.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	623a7c49a9fdd75bf56a85ac5a96741dba8b4eab		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-13.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-13.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	bc7613b5c3033621462c90aa914552d08b47598a		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-14.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-14.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	3ae6d6534c549d41f52eae4c6f093bdcb0716c7e		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/control-15.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/control-15.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	4ba5b7bae643fa2c569979fd5bc76143d09ede84		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-01.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-01.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	b46699615ec778aac4ea25eeec9d106b837077db		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-02.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-02.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	9bdc0c3e59986104835a902874288a2b074471f4		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-03.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-03.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	702b0acc8d08717df68d487b902dbcf06270a0cf		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-04.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-04.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	af4f3bdcc2b652717aa2d70af812976c49377c70		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-05.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-05.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	03de38cedcf97564ef8011c07a10a318bc83d8e3		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-06.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-06.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	422bc8c63a560e0317b8f35fceb0cd4c6b64039d		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-07.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-07.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	e2fc2252c5103c94959d5e2ebe5ffbc5eba2e554		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-08.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-08.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	c3a3b04836451663074d73a5b3850c7255efbc13		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-09.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-09.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	034f664f3f5aa393d611a0253129d8e5a8d8ba6f		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-10.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-10.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	c60774f98af3db404f33f494f32716518939842f		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-11.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-11.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	cf71e0514bb106acca084824c25a3a7b136d2d58		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-12.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-12.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	e45e292213fed86b28cbdabff10ea8e91034356d		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-13.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-13.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	60cfd3adc254cdad0c2bfbbf73907b4277f24a9a		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-14.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-14.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	7bbe4ee479689e572d05349135f4bc48319750e3		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	artifacts/claude-code-spawn-observability-research/raw/production-15.stderr.txt	identical-active-blob	.claude/skills/create-issue/tests/__init__.py	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/raw/production-15.stdout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	4f17817097b020354093a6b56c33c4e4569752b2		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/reproduction-log.jsonl	no-republication-selected; tracked-experiment-or-observation-record	-	100644	6faab5f45bcf57a0be0d54029ec975a71f3be18c		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/reproduction-log.md	no-republication-selected; tracked-experiment-or-observation-record	-	100644	896dd013a3b496c1e7daf047b493cd4843a0a0f9		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/retry-policy-assessment.md	no-republication-selected; tracked-experiment-or-observation-record	-	100644	fcdd3b28aca173b907a4e924c7e48d58bfd8996f		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/run_spawn_observability_trials.py	no-republication-selected; tracked-experiment-or-observation-record	-	100644	f37e7f8650d34b313ef47fda653fc94e84d11fe5		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/session_local_settings.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	a87d7ff2bf7865199d67324b84f971c80f7aa93a		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/tests/__pycache__/test_conclusion_contract.cpython-312-pytest-9.0.3.pyc	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,environment	-	100644	7ea99e9a21788f15f05a8bddc0e641b89b7f1b31		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/tests/__pycache__/test_reproduction_log_contract.cpython-312-pytest-9.0.3.pyc	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,environment	-	100644	99e116bf14a3c8d5eae1d9f1513c8272431eb905		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/tests/__pycache__/test_reproduction_summary_contract.cpython-312-pytest-9.0.3.pyc	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,environment	-	100644	d272a93dc392b5bbb34da00488908d8ed3f6b831		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/tests/__pycache__/test_retry_policy_assessment_contract.cpython-312-pytest-9.0.3.pyc	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,environment	-	100644	6e2c345a575329b4f3bd2b01d58dd52ff6d903a7		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/tests/_research_contract_support.py	no-republication-selected; tracked-experiment-or-observation-record	-	100644	6750caa53aaf981bb1894f7af4d282b3a0e7b5a7		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/tests/test_code_analysis_contract.py	no-republication-selected; tracked-experiment-or-observation-record	-	100644	677c0a08c0facbedf08b24ba4d741e381c3fa134		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/tests/test_conclusion_contract.py	no-republication-selected; tracked-experiment-or-observation-record	-	100644	3938b7137d53d3ecd00ae9c17b79279275d068aa		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/tests/test_reproduction_log_contract.py	no-republication-selected; tracked-experiment-or-observation-record	-	100644	06dca055efbda806ff7c7a8e0a5466b6b0c0bcef		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/tests/test_reproduction_summary_contract.py	no-republication-selected; tracked-experiment-or-observation-record	-	100644	6cd0e95120f4854c2fbf7999de92f22832826aea		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/tests/test_retry_policy_assessment_contract.py	no-republication-selected; tracked-experiment-or-observation-record	-	100644	7d8ce80ed12ebbcc72060a6d065ae26bbe0a1539		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/claude-code-spawn-observability-research/trial-plan.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	fba79b014d2ab877b114c651fc39bbd765eec9a2		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/SHA256SUMS	no-republication-selected; tracked-experiment-or-observation-record	-	100644	10b46fe0d3a2a6ef519af1d1c865105c51340890		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/app-server-skills-list-roundtrip.json	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	15e45ab89a199ec6fcded3345ff7117931bd5300		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/custom-agent-dispatch-findings.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	68d3bf0676813f8be3ae21138eca8d7fadb19ac1		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/herdr-tui-smoke.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	83dc5f9f7416521620191fbec1a7508cc410a586		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/herdr-tui-transcript.txt	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment,email	-	100644	0c78c56666569014e2e2c31e005180219009e796		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/isolated-home-negative-control.json	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,environment	-	100644	fbb90dcef6f0b1ffb58a461f3adbd8f42f885c8a		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/isolated-home-positive-control.json	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,environment	-	100644	33c9d4d13c3e0cd5b5cbfbcd0f12b35e22462bf2		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/readonly-agent-dispatch-exec-events.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=uuid	-	100644	2fb3be2e18ec0775ec0d8b7b0612203d58c13bd3		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/readonly-agent-dispatch-parent-rollout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	f0799375575d8f6b35d8480a5d2cb9658a58066f		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/readonly-agent-dispatch-prompt.txt	no-republication-selected; tracked-experiment-or-observation-record	-	100644	a27d3793ce9b77386a3e1500c824249b07378419		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/readonly-agent-dispatch-subagent-rollout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	d999ef59c9f9ffe9e0e232288162dce7160c341f		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/readonly-agent-dispatch.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	6b3b76253bc4675c9a7bf8f0d87ff63ad192ec2c		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/root-runtime-probe-prompt.txt	no-republication-selected; tracked-experiment-or-observation-record	-	100644	2e3f916c4c21124d310db1e03fcee2a3721dbed0		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/root-runtime-probe-stderr.log	no-republication-selected; tracked-experiment-or-observation-record	-	100644	97f073da4b6841cacddb911aba7344ce0fc0cde3		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/root-runtime-probe-transcript.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=uuid	-	100644	773559e78e775013674c3d6d15769226a175cbbe		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/root-runtime-probe.json	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,environment	-	100644	9bcf8467e72e771d438af4f6392eb8d8d5634428		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/write-agent-dispatch-exec-events.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=uuid	-	100644	0a51c4318844b7e82e510859092c8db45cd88ad8		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/write-agent-dispatch-parent-rollout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	c88fa8b6976448bcb9ac5f36cf894af0c38ce454		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/write-agent-dispatch-prompt.txt	no-republication-selected; tracked-experiment-or-observation-record	-	100644	2e2a462038c15f229b1518c41a5758b75d104941		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/write-agent-dispatch-subagent-rollout.jsonl	no-republication-selected; tracked-experiment-or-observation-record; indicators=home,uuid,environment	-	100644	e9c9ed4d8d591049589a6a3e08480b597e482384		追跡ツリーから撤去（元履歴保持）
+元履歴参照	artifacts/codex-permission-profile-smoke/pr-1864/write-agent-dispatch.json	no-republication-selected; tracked-experiment-or-observation-record	-	100644	0abc6516189af8fcaf04dfc72033e686630b255f		追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	assets/.gitkeep	game-source-spec-test-or-asset	-	100644	8b137891791fe96927ad78e64b0aad7bded08bdc		保持・必要箇所の参照整理
+ゲーム側残置	assets/CLAUDE.md	game-source-spec-test-or-asset	-	100644	08240377949bb1e2484c6da75e0f5902aecc32bd		保持・必要箇所の参照整理
+ゲーム側残置	assets/README.md	game-source-spec-test-or-asset	-	100644	213dce5322c231f3a966fc4768a0765fe6c3fe93		保持・必要箇所の参照整理
+ゲーム側残置	docs/CLAUDE.md	game-spec-discovery-quality-or-current-workflow	-	100644	b0bc33e79504113839226691b54f4b29f59f358a		保持・必要箇所の参照整理
+ゲーム側残置	docs/adr/0001-architecture-baseline.md	game-spec-discovery-quality-or-current-workflow	-	100644	7377789f5d9a5fe71c15fc35acefd4ba38da36fb		保持・必要箇所の参照整理
+ゲーム側残置	docs/adr/0002-sdd-tool-adoption.md	game-spec-discovery-quality-or-current-workflow	-	100644	4dad7785d46ebcbabd315b28075b1ebc394b679d		保持・必要箇所の参照整理
+保全	docs/adr/0003-schema-catalog-adoption.md	remaining-tree-operational-source-or-fixture	-	100644	07b5b37e723e63ae6ce92b8592233e9d93bd459a	6bbe969ca8876f836aefbed3777412b42e8b1e52e51e823f58222d6ccf744bfc	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	docs/adr/0004-video-evidence-policy.md	game-spec-discovery-quality-or-current-workflow	-	100644	d6226b30e68f0e63b8b8c432f396bc785d9f0ea0		保持・必要箇所の参照整理
+保全	docs/adr/0005-cloud-pilot-success-result-artifact-placement.md	remaining-tree-operational-source-or-fixture	-	100644	0aeb7d842c360e255729abe3cba49b03a6fa4a0c	3e22ebb48dda991b1f20a96e6679fb6b62d8aae64ef84b989e600853ec862b91	追跡ツリーから撤去（元履歴保持）
+保全	docs/adr/0006-profile-provider-contract-capability-design.md	remaining-tree-operational-source-or-fixture	-	100644	db989d96486d365b2da2db616ed119f82e74e0cd	6b54edd69ba6640e674752ff6607686ed7f08ced35831a4f987a704b557dfe3b	追跡ツリーから撤去（元履歴保持）
+保全	docs/adr/0008-deterministic-evidence-vs-semantic-judgment.md	remaining-tree-operational-source-or-fixture	-	100644	944621f366f65273e8bb3500f73ceaf3e5eb48c8	c9223bcec4d2e7e0a3e446359a41572c02d9c87cd70b418a76fc1e7267482be3	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	docs/adr/0009-visual-impact-immutable-evidence-producer.md	game-spec-discovery-quality-or-current-workflow	-	100644	47c0f6b27c3471871e07d984f6143498d6dccb04		保持・必要箇所の参照整理
+ゲーム側残置	docs/adr/TEMPLATE.md	game-spec-discovery-quality-or-current-workflow	-	100644	08e7c2f18fb677c2ad706d3f6dafb3f57832d3b1		保持・必要箇所の参照整理
+元履歴参照	docs/dev/agent-capability-gaps.md	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=home,environment	-	100644	288c42522d2f4528e60ac96c823549283dafca0e		追跡ツリーから撤去（元履歴保持）
+保全	docs/dev/agent-observation-capability.md	remaining-tree-operational-source-or-fixture	-	100644	da283729a9dff846a03e71663bb69fc826a7ce7b	f43ccfe13b1fe4e245ff8799c007d46d3b918630667ccf97d7f2e988d58bab81	追跡ツリーから撤去（元履歴保持）
+保全	docs/dev/agent-session-hotspots.md	remaining-tree-operational-source-or-fixture	-	100644	99ef61643aacbbd0a858659c0a668fd47488ca24	ad5e6d2c4cb4e7616522e6f78ceacc6e59c5197aa06983ba892b32f4c4926f99	追跡ツリーから撤去（元履歴保持）
+保全	docs/dev/autonomy-policy.md	remaining-tree-operational-source-or-fixture	-	100644	01fa69c41ce89e514e7bdb7241d5810998b10dcd	6776b9e32aace007e07007f092b40d7efc3f9e9c716963557ac8d91acb406cf6	追跡ツリーから撤去（元履歴保持）
+保全	docs/dev/ci-close-evidence-bundle.md	remaining-tree-operational-source-or-fixture	-	100644	a99648fb85c7141bb25a85761e8d3223c5fb29be	56616fb51c4a4ce61e3ac1fd65925574752c3f1e9143484c87cbb6d62411c2c5	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	docs/dev/ci-operations.md	game-spec-discovery-quality-or-current-workflow	-	100644	8b20bd0a5725e0038d90adea6e2f36c699cb7a1e		保持・必要箇所の参照整理
+保全	docs/dev/claude-code-memory-policy.md	remaining-tree-operational-source-or-fixture	-	100644	68e5c9ee214a953b67bbe01b5596b1be4f081b4b	0b96e990e1f517f36c1dd1270bd261d37582101cdc7c78e859d73533232d8c44	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	docs/dev/current-focus.md	game-spec-discovery-quality-or-current-workflow	-	100644	be0e548bb66e267b855ac5c413cb90d0fd557690		保持・必要箇所の参照整理
+ゲーム側残置	docs/dev/directory-structure.md	game-spec-discovery-quality-or-current-workflow	-	100644	2ad6817e7a165866cf59bd018c49d007abf95e67		保持・必要箇所の参照整理
+保全	docs/dev/dor.md	remaining-tree-operational-source-or-fixture	-	100644	cfd546db0664851f035ab29449e8b4bd02bcbcfb	826ed42eb5ba975291c8f74c77b32f4b61d7d79d548609bec982b9261efddc3b	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	docs/dev/glossary.md	game-spec-discovery-quality-or-current-workflow	-	100644	f256b98ab537ea13c85f3e2846dbd23a9e711e2a		保持・必要箇所の参照整理
+ゲーム側残置	docs/dev/milestone-ops.md	game-spec-discovery-quality-or-current-workflow	-	100644	aef08d329b2c173872bbd9f82050d0ebcc53e6b6		保持・必要箇所の参照整理
+保全	docs/dev/onboarding/session-recording-tool.md	remaining-tree-operational-source-or-fixture	-	100644	8046bcfe03200490b074d2ab3ff91f2faba0ebd4	53ef71ae3ed0348fce822c4cb0664007d26a7df9309bf8a09ded4d820f4b014e	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	docs/dev/release-distribution-policy.md	game-spec-discovery-quality-or-current-workflow	-	100644	99dc165e5ff66d4c16cf0ecb1a118d410119bdf5		保持・必要箇所の参照整理
+保全	docs/dev/schema-governance.md	remaining-tree-operational-source-or-fixture	-	100644	659c2fa038356060209e2c1d0c405c70ac18c1be	edd8396e648b8c962ecf68cb385615da9209fbe1f83732b4f37ba434aa402bf4	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	docs/dev/test-lane-policy.md	game-spec-discovery-quality-or-current-workflow	-	100644	54b1acd0bf67b1842697a164e59645de4e1dcf7f		保持・必要箇所の参照整理
+ゲーム側残置	docs/dev/workflow.md	game-spec-discovery-quality-or-current-workflow	-	100644	0fdeddadc17aa50fd5c7b89cbdd79e14e4344745		保持・必要箇所の参照整理
+保全	docs/dev/workflows/README.md	remaining-tree-operational-source-or-fixture	-	100644	058522fbc105fe4f1858979cbd94c173c034936c	919ae815f12adca406046d4f22bf1d0b21408dab36dfce6284e65d81a305510c	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	docs/ops/branch-protection.md	game-spec-discovery-quality-or-current-workflow	-	100644	10cf9d164050426205980c356106f9f69151e8c3		保持・必要箇所の参照整理
+ゲーム側残置	docs/playtest/m2-combat-mvp.md	game-source-spec-test-or-asset	-	100644	62776db65e53b6f460833cadc0e1b3893c0424c3		保持・必要箇所の参照整理
+ゲーム側残置	docs/playtest/m3-loop-mvp.md	game-source-spec-test-or-asset	-	100644	ccd8f4508c2c48acf5bf87ef4e7700a6783d6336		保持・必要箇所の参照整理
+ゲーム側残置	docs/playtest/manual-playtest-runbook.md	game-source-spec-test-or-asset	-	100644	9535b3363c9073b163ec6d70349ff6533133c88f		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/CLAUDE.md	game-source-spec-test-or-asset	-	100644	7996662de5568f4251e63e62e1a2c15aad83d806		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/features/accessibility-save-policy.md	game-source-spec-test-or-asset	-	100644	f0c999c033e1b49755afd40f2a5523f77a0f2ec1		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/features/combat-core.md	game-source-spec-test-or-asset	-	100644	cd5a7e65b1df08b49628f86cb49a3c123194f39c		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/features/movement-projectile.md	game-source-spec-test-or-asset	-	100644	0e49d896d47640eb45a18ec5946c9108ab8c8789		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/features/persistence.md	game-source-spec-test-or-asset	-	100644	188552cc5adc38f84f3771675480e5a6dd827107		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/features/quick-save.md	game-source-spec-test-or-asset	-	100644	2ccc53ca19e6837617844fdc5730a3c2e6e2f623		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/features/resource.md	game-source-spec-test-or-asset	-	100644	056e2de334520aab16e653344e629f08d254efda		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/features/sortie.md	game-source-spec-test-or-asset	-	100644	ee72a087fcbe872404bfb9853dd4146edf5df64e		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/features/ui-information-architecture.md	game-source-spec-test-or-asset	-	100644	7d102f11cc0a0b0bc59bdc7996d6d00a7306afc5		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/features/unit-operations-and-npc-behavior.md	game-source-spec-test-or-asset	-	100644	c088a77874ab738fe85a405e607590b105dad4e9		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/features/upgrade.md	game-source-spec-test-or-asset	-	100644	8f1f4604ad2fa75df8db2cba6bee948687a0f2a4		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/game-design.md	game-source-spec-test-or-asset	-	100644	9bd22352ebf2d6c956219172031c1439d101c84d		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/game-logic.md	game-source-spec-test-or-asset	-	100644	3634c0c0b9ee0a263c37630ab9e45092f90e30ef		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/game-overview.md	game-source-spec-test-or-asset	-	100644	b392c7cae5445e1fc0e32b9779f619e93e128bea		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/game-thesis.md	game-source-spec-test-or-asset	-	100644	6d1242cb626f61aa0d3f35e3126ef1aa2963b8f4		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/mvp-scope.md	game-source-spec-test-or-asset	-	100644	f4e6f37fe86bd84b8da358d3bb977a05acfbea2d		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/playable-roadmap.md	game-source-spec-test-or-asset	-	100644	512d8bde564f573edd9ec04a4be33e0ed0648d3e		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/playtest-log.md	game-source-spec-test-or-asset	-	100644	98328c6326c05e596354152b4376a6df428482ec		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/playtest-protocol.md	game-source-spec-test-or-asset	-	100644	ee0e5a86670817984558bc9b6e79c798d02114f3		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/playtest-sessions/PT-20260529-001-movement-projectile-smoke.md	game-source-spec-test-or-asset	-	100644	ce520ad374c32800890ae59c19b775975de39735		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/playtest-sessions/PT-20260529-001-pr444-browser-automation.md	game-source-spec-test-or-asset	-	100644	93b780c199ed295483667094585586f5cc099154		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/playtest-sessions/PT-20260529-002-pr444-human-internal.md	game-source-spec-test-or-asset	-	100644	34a4c2e5a8ae62135fce12ce07f41e6986df4315		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/playtest-sessions/README.md	game-source-spec-test-or-asset	-	100644	e40bbd85ef1354509228167239571b40bb932e71		保持・必要箇所の参照整理
+ゲーム側残置	docs/product/requirements.md	game-source-spec-test-or-asset	-	100644	f57e9835558769593b9f9e9cff35f783f0c263e5		保持・必要箇所の参照整理
+元履歴参照	docs/research/acp-safety-boundary.md	no-republication-selected; tracked-experiment-or-observation-record	-	100644	dc6c36279b660facda68b0e0fee7fda9c508ceaf		追跡ツリーから撤去（元履歴保持）
+元履歴参照	docs/research/pr-1487-agy-fanout-e2e-evidence.md	no-republication-selected; tracked-experiment-or-observation-record; indicators=uuid	-	100644	7e29545f55a4327e0f61debe9e9caccd0106a18e		追跡ツリーから撤去（元履歴保持）
+保全	docs/schemas/cloud-pilot-success-result.schema.json	remaining-tree-operational-source-or-fixture	-	100644	40af8e46005fd89d91e95eb9ce98c486b902d581	95b7e53487d28803025cd0e965deee8ef562a6f9bff72afbb39a9c149ae16fb5	追跡ツリーから撤去（元履歴保持）
+元履歴参照	docs/schemas/examples/invalid-bad-head-sha.yaml	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=uuid	-	100644	e0ba7eb19341e6594459d8450f9c6e3eb1b95ed8		追跡ツリーから撤去（元履歴保持）
+保全	docs/schemas/examples/invalid-bad-manifest-id.yaml	remaining-tree-operational-source-or-fixture	-	100644	4da4e06bdf48ec91b1bfd92ee60b119e1a7d4d66	b9a647302c058b258e9f3e4d8a6c00a392a787698898f48d0e2bbba0354fab9f	追跡ツリーから撤去（元履歴保持）
+元履歴参照	docs/schemas/examples/invalid-missing-required.yaml	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=uuid	-	100644	cc0a2cc484f2f8fbc04a56e7f693e5d5a661b5a7		追跡ツリーから撤去（元履歴保持）
+元履歴参照	docs/schemas/examples/invalid-transcript-in-public-comment.yaml	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=home,uuid	-	100644	57e5ef2afa596aa627a44af22943ebdc61ea5f88		追跡ツリーから撤去（元履歴保持）
+元履歴参照	docs/schemas/examples/invalid-wrong-schema-const.yaml	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=uuid	-	100644	e944df6fabbdd5e8810adabb731c8eba8ee0096d		追跡ツリーから撤去（元履歴保持）
+元履歴参照	docs/schemas/examples/valid-impl-phase.yaml	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=uuid	-	100644	0f9bbc4005725aee67a935d8d8a070db04f46cdb		追跡ツリーから撤去（元履歴保持）
+元履歴参照	docs/schemas/examples/valid-issue-review.yaml	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=uuid	-	100644	97cc56efd333c7d7238ddf1a67edbbacd507b0a7		追跡ツリーから撤去（元履歴保持）
+元履歴参照	docs/schemas/examples/valid-merge-human.yaml	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=uuid	-	100644	fb5770163bbcbfce906a38780d6ff887a2bce2f4		追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	eslint.config.mjs	game-build-dev-environment	-	100644	e87a699bddc2eab29bd4091fe0cbf45e33f6ca81		保持・必要箇所の参照整理
+保全	fixtures/ci-test-reliability/invalid_cancelled_misclassification.json	remaining-tree-operational-source-or-fixture	-	100644	d892f049571a4b70348145c4b653d2bd483995d3	0e9176a089ded347b3f8754c6ee828cb11e0b2ecf1b8ddbc631bcfa4c80985dc	追跡ツリーから撤去（元履歴保持）
+保全	fixtures/ci-test-reliability/invalid_denominator_mismatch.json	remaining-tree-operational-source-or-fixture	-	100644	e5ebd1e29f8e9a7e7379947d63869030d6f932a2	a3210365cb19220b38173ad823c8b952bb042e87f62d25690101cd8e2d645cd9	追跡ツリーから撤去（元履歴保持）
+保全	fixtures/ci-test-reliability/invalid_retry_rerun_confusion.json	remaining-tree-operational-source-or-fixture	-	100644	9fe4258e0dc3a7cc1372f0536b9b3aee96ec1f38	97f4c325ef5b340ab355c7dd2d6e3640cca62bb3bda455fba729b27285e8dcbc	追跡ツリーから撤去（元履歴保持）
+保全	fixtures/ci-test-reliability/valid_fixed_design_workflow_runs.json	remaining-tree-operational-source-or-fixture	-	100644	56bb7a58a1085910f0c2fab1b434637d773bd714	b819ddebb50e4e97b56b314752d318d90e40c1701048f38c5af4c97b0df0d19b	追跡ツリーから撤去（元履歴保持）
+保全	fixtures/ci-test-reliability/valid_workflow_failure_rate_non_inferior.json	remaining-tree-operational-source-or-fixture	-	100644	56bb7a58a1085910f0c2fab1b434637d773bd714	b819ddebb50e4e97b56b314752d318d90e40c1701048f38c5af4c97b0df0d19b	追跡ツリーから撤去（元履歴保持）
+保全	fixtures/ci-test-reliability/valid_zero_before_failure_clopper_pearson.json	remaining-tree-operational-source-or-fixture	-	100644	774a8b29e0471df0166e41700e47e30f315ac5f3	fbfe84552f0a99efe824078e0be288b66f9bdf5ccfe5006b21666dbeb4df4941	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	index.html	game-build-dev-environment	-	100644	3329bf355f44549618b1a39541cd34737d460af4		保持・必要箇所の参照整理
+ゲーム側残置	package.json	game-build-dev-environment	-	100644	0f27f5185d8741a024a967797a2e2200bb60c4cd		保持・必要箇所の参照整理
+ゲーム側残置	playwright.config.ts	game-build-dev-environment	-	100644	c30ab356cd785a8f6320bdb0ed4b79e6c101d39c		保持・必要箇所の参照整理
+ゲーム側残置	pnpm-lock.yaml	game-build-dev-environment	-	100644	1b259e9ea651f0c697b8d3e78abd698e5907da1c		保持・必要箇所の参照整理
+ゲーム側残置	prek.toml	game-build-dev-environment	-	100644	b9f7bb820b16881eac25b0d3f2e02db4541a6eaa		保持・必要箇所の参照整理
+ゲーム側残置	public/favicon.svg	game-source-spec-test-or-asset	-	100644	6893eb13237060adc0c968a690149a49faa2d7d3		保持・必要箇所の参照整理
+ゲーム側残置	public/icons.svg	game-source-spec-test-or-asset	-	100644	e9522193d9f796a9748e9ad8c952a5df73c87db9		保持・必要箇所の参照整理
+ゲーム側残置	pyproject.toml	game-build-dev-environment	-	100644	5d23bf681bf723511f7048da64074c6b7d0db659		保持・必要箇所の参照整理
+元履歴参照	schemas/catalog.schema.json	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=network	-	100644	fae0ad3f946cc8bffef8dd19249c92776a4dfb89		追跡ツリーから撤去（元履歴保持）
+保全	schemas/catalog.yaml	remaining-tree-operational-source-or-fixture	-	100644	de126f23553fea113afe4d19187c4441de426975	0291bb6c2cc6df3fa0cdc79861f6d7d8c6bd7fd1a4a1d2848af1326cca70872b	追跡ツリーから撤去（元履歴保持）
+元履歴参照	schemas/tests/test_catalog.py	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=network	-	100644	7c247860848e8c28512e2470eef1022ecc095fb0		追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	scripts/CLAUDE.md	game-spec-discovery-quality-or-current-workflow	-	100644	3a4736334fa3f6ad9456e2afda94dad12f32549c		保持・必要箇所の参照整理
+保全	scripts/agent_ops_inventory.py	remaining-tree-operational-source-or-fixture	-	100644	74a4e9af3ab60521357ba674af1542f97a2cfec8	dca581872c9d512d761d7d2043efacea7b13955a08a28e171a5267e856bafffc	追跡ツリーから撤去（元履歴保持）
+保全	scripts/assert-chatgpt-retro-context-live.mjs	remaining-tree-operational-source-or-fixture	-	100644	3f955a932b7a8edebf1b4c26a175786c20a3b3a5	f6111c6f58b672bf5e0b79d4fdb4d4a79903e4e32b7ce218b5fcd63ad2cb627a	追跡ツリーから撤去（元履歴保持）
+保全	scripts/check-agent-operation-session-index.mjs	remaining-tree-operational-source-or-fixture	-	100644	e1a6002fdbe9c964de90d9ff0fd326314064eb29	5d5359b11c4a9afdfb1646d670dadfead33412c0a1996915c7e0727d6b1df141	追跡ツリーから撤去（元履歴保持）
+保全	scripts/check-agent-run-reports.mjs	remaining-tree-operational-source-or-fixture	-	100644	4dfd06dfae128a12cde04ac915b0fea812bad270	60f2aa746f3bada03a8fd26474a411f69e9a6f84a6636ee0e9b5e2d47592ad90	追跡ツリーから撤去（元履歴保持）
+保全	scripts/check-agent-session-manifests.mjs	remaining-tree-operational-source-or-fixture	-	100644	8da0fd2f08710deb278b9207446021694a93ff30	76f9a34305b325656d339d231ff68b820ae198289d305949dc74d6bc6122eb43	追跡ツリーから撤去（元履歴保持）
+保全	scripts/check-chatgpt-retro-e2e-proof.mjs	remaining-tree-operational-source-or-fixture	-	100644	116bca76517380da295bbf38b88a70fbfd200d9b	b6da9dec1527af132d2294cbf51fd79b83647bfca813fd8e0b67a41959f9b2c6	追跡ツリーから撤去（元履歴保持）
+保全	scripts/check-cloud-pilot-success-result.mjs	remaining-tree-operational-source-or-fixture	-	100644	66715b61a613098ac0e05f94c3e14294411729c6	8601c44980bf1bc693d91867404005b1efe90a80c43cda894b3a53534278cdb3	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	scripts/check-dist-e2e-boundary.mjs	game-build-preview-visual-validation-closure	-	100644	769eabe94c05e9dff41de1a53c6a1b71ffd44fa5		保持・必要箇所の参照整理
+ゲーム側残置	scripts/check-manual-playtest-env.mjs	game-build-preview-visual-validation-closure	-	100644	5aa116c38b06f0cfc8f92ab5324d20bca568a26d		保持・必要箇所の参照整理
+保全	scripts/check-retro-live-verification.mjs	remaining-tree-operational-source-or-fixture	-	100644	364c9260509b105a0692454aa012f7f30b152185	f6e1b50062e8a6a03f55fbc7d55de04acd4391207517363188753d4d56c65a2c	追跡ツリーから撤去（元履歴保持）
+保全	scripts/check-session-recording-smoke-verdict.mjs	remaining-tree-operational-source-or-fixture	-	100644	eb7a7ebaa6d6cf39469a4d8720b2e45922ff6c81	9be9f3d7d25551eec38fdc7ef3c71d3f48194c451f583b8bde378a735da656d0	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	scripts/check-visual-artifact-pipeline.py	game-build-preview-visual-validation-closure	-	100755	f2e1faa1c7ba1a59de7408407970063cd51bc081		保持・必要箇所の参照整理
+ゲーム側残置	scripts/check-visual-artifact-pipeline.sh	game-build-preview-visual-validation-closure	-	100755	3f2fc5ac2e314202a8dc3651304dc5698bc35b6a		保持・必要箇所の参照整理
+ゲーム側残置	scripts/check-vrt-snapshot-policy.py	game-build-preview-visual-validation-closure	-	100644	bf590866f7531cad0586120b80610df98d2f8ab9		保持・必要箇所の参照整理
+保全	scripts/check_agent_friendly_stdout.py	remaining-tree-operational-source-or-fixture	-	100644	058c40027e6e98796af150a1b981bc6d1d250c0e	0ef59cc56ab8d2247dab53a8f7192d7ea5f40e77b567d9b53de2439c657967b6	追跡ツリーから撤去（元履歴保持）
+保全	scripts/check_agent_hook_environment.py	remaining-tree-operational-source-or-fixture	-	100644	d13ed5a8a8357e25e6555e4ffbf8570326f27466	1441714b2fa1ca8153d7e08cc6bc102c7febd4c4ffb897637caaddb1e5b4fce2	追跡ツリーから撤去（元履歴保持）
+保全	scripts/check_agy_causal_claim_drift.py	remaining-tree-operational-source-or-fixture	-	100644	e452a81caea29bb6ef678a0b92079189521140d3	63ec0d1bbfacff880960c4d084bf054b167f61741d76c27ebc32c3676bc4edd0	追跡ツリーから撤去（元履歴保持）
+保全	scripts/check_claude_codex_agent_parity.py	remaining-tree-operational-source-or-fixture	-	100644	1861f87743960add857d1d54b2eda9d1ccda1e17	769c40158a562eae3918e694c094e34c36a408af1a2eb0be703f53cd30d7dec3	追跡ツリーから撤去（元履歴保持）
+保全	scripts/check_hook_boundaries.py	remaining-tree-operational-source-or-fixture	-	100644	a5e516def0d3f18cfb36fe542aecf694ae9ce5a3	40f2ee169f93a52cff332679f790ebefe647efef9af1210b038f69a131a0c328	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	scripts/check_input_command_schema.py	game-build-preview-visual-validation-closure	-	100644	b8590a21a8f46cd229536a5a8291cedd2ed4cf4b		保持・必要箇所の参照整理
+元履歴参照	scripts/check_local_main_branch_state.py	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=email	-	100644	ea8d39154893cc7c74b691c591a5c1931faf2734		追跡ツリーから撤去（元履歴保持）
+保全	scripts/check_post_merge_cleanup_boundary.py	remaining-tree-operational-source-or-fixture	-	100644	7aa344b04579ff3e6def640fe10e866f8649c96e	82ed4b265aefe21b58523e4104a46c0aac272f5de41a5e5dcdc2720f0deab08d	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/build_ci_reliability_assessment_v1.py	remaining-tree-operational-source-or-fixture	-	100644	3347845ddfd68486199269e3534bdbb1cfc22a4c	90846305373ae155fe9e0b8a1adeb16ef7d9ba2d687c534dacd9bab0e9487ce9	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/build_close_evidence_bundle_v1.py	remaining-tree-operational-source-or-fixture	-	100644	0554d94975d3776fbb3fc021dd0468005543c0ba	01bd67ee2fa793a258e784161c4f89fcecc858a670a0a57e75fef6964b275ee8	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/check_claude_settings_permissions.py	remaining-tree-operational-source-or-fixture	-	100644	582c98a5c09798e999f1adac0382fbfc58b523e8	ba548b1b13b06d9648587eb6f607ae06c5464a84fb90fb8ec617ad993329a523	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/check_python_invocation_policy.py	remaining-tree-operational-source-or-fixture	-	100644	814172c6bf9bcad2366bc9e7f894b07deb3c4b7c	60b58c7e2b0f353733d5e0d65234089fc53bcdb01f07509430db3ff346572b73	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/ci_job_snapshot.py	remaining-tree-operational-source-or-fixture	-	100644	cf583f0999cd8642a1e182ee72172954a8b3ad4b	52e15bd361c4a0db30b59daf74b5097dab64d821b63ad04a782a21bb66e687b6	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/collect_e2e_performance_benchmark.py	remaining-tree-operational-source-or-fixture	-	100644	2b3986b7052a054988b683b669eaa14e7c566a09	cfc72defdb15dc61a5ae0d248ac7cf61c3c90cfd834641f14e55c143bc4c962d	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/collect_nodeids_plugin.py	remaining-tree-operational-source-or-fixture	-	100644	60d663e13143252c65850f2da6db72175c878725	43fd96366b71954acff75b014d93548d6ad8025bf8862c5617be542ac928f25e	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/dispatch_close_evidence_publication_smoke_v1.py	remaining-tree-operational-source-or-fixture	-	100644	1b949a78350bf849b4d0b682e684154825495fd9	e70a2f0e5f1cd61ed212436cb4c79346fbbf1ab3b20bc4db81f83212cb3a821a	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/evaluate_python_test_aggregate.py	remaining-tree-operational-source-or-fixture	-	100644	159d9f33ec36c862b9ca3e31b3e9f73b58a19293	74887adc76b9315291dce23804c7d96ed929ed67e2a13e2c900eabaedb0d121f	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/fixtures/close_evidence/experiment_manifest.fixture.json	remaining-tree-operational-source-or-fixture	-	100644	13f787434e97321796152da1546e36a62db62448	d952f2456a0a624e3c3859cc6a6a15d06b67046405de2b6160a4d05232d80dbd	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/fixtures/close_evidence/performance_close_grade_result.fixture.json	remaining-tree-operational-source-or-fixture	-	100644	0a33560157ca5a804d23e251d357ee1dd93427b4	b8fdedd97a986e529f7d89e375ee55848ae2a3d3ca4cee3f5135c69ab82b5ef0	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/fixtures/close_evidence/reliability_close_grade_result.fixture.json	remaining-tree-operational-source-or-fixture	-	100644	6cae47e13fd5ef6f01687529d355ba5496f6c771	082b623b8baf23e8636be212d9d3fc6b05552d916cc23965e83e729a2728dcd7	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/fixtures/python_invocation_policy/compliant.md	remaining-tree-operational-source-or-fixture	-	100644	aaa5455bcb7f59f22be57657e63fbd4f8fd830ad	c76160a73360adba28368921a09ca8afeda96ac79308eed6bf0e3020f16976db	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/fixtures/python_invocation_policy/policy_example.md	remaining-tree-operational-source-or-fixture	-	100644	745bdb34833ff5a03a3135747fbc37d2e6ab710b	2f5cf8443cbab774a3a67941ae591f471508ce089c15bb9d6c29a14ea7792151	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/fixtures/python_invocation_policy/violations.md	remaining-tree-operational-source-or-fixture	-	100644	0c47fbe4675442f62820b5bfcd713d2d0ce17784	28702b356f4b3010766a71d1e541891eae682df801684ae53bc0e1b8093e13a4	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	scripts/ci/preview_playability_smoke.mjs	game-build-preview-visual-validation-closure	-	100644	68b2b4278f5912b7b6f74f4febdb1763a2118f76		保持・必要箇所の参照整理
+保全	scripts/ci/python_invocation_policy_exceptions.json	remaining-tree-operational-source-or-fixture	-	100644	be5bf89c44e6e321113fb25cc79b825d8a028d62	8e5324c7ccadabb8352344f16ec02676d52a39779399ba0ed1b1147a46190da3	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/python_test_plan.py	remaining-tree-operational-source-or-fixture	-	100644	e2c5138fddc1e867121aceb86fe8aa0343ff7621	ab3682d284ddc48c510fc257eff3a69e47a256ff6a5637976f20ca7127dae575	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/runtime_dependency_smoke.py	remaining-tree-operational-source-or-fixture	-	100644	e0801a93c65648979f0ee9f479973a55e749625c	1878ac26cbab8fe2a2ac37257ccccad7a1b29d878228a359447c68f1d82c073c	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/e2e_performance_benchmark/test_collect_e2e_performance_benchmark.py	remaining-tree-operational-source-or-fixture	-	100644	7f4f80d17478d408489a888338257a90c260eab6	1b9268ec90939c7988619a52d908b4b43aa5868004be0c757831d632f29919c3	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/e2e_performance_benchmark/test_collect_e2e_performance_benchmark_rerun_attempt.py	remaining-tree-operational-source-or-fixture	-	100644	eeeaf20a9396a52f3ffe605633d48a8741aa310a	7407b332ccd2e8f2ffb322bc211e5d7665ecdeeb619e45c54323c51177fb737e	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/test_build_ci_reliability_assessment_v1.py	remaining-tree-operational-source-or-fixture	-	100644	c50eb209fdad2128f6248c31b295e56b17efa494	268aa634582ae0c9843be69ffdd6bb6518e96f7d289b842b726b28e5da862772	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/test_build_close_evidence_bundle_v1.py	remaining-tree-operational-source-or-fixture	-	100644	270a1566e834534c314f3653323abea79f631946	29aff4e1c855b4d53d36253b89c3113f46c9cffff94db32963a2ba387dcf1b5a	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/test_check_claude_settings_permissions.py	remaining-tree-operational-source-or-fixture	-	100644	34e7528bae31e2eff6810549d8371d2f91200787	cc5ded23a95a8342fe57cd105ffc6b5f057c8c557b20194f9bf4c7f829ed1905	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/test_close_evidence_publication_receipt_digest_v1.py	remaining-tree-operational-source-or-fixture	-	100644	4af49875957b3ef4e25f0d5b03397a6647a1110a	ab80137a9170b780a746b5b5084a209279e3ab27a25e13a2bc21178fbf763964	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	scripts/ci/tests/test_deploy_pages_pnpm_setup.py	game-build-preview-visual-validation-closure	-	100644	9493fe6b79b55db2beffc41c70aa7a305d1e31ac		保持・必要箇所の参照整理
+保全	scripts/ci/tests/test_dispatch_close_evidence_publication_smoke_v1.py	remaining-tree-operational-source-or-fixture	-	100644	13456b5f809e4bcc40f8fa0fcd854cadccfd56b0	3fb339092c3d1487367699389705abc675262490e04fb90ece6257b6cc1f41d7	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/test_evaluate_python_test_aggregate.py	remaining-tree-operational-source-or-fixture	-	100644	068761f5e30c4e40de58ce5a69eeeff7ddfd6e94	0cdc68cf2d3a8f622b5853c46f11ea2919d1094c61ca97fdb1263efe7847710e	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/test_python_invocation_policy.py	remaining-tree-operational-source-or-fixture	-	100644	8d491d4a755f793bb92660190c018b384b0142fd	eb0e9d97f59e0f4285a2e132fa249e57f82e3e9a6b41bcc18869950983957d70	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/test_python_test_plan.py	remaining-tree-operational-source-or-fixture	-	100644	d028e4942def3996df1e4a974d0fa3c84e36539a	ca8a2fb293bca4d1fabed9187a052d298f386c63296be3c8f5032b8d6bc670a8	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/test_runtime_dependency_smoke.py	remaining-tree-operational-source-or-fixture	-	100644	f65889bdb78e0f40db462853d4912d4ba79d1249	2c60a9095e5833345a1555d8d5e2fb5fecf3a76e8da6d7da39df1865b59cbd3b	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/test_uv_toolchain_contract.py	remaining-tree-operational-source-or-fixture	-	100644	2ad8a03856667d693f04d25bbc1e30af99d174a5	487b924b20a90cb3a04f6e6add3ddcb0cdaf0b9e7a427623e1381476805b854e	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/test_validate_close_evidence_bundle_v1.py	remaining-tree-operational-source-or-fixture	-	100644	0eebd8d6d50f900217e0c3d36d1cee910d106175	f81252c43f45815e7b1bfbe04ad46a8e488fd6a3f92d2d7e3440bb44a3c3b29e	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/test_verify_ci_check_conclusions.py	remaining-tree-operational-source-or-fixture	-	100644	7381e5f2a23cd6b535d5d935224bfb9f7b7969a0	90019e569fee0cfa29897b541b9ad4ec3bc4254751b895c05117259768a2c51d	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/test_verify_python_test_lane.py	remaining-tree-operational-source-or-fixture	-	100644	6666daa28d9f86675baf455d4baea7701c9350eb	59ff9e7d8a0addfacbe3c7bbb2ac11f313a37cff227039c924801d33c5367577	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/tests/test_verify_ruff_configuration.py	remaining-tree-operational-source-or-fixture	-	100644	030e060f677e40bae0ad4086be8006b448d52b18	33b53b6e80b4644d337b17cd4c421b63d9203ba05072ce4c74f68153a6e141b6	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/validate_close_evidence_bundle_v1.py	remaining-tree-operational-source-or-fixture	-	100644	3940dc8de1046891ca9dfb8e4619870b6f665d61	32a8e73d11275776d271cc561545ed670750dcecef83802dcab3b0b8c6dceb73	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	scripts/ci/verify-e2e-lane-partition.mjs	game-build-preview-visual-validation-closure	-	100644	5d61b361c9f1ba58c81cd33325666d8ba21ad72e		保持・必要箇所の参照整理
+保全	scripts/ci/verify_ci_check_conclusions.py	remaining-tree-operational-source-or-fixture	-	100644	a168b403534c1c93cd3e8053cef5b443e654a945	3e8ba1d1b7c57c28481bb21c49dd47280cbb7cdbdf5e995be60dc43de531a0f4	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/verify_lane_union.py	remaining-tree-operational-source-or-fixture	-	100644	5727fb30e8a718085660946c28ddc461e46652cd	a14454672e9132a10e5d9d26416a6ea4d6fe18b2ef10fa2cb0589bad6dd50cc3	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/verify_python_test_lane.py	remaining-tree-operational-source-or-fixture	-	100644	23f8c9ab2191a067082688c627a010f2ffe819d9	3945c20f40576f83015491e6b9b4a9cd62772881eaca2b6481226f93fb9684da	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/verify_python_test_manifest.py	remaining-tree-operational-source-or-fixture	-	100644	c3abb9d1c36280e116672a4e6e9dc724af937704	0180ed97c7843d83f5696fb3b355f9d68186137309327bc4506f0036de251703	追跡ツリーから撤去（元履歴保持）
+保全	scripts/ci/verify_ruff_configuration.py	remaining-tree-operational-source-or-fixture	-	100644	1f962bf10ba10de00fd86167e4db5bbd7fe9ff31	fac44c15808a50fc41387a6ea2eeb414d46e6bc66fee15cebd8a59c9fdc4db9e	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	scripts/collect-playtest-env.mjs	game-build-preview-visual-validation-closure	-	100644	a2fa911ef2dff1a6010f4b4cab1f0147c31e15bf		保持・必要箇所の参照整理
+保全	scripts/collect-session-recording-smoke-evidence.mjs	remaining-tree-operational-source-or-fixture	-	100644	af77a1886d23a6a057a30f06da2b4a9575efb63d	917bed90f791fefac95e0ac4322390ca4679184ca0039641bc23630ed392bbc2	追跡ツリーから撤去（元履歴保持）
+保全	scripts/context_mode_storage_probe.py	remaining-tree-operational-source-or-fixture	-	100755	ba746a428480372fa9bc6f416f36f511f9ba455c	217dd87f56b34422c8bc19ef40a73a38a418b6cf4027420fb40ba3a991b48c03	追跡ツリーから撤去（元履歴保持）
+保全	scripts/dev-hooks/verify_precommit_trial.sh	remaining-tree-operational-source-or-fixture	-	100755	068873fb15ed6f14b9fa08fd3a0dfa43fdffbb92	746c65bc1fe332a4fac4e48b4f8c950fb7c8e372d9929ef83c00f603b151ce4b	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	scripts/e2e-control-marker-manifest.mjs	game-build-preview-visual-validation-closure	-	100644	a599da2295b085f67d167e7cf4459dfbca6cb9e3		保持・必要箇所の参照整理
+保全	scripts/e501_migration_guard.py	remaining-tree-operational-source-or-fixture	-	100644	468e52472818de140cfe9d7a5b8c3557c81e8c62	f4163e2ddfcdc44671b15078ef7ab3d498ef650bac68933b439748a61cd0d519	追跡ツリーから撤去（元履歴保持）
+保全	scripts/extract-agent-session-manifest-from-comment.mjs	remaining-tree-operational-source-or-fixture	-	100755	fb115692e7511ace6bc2730c14b0e1997a57b18d	ab93cdbd10a99d99b1c617fd923e26fb767261544720d21f594f0844aa25c32f	追跡ツリーから撤去（元履歴保持）
+保全	scripts/generate-retro-live-verification.mjs	remaining-tree-operational-source-or-fixture	-	100644	4c2642661bc02213cd9affdad97badedd1bd3b88	a41712b6205167ff0c5c6c2843eb889cfee763435cf369ca19c1ccfa065900ed	追跡ツリーから撤去（元履歴保持）
+保全	scripts/generate-session-manifest.mjs	remaining-tree-operational-source-or-fixture	-	100755	7b9e0c53cee85ed7868292cc2004afc37ba9978c	a4f59442696cf56c289f8078a9dcbe1cee86f572422ba7be4d68079bfd8fc725	追跡ツリーから撤去（元履歴保持）
+保全	scripts/lib/agent-run-report-validation.mjs	remaining-tree-operational-source-or-fixture	-	100644	fe9d3deeb003a237a2ab7c0d3dc8c7a53a4adeab	3162c10865b91ac74637bcc22e17a45bf6197d939c8f92711661748da4c21ae7	追跡ツリーから撤去（元履歴保持）
+保全	scripts/lib/agent-session-manifest-validation.mjs	remaining-tree-operational-source-or-fixture	-	100644	8fd0645e0d07938cc580e08be8290e373d5fbde5	a7ce7f3b188b00c036c6649aed99322648dc95f7d4064b4f53318277cee8669c	追跡ツリーから撤去（元履歴保持）
+保全	scripts/milestone_rollup.py	remaining-tree-operational-source-or-fixture	-	100644	16f211c46865545adb201f14d9e638e257ff66fc	48bd18973d35f96919f947d79c3c421dd7c386758eafa4650d6ced33a5daf1f3	追跡ツリーから撤去（元履歴保持）
+保全	scripts/post-retro-live-verification.mjs	remaining-tree-operational-source-or-fixture	-	100644	2a950aa2c8bf909e4b47d709ee7900d92d965e44	d36584a7a1f33e4baba97b1d8c977de25c0cc1c773c659c7264ceeb330ae9d10	追跡ツリーから撤去（元履歴保持）
+保全	scripts/pr_body_validator.py	remaining-tree-operational-source-or-fixture	-	100644	1c974da5b8f90b11de341b059ba0220d494e1855	cbe5c7774202c859fbe014506ab5c2b00620f0303d9986c3299adf661b024679	追跡ツリーから撤去（元履歴保持）
+保全	scripts/session-recording/bootstrap-source-bound-readiness.mjs	remaining-tree-operational-source-or-fixture	-	100644	7e2f382dbc73a5b465c96f10b8609e6c45605192	0bcdf0fe2427cb80db0a0cccdc3eca1b476651744e5e9a1e0b8b394eca209e60	追跡ツリーから撤去（元履歴保持）
+保全	scripts/session-recording/codex-metadata-scan.mjs	remaining-tree-operational-source-or-fixture	-	100644	606510a4417d033fde4b34299b1121fac704ed17	4c1710ef8cbfad82dfe2da27d1e1fafcc6c3e19cf61b588261385c7dd4595d6f	追跡ツリーから撤去（元履歴保持）
+保全	scripts/session-recording/codex-postrun-verifier.mjs	remaining-tree-operational-source-or-fixture	-	100644	0ed193347d741e42ef2960277db0423bc84c5201	61e3aa907de4f3436496dee030906323ef8e2aeefdaca8f30e294951651ced15	追跡ツリーから撤去（元履歴保持）
+保全	scripts/session-recording/collect-codex-pilot-metrics.mjs	remaining-tree-operational-source-or-fixture	-	100644	fcfe59fc760098c0ed0d6535836149668290dd42	bd216b72a3b9eb503f8742d5e739fbdd2dca0c7889f9cd0b4a29107abc99bb21	追跡ツリーから撤去（元履歴保持）
+保全	scripts/session-recording/resolve-codex-session-manifest-root.mjs	remaining-tree-operational-source-or-fixture	-	100644	d1e345cf406ad22af465285d81ee86c47de3e8d2	8c59023ad5cc201a857be4283010a5f373730f9cccfed784acf657900d0b1b3b	追跡ツリーから撤去（元履歴保持）
+保全	scripts/session-recording/write-codex-session-manifest.mjs	remaining-tree-operational-source-or-fixture	-	100644	918178ac4143deb144192edd77a22b6226778bfe	66cde714fcfb2826a9dad852b2970c280461d3f3fd4c2f5d7d5f67f9af3c68de	追跡ツリーから撤去（元履歴保持）
+保全	scripts/summarize_agent_transcript.py	remaining-tree-operational-source-or-fixture	-	100644	d40f3047b30f713bb63b1801a96913621d1589d9	ad8726f4185d484262dbdf2b46a98f3c63974d62d433c5d02fce840ba9173d4b	追跡ツリーから撤去（元履歴保持）
+元履歴参照	scripts/test_context_mode_fetch_strict.py	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=credential,network	-	100644	057cbabe2e9904ca34f71681075587abe1ab0e29		追跡ツリーから撤去（元履歴保持）
+保全	scripts/test_context_mode_permissions.py	remaining-tree-operational-source-or-fixture	-	100644	a7cbd7ce483867b2453b6c89047169751cac5cc2	3bb7b6e2b56f88cea760403709ecc2171b974c424e79389196411e23db061e75	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	scripts/tests/__init__.py	game-build-preview-visual-validation-closure	-	100644	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391		保持・必要箇所の参照整理
+保全	scripts/tests/test_check_agy_causal_claim_drift.py	remaining-tree-operational-source-or-fixture	-	100644	8c765d0028fb87fa1f96aa0d5d98562070a742d7	4d0f7f4bd3d0a261be5371ba9b2fb2bf0f5834fde5a848f80f0df93fc7714b28	追跡ツリーから撤去（元履歴保持）
+保全	scripts/tests/test_check_agy_causal_claim_drift_ci_gate.py	remaining-tree-operational-source-or-fixture	-	100644	15c0bf20b936d13c2f4166c2f54b909037f16330	e48a43dd007ed7a32c901c1cebff357b2850ca2729a1d3878011554578e1f6d8	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	scripts/tests/test_check_visual_artifact_pipeline.py	game-build-preview-visual-validation-closure	-	100644	864991a70fe9c188e2b92ce5159259af30345b23		保持・必要箇所の参照整理
+ゲーム側残置	scripts/tests/test_check_vrt_snapshot_policy.py	game-build-preview-visual-validation-closure	-	100644	da1c04c0bf28b9f9895d11b82798757e5349e989		保持・必要箇所の参照整理
+元履歴参照	scripts/tests/test_e501_migration_guard.py	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=email	-	100644	1a078db9b1ea2571e517b757a0f2601bf7b978ff		追跡ツリーから撤去（元履歴保持）
+保全	scripts/tests/test_milestone_rollup.py	remaining-tree-operational-source-or-fixture	-	100644	e340d6debbbde4cc4af25be6ff6657610d357110	3014a0d1e1421d464b7191aee4f4992a26f600b0a41f808e0588eaea70d62c0c	追跡ツリーから撤去（元履歴保持）
+保全	scripts/tests/test_pr_body_validator.py	remaining-tree-operational-source-or-fixture	-	100644	161db31c345a6ec2398ae1ff17b858eac9e09283	7e1dbf2947e51e8b6da308deb009d689bbd227dc9542deca0e93c6d785fd2d93	追跡ツリーから撤去（元履歴保持）
+保全	scripts/tests/test_validate_skill_contracts.py	remaining-tree-operational-source-or-fixture	-	100644	54876208d6ed534b31f6d007be753fb1720bf589	e1c7cbbda5472595ed84942f480e8cf3ae7de3582f3d8aeaa9a2eaaa580a1924	追跡ツリーから撤去（元履歴保持）
+保全	scripts/validate-agent-session-manifest.mjs	remaining-tree-operational-source-or-fixture	-	100755	b9c4aca7cced437da32834217151efd391a5c47f	fb8de67f0a30dce0cec8c0ffa04789bb17494d960953ad4071e0b5052a47f9f2	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	scripts/validate-roadmap-refs.mjs	game-build-preview-visual-validation-closure	-	100644	c3b1961d164c85ce341205ea5d6a03dc585ee53a		保持・必要箇所の参照整理
+保全	scripts/validate_skill_contracts.py	remaining-tree-operational-source-or-fixture	-	100644	880b59b4177dea61e4d8370c30eb54a6470ad922	377f32b4aa9888f0de1fd16aed6e37d5c7e915e8c5f76e79f841d65b8c95f409	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	scripts/verify-vitest-discovery-policy.mjs	game-build-preview-visual-validation-closure	-	100644	fec64a4b15f411d1878bc029fcbf8987e921d0b4		保持・必要箇所の参照整理
+ゲーム側残置	src/assets/hero.png	game-source-spec-test-or-asset	-	100644	02251f4b956c55af2d76fd0788124d7eee2b45eb		保持・必要箇所の参照整理
+ゲーム側残置	src/assets/typescript.svg	game-source-spec-test-or-asset	-	100644	6c9d69ce434daebca8efde5b116b7cd41dc99b0e		保持・必要箇所の参照整理
+ゲーム側残置	src/assets/vite.svg	game-source-spec-test-or-asset	-	100644	5101b674df391399da71c767aa5c976426c9dc7a		保持・必要箇所の参照整理
+ゲーム側残置	src/counter.ts	game-source-spec-test-or-asset	-	100644	9f629e86839426ec507333f1a7d10dcdb388b8c8		保持・必要箇所の参照整理
+ゲーム側残置	src/data/CLAUDE.md	game-source-spec-test-or-asset	-	100644	b887b384617fbc07c1842bb9ac856a4282a93442		保持・必要箇所の参照整理
+ゲーム側残置	src/data/README.md	game-source-spec-test-or-asset	-	100644	ce247995f9347c961d033658575a52e771b33b4d		保持・必要箇所の参照整理
+ゲーム側残置	src/data/enemies.ts	game-source-spec-test-or-asset	-	100644	44dba5a444f66bdf10cc2660fd6a79def0edf927		保持・必要箇所の参照整理
+ゲーム側残置	src/data/units.ts	game-source-spec-test-or-asset	-	100644	4fe27f763bf7aebdcdd8089aaeeef2f75f44bc38		保持・必要箇所の参照整理
+ゲーム側残置	src/data/upgrades.ts	game-source-spec-test-or-asset	-	100644	7d24ddcaad630b2a07180aaf1377c65a36b76bc0		保持・必要箇所の参照整理
+ゲーム側残置	src/data/weapons.ts	game-source-spec-test-or-asset	-	100644	bd78ea8b8ccc2faff1ab59acc08cb97558da3be5		保持・必要箇所の参照整理
+ゲーム側残置	src/entities/CLAUDE.md	game-source-spec-test-or-asset	-	100644	0436cf50c3a1dad3d16f79d1d6f9b4b988201188		保持・必要箇所の参照整理
+ゲーム側残置	src/entities/Components.ts	game-source-spec-test-or-asset	-	100644	4ce9bcac844904c449430a458d03b8a355fde025		保持・必要箇所の参照整理
+ゲーム側残置	src/entities/Entity.ts	game-source-spec-test-or-asset	-	100644	073754c8780cb1c29ed00f2c422b1bc4eec49b80		保持・必要箇所の参照整理
+ゲーム側残置	src/entities/Unit.ts	game-source-spec-test-or-asset	-	100644	eaf1d62d952825171adb4444075067f44b2c2edf		保持・必要箇所の参照整理
+ゲーム側残置	src/entities/index.ts	game-source-spec-test-or-asset	-	100644	bce7a6ba12fb39db7c951d914582b7a7cd88f375		保持・必要箇所の参照整理
+ゲーム側残置	src/input/CLAUDE.md	game-source-spec-test-or-asset	-	100644	b1fe1f996b682d96a7e6c9839d873b0dd03b2ea3		保持・必要箇所の参照整理
+ゲーム側残置	src/input/InputBindings.ts	game-source-spec-test-or-asset	-	100644	32f07f0aaf90d4ac59b51479236f0300ae78a39c		保持・必要箇所の参照整理
+ゲーム側残置	src/input/InputMapper.ts	game-source-spec-test-or-asset	-	100644	6d587d162fd4a7b739892949a5cae0847ba3fee6		保持・必要箇所の参照整理
+ゲーム側残置	src/input/InputState.ts	game-source-spec-test-or-asset	-	100644	077caf751fea42f991062cfab6435f60ed4ad4e8		保持・必要箇所の参照整理
+ゲーム側残置	src/input/index.ts	game-source-spec-test-or-asset	-	100644	2958a3abf780d8f7050ccb36c6ae3838d852be02		保持・必要箇所の参照整理
+ゲーム側残置	src/main.ts	game-source-spec-test-or-asset	-	100644	aa0923fd522a3264649699fa06fed17b4967804e		保持・必要箇所の参照整理
+ゲーム側残置	src/playtest/assistPlayerEventLog.ts	game-source-spec-test-or-asset	-	100644	359183388597b6ea3a8b6489f3570dc2464a90aa		保持・必要箇所の参照整理
+ゲーム側残置	src/render/CLAUDE.md	game-source-spec-test-or-asset	-	100644	9cff345034bce85215c96a92edb61f1d7d228e27		保持・必要箇所の参照整理
+ゲーム側残置	src/render/CanvasRenderer.ts	game-source-spec-test-or-asset	-	100644	8418d013b969a18105fc84ebf8637c24b53cf095		保持・必要箇所の参照整理
+ゲーム側残置	src/render/Viewport.ts	game-source-spec-test-or-asset	-	100644	2acdbe3977835b06931ecd55ff0b8ffde4edd99d		保持・必要箇所の参照整理
+ゲーム側残置	src/render/index.ts	game-source-spec-test-or-asset	-	100644	343521b3542454730105c1daa1322525af21d368		保持・必要箇所の参照整理
+ゲーム側残置	src/render/renderUtils.ts	game-source-spec-test-or-asset	-	100644	cc8950411d99b83ca3a58848aba6900b2c815678		保持・必要箇所の参照整理
+ゲーム側残置	src/state/CLAUDE.md	game-source-spec-test-or-asset	-	100644	eae2ef1e1c779bb64bbb571b6c40618b5cd9cfb8		保持・必要箇所の参照整理
+ゲーム側残置	src/state/GameState.ts	game-source-spec-test-or-asset	-	100644	24e75791977a2467f8746964c19b6c0df1e9c64a		保持・必要箇所の参照整理
+ゲーム側残置	src/state/SimulationConfig.ts	game-source-spec-test-or-asset	-	100644	672ff600ec87bb753efeb29fbf88d34063ad44f8		保持・必要箇所の参照整理
+ゲーム側残置	src/state/index.ts	game-source-spec-test-or-asset	-	100644	5088198a45c42d97fb7abb376525b066b3ac30ab		保持・必要箇所の参照整理
+ゲーム側残置	src/storage/CLAUDE.md	game-source-spec-test-or-asset	-	100644	67f522cff4c812ded42d6b5c3d62d59e502932d8		保持・必要箇所の参照整理
+ゲーム側残置	src/storage/LocalGameStorage.ts	game-source-spec-test-or-asset	-	100644	3a35ecb1a5b61c721cb973b5ccaa88dde1785b72		保持・必要箇所の参照整理
+ゲーム側残置	src/storage/index.ts	game-source-spec-test-or-asset	-	100644	a72fee41cc7e532e4ef0bb6a455bb6524cb6c6ab		保持・必要箇所の参照整理
+ゲーム側残置	src/style.css	game-source-spec-test-or-asset	-	100644	dc67a6f4ca150d71d6c59a9bf7deadeadc78fb22		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/AllyBehaviorSystem.ts	game-source-spec-test-or-asset	-	100644	93e460ccba82ad68b092ce52f045f80da4a51dd2		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/CLAUDE.md	game-source-spec-test-or-asset	-	100644	105225c39ff74814d5f0a95aa5b63ce1752f059d		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/CollisionSystem.ts	game-source-spec-test-or-asset	-	100644	178deed6cfc9a5c4563f0c70e8d6cbecc750577b		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/CombatSystem.ts	game-source-spec-test-or-asset	-	100644	5137ef6738d83cdc41a34670d545c0fbdcbfda3a		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/EnemyAISystem.ts	game-source-spec-test-or-asset	-	100644	daf878c5033b6aee516b8d94db0cd6e7b9fee460		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/EnemySpawnSystem.ts	game-source-spec-test-or-asset	-	100644	33b3b2e565b01f0c130ac4f3cd76b0539c2a5def		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/MovementSystem.ts	game-source-spec-test-or-asset	-	100644	6c75ba8999df9246fd077fe97b6053ba4947e3dd		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/PhaseTransitionSystem.ts	game-source-spec-test-or-asset	-	100644	e0669ba49d8122cf819f713bddd1c584eb5310f9		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/ProjectileSystem.ts	game-source-spec-test-or-asset	-	100644	c5dd89a4e17cb037729db0bba065a0e8034426b3		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/RewardSystem.ts	game-source-spec-test-or-asset	-	100644	c32a4c99eecad846fe93712624dbb6eb8f167078		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/SimulationLoop.ts	game-source-spec-test-or-asset	-	100644	f60dd45f0f741bccf27c772646b098856a649a72		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/SortieSystem.ts	game-source-spec-test-or-asset	-	100644	4f61b2110c42d5ead25f140b65f11bbfe15a5ce5		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/TargetingSystem.ts	game-source-spec-test-or-asset	-	100644	bd53ce979ed2e3232d8aa281281b91bda74b765f		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/UpgradeSystem.ts	game-source-spec-test-or-asset	-	100644	277bbe834ad4d1eea75ff4ef3cac91c372c8f460		保持・必要箇所の参照整理
+ゲーム側残置	src/systems/index.ts	game-source-spec-test-or-asset	-	100644	c85d4c6d81bc4e0286fa8686cf93a8233c59ac5b		保持・必要箇所の参照整理
+ゲーム側残置	src/ui/CLAUDE.md	game-source-spec-test-or-asset	-	100644	7d92189c4ba9ac7ef96dc34546950f99e3cf4cb6		保持・必要箇所の参照整理
+ゲーム側残置	src/ui/HudController.ts	game-source-spec-test-or-asset	-	100644	31eacf3b23aedefdc7d3a9448e5f86f86bc07e3a		保持・必要箇所の参照整理
+ゲーム側残置	src/ui/battleOverlay.ts	game-source-spec-test-or-asset	-	100644	cc24f19f776ed16e3e76941ef353dcc9f4d512d3		保持・必要箇所の参照整理
+ゲーム側残置	src/ui/combatHud.ts	game-source-spec-test-or-asset	-	100644	16fc9577e135e5637e01acbab7982264798f6466		保持・必要箇所の参照整理
+ゲーム側残置	src/ui/debugPause.ts	game-source-spec-test-or-asset	-	100644	7bb1b106c3fbaa92c3c7463c593da4ce6400716c		保持・必要箇所の参照整理
+ゲーム側残置	src/ui/index.ts	game-source-spec-test-or-asset	-	100644	60e66b422b53d922ef36b90307fe2ffab980984a		保持・必要箇所の参照整理
+ゲーム側残置	src/ui/phaseScreens.ts	game-source-spec-test-or-asset	-	100644	17170b040bef4c45a687c097c2e5c49d9b65683e		保持・必要箇所の参照整理
+ゲーム側残置	src/ui/playtestEvidence.ts	game-source-spec-test-or-asset	-	100644	bc5098be0dd6f3975e983cb7624c605546a94fa8		保持・必要箇所の参照整理
+ゲーム側残置	src/ui/productPause.ts	game-source-spec-test-or-asset	-	100644	a5e96974d66f5c46762ffd9ffb6aa006ba44b7f7		保持・必要箇所の参照整理
+ゲーム側残置	src/vite-env.d.ts	game-source-spec-test-or-asset	-	100644	4a30cbe07d1e331bf1ca2bb49ea2d5c3592401be		保持・必要箇所の参照整理
+ゲーム側残置	tests/.gitignore	game-test-discovery-or-build-boundary	-	100644	1cf00c3a8c918a8fa41c16d15770ef6c46643927		保持・必要箇所の参照整理
+ゲーム側残置	tests/CLAUDE.md	game-test-discovery-or-build-boundary	-	100644	fe5f40d53f7387f9607d4d1c7c70ac0b0a3c5129		保持・必要箇所の参照整理
+ゲーム側残置	tests/assist-player-canvas-renderer.test.ts	unit-test-imports-game-source	-	100644	7fa879eb251900da6cb0dcea029e77ead46c305a		保持・必要箇所の参照整理
+ゲーム側残置	tests/battle-overlay.test.ts	unit-test-imports-game-source	-	100644	108e5e41da215e7316e5f23fd26f549a759cefdf		保持・必要箇所の参照整理
+ゲーム側残置	tests/canvas-renderer-ui-boundary.test.ts	unit-test-imports-game-source	-	100644	fd1112a8e487d7f9b84a375718f36d27d32bb5e7		保持・必要箇所の参照整理
+ゲーム側残置	tests/canvas-renderer.test.ts	unit-test-imports-game-source	-	100644	576680850139575c1653c5ecc8058c453b2c1bee		保持・必要箇所の参照整理
+ゲーム側残置	tests/check-dist-e2e-boundary.test.ts	game-test-discovery-or-build-boundary	-	100644	28ba78044418569fbe95918cb3ed64e9b4128b22		保持・必要箇所の参照整理
+ゲーム側残置	tests/ci/fixtures/e2e_lane_partition_baseline_v1.json	existing-game-visual-regression-closure	-	100644	744b9c83ae763deeea79fe60a1447a40b0a999bb		保持・必要箇所の参照整理
+ゲーム側残置	tests/ci/fixtures/e2e_lane_partition_relocation_map_v1.json	existing-game-visual-regression-closure	-	100644	27b566a7a769e9201b5f0add7d682189b5d3d9a6		保持・必要箇所の参照整理
+ゲーム側残置	tests/ci/fixtures/responsive_canvas_matrix_contract_v1.json	existing-game-visual-regression-closure	-	100644	fe05ba342dc5206953f9dfba82ba912e1b4c3bdd		保持・必要箇所の参照整理
+保全	tests/ci/test_ci_performance_gate.py	remaining-tree-operational-source-or-fixture	-	100644	38e9332f0532d2296061097f9867983f9334f650	384ea97abdbc1fd5512d4e0bffd9226e8b2c0627395e9a122726141680d68941	追跡ツリーから撤去（元履歴保持）
+保全	tests/ci/test_ci_performance_gate_clock_alignment.py	remaining-tree-operational-source-or-fixture	-	100644	90cab8cdcbb1ce03acc4eedeaf49c5535c7b4353	554d56c9ccc331195d8046b4d08806507dcbb48343f3f68b67f31ad3236d6da6	追跡ツリーから撤去（元履歴保持）
+保全	tests/ci/test_ci_performance_gate_comparability_classification.py	remaining-tree-operational-source-or-fixture	-	100644	8bf45dec5ce60df795cd3f79bec2b0b49a5a1c33	5d6dbb6649ad31ea1caefa9d5bfed9de011ae4578f937074f11dfa105d0da45e	追跡ツリーから撤去（元履歴保持）
+保全	tests/ci/test_ci_performance_gate_evidence_hard_failure.py	remaining-tree-operational-source-or-fixture	-	100644	afa0d1807816bae57b1423167b5b3aba3b8650c4	3a9054a1fcb50c49a2d4dcd3895418f3df372a38b621497f579a09f021cf4dac	追跡ツリーから撤去（元履歴保持）
+保全	tests/ci/test_ci_performance_gate_fingerprint_validation.py	remaining-tree-operational-source-or-fixture	-	100644	8fc9337777deebf5e323e8565c150c197258301c	bcb0e2f99c487590c1dca370e51736c046aab0f82b8fef37e3294a93621c4b48	追跡ツリーから撤去（元履歴保持）
+保全	tests/ci/test_ci_performance_gate_paired_critical_path.py	remaining-tree-operational-source-or-fixture	-	100644	9aaea11b4203e18ba95744aae28017c2a938cc0a	b39a8b672b38edf8ac0a6a684ce61c49f2664d5a3fb2466ec0a0bb428938d999	追跡ツリーから撤去（元履歴保持）
+保全	tests/ci/test_ci_performance_gate_percentile_consistency.py	remaining-tree-operational-source-or-fixture	-	100644	a83c89106b2213de10eb298478fcd212dd8b7734	de00032e4136244100f5e7e0d1b09505fdda4696133ca0926f106c289f66c7fb	追跡ツリーから撤去（元履歴保持）
+保全	tests/ci/test_ci_performance_gate_post_filter_sample_floor.py	remaining-tree-operational-source-or-fixture	-	100644	0fb8f643b0259b74580175c66994f47d698dc7dc	d02aea7bbff4a3421e3a1d50c585a53a470a80e10ada9dc8d2df9bbf48ef0a1b	追跡ツリーから撤去（元履歴保持）
+保全	tests/ci/test_ci_performance_gate_rerun_attempt_selection.py	remaining-tree-operational-source-or-fixture	-	100644	f482c944bc05bf0b9df882dcfcce4ee648ca3e31	0b83d199d575dbe76df822f7b7f8ee57d8cc30e165ba8b6607ac6d8b83b3f3e2	追跡ツリーから撤去（元履歴保持）
+保全	tests/ci/test_ci_performance_gate_rerun_attempt_trust_boundary.py	remaining-tree-operational-source-or-fixture	-	100644	ebdb3c1482360bc38154751676170ddca2fbbc87	219ef1627e1ab94502fd424351eb20eab175a9fe34516ff174466fd00752b6d4	追跡ツリーから撤去（元履歴保持）
+保全	tests/ci/test_ci_reliability_production_wiring.py	remaining-tree-operational-source-or-fixture	-	100644	f6806c7ceb1bbc7391e5369879f88fdfba447fea	08eb14e33be737e2154f090c2b3659a2f732f96d7d9f67711c48cc47ac5db2b0	追跡ツリーから撤去（元履歴保持）
+保全	tests/ci/test_ci_verdict_summary_lane_classification.py	remaining-tree-operational-source-or-fixture	-	100644	324041a36d0c82e3e66f0f89124960e55e04f2d9	f388dfd61f4c989b11d9e447ca7932c71dc808f3e8c9ce106f988f2b976d2fd0	追跡ツリーから撤去（元履歴保持）
+保全	tests/ci/test_ci_verdict_summary_push_event.py	remaining-tree-operational-source-or-fixture	-	100644	eaf8271911cb30abf62bb678caf0d5c95ece529f	95982da680b9f31433bf0de83bfd92e61330d9e0d956c687746a404a154ee7be	追跡ツリーから撤去（元履歴保持）
+保全	tests/ci/test_ci_workflow_lane_partition.py	remaining-tree-operational-source-or-fixture	-	100644	dab332d4b617df24ee7f3dbe6c046973d526129a	c35edc7bd32ac8e20686bbce9a627141f50d4f084b18507e4dad8afb9f2826fb	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	tests/ci/test_playwright_lane_contract.py	game-build-preview-visual-validation-closure	-	100644	4e1b0ac015282f16317ee6186424eab141f84fb3		保持・必要箇所の参照整理
+ゲーム側残置	tests/ci/test_verify_e2e_lane_partition.py	game-build-preview-visual-validation-closure	-	100644	f7f04e88f81ac0c4f7c5fc7f3e0b47f18833309b		保持・必要箇所の参照整理
+ゲーム側残置	tests/ci/test_visual_artifact_pipeline_e2e_core_ownership.py	game-build-preview-visual-validation-closure	-	100644	2017de7a7cb8fcd919c3f24145beb7ff37a5dc27		保持・必要箇所の参照整理
+元履歴参照	tests/codex/test_cleanup_exec_branch_only.py	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=email	-	100644	524481c5fe1b44044ceb01311b250db4a3799c19		追跡ツリーから撤去（元履歴保持）
+元履歴参照	tests/codex/test_local_main_branch_guard.py	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=email	-	100644	553ad1258c26c399b86c3522f629b06c8e720025		追跡ツリーから撤去（元履歴保持）
+保全	tests/codex/test_run_scope_rollup_preflight.py	remaining-tree-operational-source-or-fixture	-	100644	87fd28c8e0ea11ea6052698554523e2cd0aa998f	9989a8f6a9d2749190f1af04ddbda1793e0acf9d7994d334f4dac4eaf1459662	追跡ツリーから撤去（元履歴保持）
+保全	tests/codex/test_scope_rollup_auth_capability.py	remaining-tree-operational-source-or-fixture	-	100644	824905907660740030adaeda5c6ecc0bea11709a	de07ee2b6e978394c106ae45babb0c5de5da8fc4c29d676ed2570bebe6456605	追跡ツリーから撤去（元履歴保持）
+保全	tests/codex/test_scope_rollup_graphql_pagination_v3.py	remaining-tree-operational-source-or-fixture	-	100644	52ec11b8644a43a3e76c404be854dcf3b492c0dc	7afc6ee5a91f51d0991ae578725dd95fdbd628bdad81036d6c06d87ebadfe58e	追跡ツリーから撤去（元履歴保持）
+元履歴参照	tests/codex/test_scope_rollup_run_exact_executor.py	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=email	-	100644	014b4d87b4978e09dfa0d5e95de0777956fdc1a9		追跡ツリーから撤去（元履歴保持）
+元履歴参照	tests/codex/test_worktree_bootstrap_command_policy.py	no-republication-selected; context-sensitive-source-not-asserted-secret; indicators=email	-	100644	ea12c1fff44fc1c1f3119caf89815323aad38b9c		追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	tests/collision-system.test.ts	unit-test-imports-game-source	-	100644	e686b6f87b4d8a9236116aabe2cfb972a2a2e8c3		保持・必要箇所の参照整理
+ゲーム側残置	tests/combat-system.test.ts	unit-test-imports-game-source	-	100644	27423f3f9fbaa5b86800f2b815b69174c800af29		保持・必要箇所の参照整理
+ゲーム側残置	tests/component/__negative_control__/__screenshots__/hidden-attachment-negative-control.vrt.test.ts/hidden-attachment-negative-control-chromium-linux.png	game-source-spec-test-or-asset	-	100644	43ffb41ba585f946dbbff1907470cb67f31e0fb4		保持・必要箇所の参照整理
+ゲーム側残置	tests/component/__negative_control__/hidden-attachment-negative-control.vrt.test.ts	game-source-spec-test-or-asset	-	100644	bab5cd25067b5024182161fcd42e590f7b496051		保持・必要箇所の参照整理
+ゲーム側残置	tests/component/__screenshots__/combat-hud-running.vrt.test.ts/combat-hud-critical-chromium-linux.png	game-source-spec-test-or-asset	-	100644	f04c27015660ea22436e28b770296c707c117564		保持・必要箇所の参照整理
+ゲーム側残置	tests/component/__screenshots__/combat-hud-running.vrt.test.ts/combat-hud-running-chromium-linux.png	game-source-spec-test-or-asset	-	100644	44e58652537770b02ec010d270cce476f38a4a89		保持・必要箇所の参照整理
+ゲーム側残置	tests/component/combat-hud-running.vrt.test.ts	game-source-spec-test-or-asset	-	100644	4abe89272675058401bb349e3af8c22f65db45cf		保持・必要箇所の参照整理
+ゲーム側残置	tests/component/tsconfig.json	game-source-spec-test-or-asset	-	100644	408fc5aefd536495a31c8c90691d8336ba18826b		保持・必要箇所の参照整理
+ゲーム側残置	tests/debug-pause-hud.test.ts	unit-test-imports-game-source	-	100644	4a7c0659af30ed025450d910e648798944662a1a		保持・必要箇所の参照整理
+ゲーム側残置	tests/debug-pause-resume.test.ts	unit-test-imports-game-source	-	100644	8532e039116058ce4ae49b8b53c3e287b833181e		保持・必要箇所の参照整理
+ゲーム側残置	tests/docs/validate-roadmap-refs.test.mjs	game-source-spec-test-or-asset	-	100644	68977531b2f4e50a0caeae99861a9a40738ea150		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/m2-combat-mvp.spec.ts/m2-defeat-overlay-baseline.png	game-source-spec-test-or-asset	-	100644	683e0b3982d44c4f07be92737952790c7fc6c493		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/m2-combat-mvp.spec.ts/m2-running-hud-baseline.png	game-source-spec-test-or-asset	-	100644	c2c53069d6cc81cb5cb2a0b673313a23603d97f0		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/m2-combat-mvp.spec.ts/m2-timeout-overlay-baseline.png	game-source-spec-test-or-asset	-	100644	33e7d2a220c9cee105d8888d78da9b7ee706a37e		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/phase-screens.spec.ts/load-menu-available.png	game-source-spec-test-or-asset	-	100644	70ce07e039f24f45e59bea70a1b434e7348209d3		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/phase-screens.spec.ts/load-menu-empty.png	game-source-spec-test-or-asset	-	100644	5a1246d944ba79c9a81afd6a1233a48f6e95d2a2		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/phase-screens.spec.ts/load-menu-failure.png	game-source-spec-test-or-asset	-	100644	5a1246d944ba79c9a81afd6a1233a48f6e95d2a2		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/phase-screens.spec.ts/preparation-default.png	game-source-spec-test-or-asset	-	100644	668df6586d592e609fa29e0f3dea76378c8a71d9		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/phase-screens.spec.ts/preparation-upgrade-available.png	game-source-spec-test-or-asset	-	100644	2a3264156bdce5ed09996ce11bdf3b5df571b8e2		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/phase-screens.spec.ts/running-minimal-hud.png	game-source-spec-test-or-asset	-	100644	2518ec9adfc3dacad8a5ba43f98244d87094b69a		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/phase-screens.spec.ts/title-menu.png	game-source-spec-test-or-asset	-	100644	a40d7c8bb02df444c7d8a927aaa3a4d5dc17d9a2		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/visual-overlay.spec.ts/vrt-result-timeout-overlay.png	game-source-spec-test-or-asset	-	100644	81b95920a7b57a63c4bfffd8356ce5ea1a6c72d7		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/visual-overlay.spec.ts/vrt-running-hud-overlay-1366x768.png	game-source-spec-test-or-asset	-	100644	46b08462b82473a475f4e9e29de8431df0f367b0		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/visual-overlay.spec.ts/vrt-running-hud-overlay-1437x1365-dpr0667.png	game-source-spec-test-or-asset	-	100644	7ca25345332d71067ac2a956ec60a318c3b10886		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/visual-overlay.spec.ts/vrt-running-hud-overlay-1920x1080.png	game-source-spec-test-or-asset	-	100644	bb614644ceaf36794a977a37500a23da4df8e7d8		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/visual-overlay.spec.ts/vrt-running-hud-overlay-375x667.png	game-source-spec-test-or-asset	-	100644	844dea9af7c55d11ec5d398dc3c14414c386ef5a		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/visual-overlay.spec.ts/vrt-running-hud-overlay.png	game-source-spec-test-or-asset	-	100644	a62ebc827b4a952a01ec35398ad05954310f4c06		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/__screenshots__/visual-overlay.spec.ts/vrt-running-hud-paused-overlay.png	game-source-spec-test-or-asset	-	100644	26302fbd3e658c3b6c79463d3f2ef187b5288723		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/assist-player-affordance-helpers.ts	game-source-spec-test-or-asset	-	100644	cd213c2d8229cce32784d179de21946f93931229		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/assist-player-affordance-responsive.spec.ts	game-source-spec-test-or-asset	-	100644	c059ff1ada8cc0d784dd3fb92e6ff6a5d0fb1e18		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/assist-player-affordance.spec.ts	game-source-spec-test-or-asset	-	100644	6800216fce68e394fb8086818440ecf10a706ef0		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/hud-hull-overflow.spec.ts	game-source-spec-test-or-asset	-	100644	3c5ceb3d43883a7136fc5f0571962a3fa6873f49		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/m2-combat-mvp.spec.ts	game-source-spec-test-or-asset	-	100644	25316fc9402391e5ec3c6d081f493128ed90ff98		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/m3-loop-mvp.spec.ts	game-source-spec-test-or-asset	-	100644	19e98b825d93b6634b4953c817295125c0f20582		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/m4-preview-namespace.spec.ts	game-source-spec-test-or-asset	-	100644	f3f8eb56ec764430827f888d07079a31d2162da2		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/m4-upgrade-loop.spec.ts	game-source-spec-test-or-asset	-	100644	cd448d954177b035778cc5576d6a4249f0b045fd		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/movement-projectile.spec.ts	game-source-spec-test-or-asset	-	100644	da9ff8c71b93f31ce2fc7146e2536127ec6863d6		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/phase-screens.spec.ts	game-source-spec-test-or-asset	-	100644	77ab5c89392c6a0e24793859d3bedb0c8627fdbc		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/product-pause.spec.ts	game-source-spec-test-or-asset	-	100644	782ecc19ae86eac7dcc76ef7b085a200caf62a45		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/tsconfig.json	game-source-spec-test-or-asset	-	100644	6efdc8a729ea21ef80dbbeadb6bbda29cad45576		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/visual-overlay.spec.ts	game-source-spec-test-or-asset	-	100644	c686f8c2f91eb2951b850882f1f904883084c49d		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/visual-scenario-fixture.spec.ts	game-source-spec-test-or-asset	-	100644	dd0150565027aeb02945daaf59ebd97cf400a628		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/visual-utils.ts	game-source-spec-test-or-asset	-	100644	1d8f052368b697cb41c9a8f88f7ba35033d254a7		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/visual.freeze.css	game-source-spec-test-or-asset	-	100644	6d9a965d2c86f9dff50e73926c7ee00fb35a5192		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/window.d.ts	game-source-spec-test-or-asset	-	100644	e96a9e78c13a2ddf720bb294f045f1902887d265		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/write-set-audit-helper.spec.ts	game-source-spec-test-or-asset	-	100644	81e2f1fe3991b0068031fb218e2395a65f65d09e		保持・必要箇所の参照整理
+ゲーム側残置	tests/e2e/write-set-audit-helper.ts	game-source-spec-test-or-asset	-	100644	d5cd09c2c97f107905c4f42b9633b498361378e1		保持・必要箇所の参照整理
+ゲーム側残置	tests/enemy-ai-system.test.ts	unit-test-imports-game-source	-	100644	beaac4fd41188df1bd0a9267fa8a9a48ea148461		保持・必要箇所の参照整理
+ゲーム側残置	tests/enemy-spawn-system.test.ts	unit-test-imports-game-source	-	100644	f1a1146fa176ce3d3bd6f246f9b1d466239f64ce		保持・必要箇所の参照整理
+ゲーム側残置	tests/eslint-ignore-policy.test.ts	game-test-discovery-or-build-boundary	-	100644	933b084e966bac1a478551b9e89938305cbd5580		保持・必要箇所の参照整理
+保全	tests/fixtures/cloud-pilot-success-result/invalid-adoption-ready-field-injected.md	remaining-tree-operational-source-or-fixture	-	100644	e194cbf793b43cbdb490548a353f758cff73cadd	74abba1bdc01101b67b7f6daac56afd037d20385f4dfc2c6c0e4878e764aa9cf	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-all-zero-trace-id.md	remaining-tree-operational-source-or-fixture	-	100644	929f835107684fbe6532ff965a287df8b6a3a28b	a939c482d7a9c8d11c66521417f0de054dd6329ead45b64b88389efde1724bbd	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-diagnostic-context-unknown-field.md	remaining-tree-operational-source-or-fixture	-	100644	cdcf1c91eb1f9f65f5870e61c94bb61f7994eee4	c432a47b779dbf5465adcaba71355b2a8b5bbfbe6509c8b073a2c8cd3241b57a	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-digest-canonicalization.md	remaining-tree-operational-source-or-fixture	-	100644	661aa33172d00b247180211a176ff927b34a224a	5dd7d58d76e60ae7366b6f3bf63af05beb4a18ae5e8da17190bfaac9042cd37e	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-digest-input-includes-marker.md	remaining-tree-operational-source-or-fixture	-	100644	68e29e150917cb91a213c7d6898d5b7f8c570a25	f7b64a123c5678f801a2508846333ace9c3bb9e64a0b70a2d9b1ffbbe7ec946e	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-duplicate-marker-comment.md	remaining-tree-operational-source-or-fixture	-	100644	c0365a371bb930a240abf6198220c8678ebe49e4	6340c1b2d2591b1546f0ab4f13c18b9d56d3b6d5abb2a3bfda84dcf8aecc0d0f	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-fenced-block-count.md	remaining-tree-operational-source-or-fixture	-	100644	2426b206b91452ef0ae5817dd4c7a5b318a7495b	91d56250151b8302b4e66bebb01dc2f5a417518355f2c9b79a0815dad421eb8e	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-fixture-only-adoption-ready-bypass.md	remaining-tree-operational-source-or-fixture	-	100644	29b697bea32bbf4db8010bff25b8921fab631ac2	678a29e79130592888b2bf1dcb15e1a9b6146ef2cf2aaaa38b84c5d4b4ed433e	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-forbidden-array-span-links.md	remaining-tree-operational-source-or-fixture	-	100644	b8f2ef8bd825a605274442bf2edeefb3f25bad9b	ab905a273d91a0574f0b239a19e9112e5e7d6c8539aa4aba9e90edb21826d476	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-forbidden-camelcase.md	remaining-tree-operational-source-or-fixture	-	100644	8291b819cd144bf1cf35e1b6aec11f3e938c740c	1d903120b84689505bbd9455de1edbdfad0aa3f277e1fee16346b1aa593d9d43	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-forbidden-dotted-key.md	remaining-tree-operational-source-or-fixture	-	100644	1bc9028e0d5ed0e3a47349ace1a4d1f61684fdff	baaf9f4d09a0183bba32054769245122b56b038d78963d51bcb0f3ce6b910920	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-forbidden-field-tracestate.md	remaining-tree-operational-source-or-fixture	-	100644	a73c7888d11298342b8a6a7b3a58339c7077c449	ed25e1387ff9a6fa2b8a89e4a54b31b0179e7449f0365eb069cd69cb3f86ecdd	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-forbidden-nested.md	remaining-tree-operational-source-or-fixture	-	100644	93237907438789d92b148de396d63e49bde160b5	65d319043be97496d4a3fab91c49b72a6e1ec7cb0f5d166c1d6434098964472b	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-gate-1326-open-real-target.md	remaining-tree-operational-source-or-fixture	-	100644	0f0def20474cad38129c67f528b7f60fc44358b2	60360112426e6868b9ef61dfa8d8dc1f4183beecd1c41d97866b91bec33aedd4	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-gate-identity-drift.md	remaining-tree-operational-source-or-fixture	-	100644	f3549a0c23de55c9188b4bc9daa68883f661c67a	7830902f1d9cb55647417a4e84c576948c2d90cf1fe874f3a8de7879a4c46326	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-gate-ref-evidence-mismatch.md	remaining-tree-operational-source-or-fixture	-	100644	d2667b843f92def806fac1703477832f905babd0	c061474c4747ec8e7b0079e9365b4373860de7b1a9ba948560b5c25d156c756f	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-generated-at-utc-offset.md	remaining-tree-operational-source-or-fixture	-	100644	1d72ef5d7a9a2db998a906c75f7afcfd549fef58	48ab4286948c5c552fea1eb8df42e885ae80d06f46a9419ce75167e63b278d0f	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-marker-injection-in-payload.md	remaining-tree-operational-source-or-fixture	-	100644	2d5a0b510263420f653e81a2fff513d098b39a6b	724213db8ed9babea1a0b30c8324be7904bf3022a5df7196bbe1af20e9973c9a	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-missing-required-key.md	remaining-tree-operational-source-or-fixture	-	100644	21ccf971307054bea528fce0d99d4177c70b43f7	48e485fd713b21d596c8acc938a9c727e7ad1ef13537ccb7caa5316c0ee0843c	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-number-exponent.md	remaining-tree-operational-source-or-fixture	-	100644	c810220c746d131a877cbe51e817629733ecc383	8ed0fa1a8e247be02eb75f8ae7784bf14ed55b1f08c69996a04dd4f499169ab5	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-numeric-exponent-fresh-digest.md	remaining-tree-operational-source-or-fixture	-	100644	29874d684b15c67daf4f979716f7e01574475b64	9f471ef681fd75894d9fa74f2840330479487662532caf26eade92e88f8d998d	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-optional-null-vs-absent.md	remaining-tree-operational-source-or-fixture	-	100644	988c0e602554741bf902cf3119f9297eef16761b	29415c1b3534a11997037614f318a0d9be5f0faed1696c7aa9ea470014aa6dac	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-outer-marker-duplicate.md	remaining-tree-operational-source-or-fixture	-	100644	2fbe3ab4b76e564a079a987be17c1a2f619bb78d	a2542950c063ce4003f2a23a6e087a0145961c926de9a9c8260ec5a6d645ec32	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-outer-parent-issue-mismatch.md	remaining-tree-operational-source-or-fixture	-	100644	bfa1dc9407509aa8b43312b2d89a68b956c781fb	dc8a32d1984afb79dfe42eb285f7faa2f0c66c5f3d80658d06370b2f677d947b	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-outer-result-id-mismatch.md	remaining-tree-operational-source-or-fixture	-	100644	dd66466b63054f410c2c044c269a35a81c6245ac	486bae96f4b95e6ce830d990212d9310be9bf24003795626464f04743f260ab2	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-public-correlation-id-is-raw-trace-id.md	remaining-tree-operational-source-or-fixture	-	100644	34346183137199b2d56cd9a13241e9332a1f2e62	77444ab19430d2acd4c808a6773db068c7e8e88ff0fe405a7db61649c78a3bbb	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-raw-trace-id-in-string.md	remaining-tree-operational-source-or-fixture	-	100644	899dc5e1b2f68888b0e7b87ccf6631b6f349fdac	26f9a4fada2a2d5a5057e583710be07660b3d57226a8119fe5b792a3315182de	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-stale-digest.md	remaining-tree-operational-source-or-fixture	-	100644	08a9adfa4c0fcc82d85a48ba1f4d5ffe91f0a884	c8a0fe776baeee17a105b8a2197f59002ef33a043e47ae10a7eeeeff4b36d180	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-target-kind-mismatch.md	remaining-tree-operational-source-or-fixture	-	100644	1edd1f0445ec7fbe7920e3cb6ab92b717d23e107	b836334f867aff7de563b891b1d8525e7e522154b4e9b79243d0b0e4fea66297	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-target-marker-mismatch.md	remaining-tree-operational-source-or-fixture	-	100644	b68925a48c419527ec6d55e69071ecee8b66301b	7a6667a29ef785eafdcff877c88358cf88c35c5e423cbf308772474b7a30185b	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-target-marker-value-kind-mismatch.md	remaining-tree-operational-source-or-fixture	-	100644	02a1e6776a96ab2880bf6f4c4125ab4f952e3a58	b200e76b725435b6558e0389d67f74f913db9101d5092d2f9ab9f6096a54e2d9	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-timestamp-offset-drift.md	remaining-tree-operational-source-or-fixture	-	100644	131a522e4c7177578fd06ff1b3468eb58d419205	64f826c7f984fac3ec28443874ddd2abee0e2652715f0ccecd567ea88985c196	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-unevaluated-property.md	remaining-tree-operational-source-or-fixture	-	100644	8c153606198e15abc61a3ff5a3758343208c76cc	28a36a84bbf836e3104be659fbf78231a6023a011499944707956da8c60f8f3e	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-upsert-probe-stale-freshness-fresh-digest.md	remaining-tree-operational-source-or-fixture	-	100644	4015f53df729bd75312ef5a36390d32811432f63	3736fcc753925c588339d46c6faf169844534e0949e8568e11f7dc26c0ce83b9	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/invalid-yaml-payload-rejected.md	remaining-tree-operational-source-or-fixture	-	100644	275fbc5b3c0675f5f8a0c4cb09b36395c8873e2d	d00e5d1c4269ade4c41b325eb658ee4fd68b62659ba2189113e4e165f0df9397	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/valid-fixture-only.md	remaining-tree-operational-source-or-fixture	-	100644	8777b6c2e471aa2c7e1b29f6d5d74d5efcc510c6	af4cf84ef84d7505d9bb44c3a53cf6c3c615a8f26ee7f2ee9512cbd99c110404	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/valid-key-order-permuted.md	remaining-tree-operational-source-or-fixture	-	100644	cdc14d224be627e4d2e34c3f5b9c7f8f3af7de9e	9ee01c8270b172f0ef568e17d071e81651d877390c39e732910d2d1c205af5b3	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/cloud-pilot-success-result/valid-unicode-nfc-nfd-equivalent.md	remaining-tree-operational-source-or-fixture	-	100644	e82f022e84d97da7493fbf539ef86bfff275c30d	c25b92e817ff94f43cc37de24eca516e709a3a0780e68649f9130743724e7b44	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/codex/exec-jsonl.ndjson	remaining-tree-operational-source-or-fixture	-	100644	7e84b4d4b63d3dac6204247b6972d548331e50fa	68bba87bffdac61e060fc42617a141bbaf16dfd85b232dbdcaaf0060dfcef34a	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/codex/positive_fixture.json	remaining-tree-operational-source-or-fixture	-	100644	4cd9132c5a4571f2258569ea2ecd1e3c720637ef	e5f628270efad90141a751e50cb39c9b73852000313ab0e90fbdd9361c2db4fb	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/codex/public_checkpoint_enabled.json	remaining-tree-operational-source-or-fixture	-	100644	1dd7b65f1ce9f6347c0f985e2c4c073b1d40d087	d4d17021dc12bd9e1163bd4a2efba28aaac63dc7ff5875beb0d9e5d48a5407e1	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/codex/unknown_visibility_mapping.json	remaining-tree-operational-source-or-fixture	-	100644	d7a434e2bf7081d950f876162927123af1e28ac6	3f88229e440517b3d566d03aae7c4b8d8075091824bc01a33ce5d926876f7980	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/context-mode/fake_home/.claude/settings.json	remaining-tree-operational-source-or-fixture	-	100644	33dcef3d63f165d5f1143ef9e7ec191b84d61e2c	facc9540d0da1f409bf9f0c02d48147707d44f1908ab9ea9f1833fe0822b1126	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/context-mode/fake_home/.config/gh/hosts.yml	remaining-tree-operational-source-or-fixture	-	100644	724c6a735ac69872574409e838020aeaa5f3c03e	9481d0a1c74806bd7a46f522039a93f304718504ddd3631edbc5b09ca27d92a5	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/context-mode/fake_home/.ssh/id_ed25519	remaining-tree-operational-source-or-fixture	-	100644	88b17f9158dd1860c4d43a42fcf7549aa56f4a58	f82b4a9ee15e607fdbd15b6e2c26741360e55a8dc55f59d3f86f873eb48ca3da	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/context-mode/fixture.env	remaining-tree-operational-source-or-fixture	-	100644	6d7db991f9e781c9ddaa81a3f0b96ef065688666	cf5f963eee3bae7f1eadffb839e30419808cceb8520d790ce7c041cab1db8597	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/context-mode/public-note.md	remaining-tree-operational-source-or-fixture	-	100644	bebaf074c1367fb18a9c7a00d8f3628d4274bed0	3e3158df045b9f8e731f68753ca2d6a6342f9a8bfea2833ff7ceb39da10250b2	追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	tests/fixtures/create-issue/allowed-paths.txt	identical-active-blob	tests/fixtures/create-issue/allowed-paths.txt	100644	a77ecbb16397a89ea480a9b692cf2bbaa514795f		追跡ツリーから撤去（元履歴保持）
+同一内容移管済み	tests/fixtures/create-issue/parent_body_with_child_issues.md	identical-active-blob	tests/fixtures/create-issue/parent_body_with_child_issues.md	100644	88873b220308251243131a57c4ac4590f19881b5		追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/issue-body/vc_canonical_valid.md	remaining-tree-operational-source-or-fixture	-	100644	168b58b301282e6c20aaa5bee6ec24254d9587c0	acfddbfeab3e5cbac71553dcb3cd7c2e4eea948ef54f3193c7b3bbfb51bcb4e7	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/issue-body/vc_colon_marker.md	remaining-tree-operational-source-or-fixture	-	100644	3352905e390c8df768bef20df890f9003a5e46ac	90cf9f0ff664abac41bf111bdba0d2994984c11ade96efc364396aafd1c4a597	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/issue-body/vc_grouped_marker.md	remaining-tree-operational-source-or-fixture	-	100644	7cb486d373755aea200ff5c41e91c1c084ca5863	fe95f1467532bce3f9c104d53f5a3299c36890e11bab1d3a3e1f89d96a56e7fc	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/issue-body/vc_inline_backtick.md	remaining-tree-operational-source-or-fixture	-	100644	42518107f060c1a0ac7ddfca610bd9a8cbe8cb0a	dd0d8c78ce8c6950fd63616cdc3af6547d5281f2fdff4b621ba02c0c1cd107c7	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/issue-body/vc_inline_suffix.md	remaining-tree-operational-source-or-fixture	-	100644	314dd3b8b7ea4d436be11fc03529e577ebad7b61	44595fc69ed1563ee40b513817f79b37fdf4a213eaecb9c8041cebef57bc3b25	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/issue-body/vc_non_dollar_command.md	remaining-tree-operational-source-or-fixture	-	100644	40d4c0283c8323b7c10ddb2ec69694fc68c181dd	831a3c2cfdf9d9c4450511a3d7f5d5452ec4f342e35bca91ba02830673a2f3de	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/issue-body/vc_unlabeled_fence.md	remaining-tree-operational-source-or-fixture	-	100644	c33bc6e4a5b717020de8614086e8cf1fd631a0ea	b407a5dc8772050dc9970b457bd22744f3add584456b4fed15d4ffec25269b8d	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/issue-finalize/ac_results_all_applicable.json	remaining-tree-operational-source-or-fixture	-	100644	21536b934acd46e3c1353cc93609e3d5700897e2	a03d3f3a02348bbf759f496d6b57bd51aa4968e28797d5f1cea9283019676c13	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/issue-finalize/ac_results_with_pre_existing_failure.json	remaining-tree-operational-source-or-fixture	-	100644	a11857c00e66205cf146b6c12bf72516b736fe78	4e922b23c107cbf647ed9aa0655f7e4bb4e3fced3deb469650532e7accfea4f2	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/issue-finalize/evidence_body_sample.md	remaining-tree-operational-source-or-fixture	-	100644	ab79db9c33024756b725c91d7c30d84a805a22e8	ea27e96e4c006882d8e6c19fe50e8c4f71bb2f6e27dc102c02491df4adc837f8	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	tests/fixtures/roadmap-refs/absolute-path.md	game-source-spec-test-or-asset	-	100644	aca566c3f303018fd2cdca418ec99880c1b14c8b		保持・必要箇所の参照整理
+ゲーム側残置	tests/fixtures/roadmap-refs/directory.md	game-source-spec-test-or-asset	-	100644	edf5d43f04f50531d288b710f694cbfbdb34e04b		保持・必要箇所の参照整理
+ゲーム側残置	tests/fixtures/roadmap-refs/duplicate-destination.md	game-source-spec-test-or-asset	-	100644	e117fc206485394f9de36e033662f579f920f7d4		保持・必要箇所の参照整理
+ゲーム側残置	tests/fixtures/roadmap-refs/duplicate-key.md	game-source-spec-test-or-asset	-	100644	88366e0ee93cb68a3339cd9b7c4996873c3c8415		保持・必要箇所の参照整理
+ゲーム側残置	tests/fixtures/roadmap-refs/empty-description.md	game-source-spec-test-or-asset	-	100644	28c86eb9fcbc4a1126e1abbde18508264152d915		保持・必要箇所の参照整理
+ゲーム側残置	tests/fixtures/roadmap-refs/fragment.md	game-source-spec-test-or-asset	-	100644	51ae6d6fefa952b092b9e7fb7b1db7d4a70eea43		保持・必要箇所の参照整理
+ゲーム側残置	tests/fixtures/roadmap-refs/malformed-yaml.md	game-source-spec-test-or-asset	-	100644	1bf798f1aa11a3af23ec3e909a13d81b984b73f2		保持・必要箇所の参照整理
+ゲーム側残置	tests/fixtures/roadmap-refs/malformed.md	game-source-spec-test-or-asset	-	100644	98fa2b59184b1f3f4c68b7c1f7c95b4f3e78b561		保持・必要箇所の参照整理
+ゲーム側残置	tests/fixtures/roadmap-refs/missing-target.md	game-source-spec-test-or-asset	-	100644	f62c223733cdf41a2d466d09ded0a644818a3b2c		保持・必要箇所の参照整理
+ゲーム側残置	tests/fixtures/roadmap-refs/obsolete-movement-projectile-split.md	game-source-spec-test-or-asset	-	100644	44cfa4a9aead56e47abf63aa66e50aa90db1f4b4		保持・必要箇所の参照整理
+ゲーム側残置	tests/fixtures/roadmap-refs/root-escape.md	game-source-spec-test-or-asset	-	100644	eb15a984708a8bb3ad64b028767553dd05bfb5ff		保持・必要箇所の参照整理
+ゲーム側残置	tests/fixtures/roadmap-refs/stale-alias.md	game-source-spec-test-or-asset	-	100644	7c6156b2bc9dd4238c48cd0c15f506a5992b68ee		保持・必要箇所の参照整理
+ゲーム側残置	tests/fixtures/roadmap-refs/url.md	game-source-spec-test-or-asset	-	100644	7bc6b9f65a386e8a7092d510f428ddf1227d7634		保持・必要箇所の参照整理
+ゲーム側残置	tests/fixtures/roadmap-refs/valid.md	game-source-spec-test-or-asset	-	100644	9cf60327ee08dc6021de9d8c6a5c00efd680b0ea		保持・必要箇所の参照整理
+保全	tests/fixtures/valid_implementation_body.md	remaining-tree-operational-source-or-fixture	-	100644	b82064f53479170fcbe81f6c9330cd240f6763e5	1a76e22ba87ea2fc6603c14b19b7efab0fe108b7db14d15c9da60c813deae403	追跡ツリーから撤去（元履歴保持）
+保全	tests/fixtures/valid_research_body.md	remaining-tree-operational-source-or-fixture	-	100644	dedbcb10f74863a6ac29f2e2cffa221e53abf59f	825bc696a59bca36c2a8ac003ef558dee607275ae3e12ccceea275456797aaab	追跡ツリーから撤去（元履歴保持）
+ゲーム側残置	tests/hud-controller.test.ts	unit-test-imports-game-source	-	100644	99ccf0f51a0dca081144fe11fbb2ebffc939c750		保持・必要箇所の参照整理
+ゲーム側残置	tests/input-bindings.test.ts	unit-test-imports-game-source	-	100644	0c4e159c644c40024379497723218a8feb5af00a		保持・必要箇所の参照整理
+ゲーム側残置	tests/input-mapper.test.ts	unit-test-imports-game-source	-	100644	f35a5d6f822f1ef02673b6de56f0642ed2a73a1f		保持・必要箇所の参照整理
+ゲーム側残置	tests/main-loop.test.ts	unit-test-imports-game-source	-	100644	c7eec2895d88d765b221ac74e636d51fc4727b4b		保持・必要箇所の参照整理
+ゲーム側残置	tests/movement-system.test.ts	unit-test-imports-game-source	-	100644	e823395afc3f5ac646651d4bc1cc8333c8eb9115		保持・必要箇所の参照整理
+ゲーム側残置	tests/phase-transition-system.test.ts	unit-test-imports-game-source	-	100644	fee9a5999d675cc4976e3937d5e441da8ab47abc		保持・必要箇所の参照整理
+ゲーム側残置	tests/player-facing-hp-policy.test.ts	unit-test-imports-game-source	-	100644	d85aa897bea6fd9b6fa5a8f499d3a0a9f5723d1d		保持・必要箇所の参照整理
+ゲーム側残置	tests/playtest-evidence-semantics.test.ts	unit-test-imports-game-source	-	100644	65ea364d78f6f548ad020d6c2c157466e11a0d23		保持・必要箇所の参照整理
+ゲーム側残置	tests/playtest-evidence.test.ts	unit-test-imports-game-source	-	100644	97d2fee01dbdd4a39b1d442dafef146ed7d6d427		保持・必要箇所の参照整理
+ゲーム側残置	tests/product-pause.test.ts	unit-test-imports-game-source	-	100644	5450e81dd3298613d5194960c720bcba82715ed9		保持・必要箇所の参照整理
+ゲーム側残置	tests/progressionSnapshot.test.ts	unit-test-imports-game-source	-	100644	553ad3069bcfd87d37ae56cbb204032cfe8dacf4		保持・必要箇所の参照整理
+ゲーム側残置	tests/projectile-system.test.ts	unit-test-imports-game-source	-	100644	954cb55fac851f29156b86348762edf81609861e		保持・必要箇所の参照整理
+ゲーム側残置	tests/render/renderUtils.test.ts	game-source-spec-test-or-asset	-	100644	5aa809392af518f6fc1e9a3455a642078b94aae7		保持・必要箇所の参照整理
+ゲーム側残置	tests/reward-system.test.ts	unit-test-imports-game-source	-	100644	bce857e7459781cce81878a23a46ddeb15ef944e		保持・必要箇所の参照整理
+ゲーム側残置	tests/sortie-system.test.ts	unit-test-imports-game-source	-	100644	3372cd9151f1bf427a1ce7d850061d43f1c11024		保持・必要箇所の参照整理
+ゲーム側残置	tests/state/command-intent-buffer.test.ts	game-source-spec-test-or-asset	-	100644	51740d45a09af46ffdaf94646874f4917dcd3b05		保持・必要箇所の参照整理
+ゲーム側残置	tests/storage.test.ts	unit-test-imports-game-source	-	100644	8c6396ee74809b12088c223766beed3032816ec1		保持・必要箇所の参照整理
+ゲーム側残置	tests/systems/ally-behavior-system.test.ts	game-source-spec-test-or-asset	-	100644	ebfdd7ac4a17e110f89951172415b88d67f9a7c8		保持・必要箇所の参照整理
+ゲーム側残置	tests/systems/enemy-ai-taxonomy-compatibility.test.ts	game-source-spec-test-or-asset	-	100644	2cb36afa51d19ac7cf73af5ff3acec4d2f5d7862		保持・必要箇所の参照整理
+ゲーム側残置	tests/systems/sortie-enemy-taxonomy-compatibility.test.ts	game-source-spec-test-or-asset	-	100644	398423d0e24afd2087facb838d8270fc52d3571d		保持・必要箇所の参照整理
+ゲーム側残置	tests/systems/targeting-system.test.ts	game-source-spec-test-or-asset	-	100644	7c2bece47e07cbf8272af5f6592cc302c2976c45		保持・必要箇所の参照整理
+ゲーム側残置	tests/upgrade-definitions.test.ts	unit-test-imports-game-source	-	100644	55b85189b55bcf921172b127e4fe744c7dc57d06		保持・必要箇所の参照整理
+ゲーム側残置	tests/upgrade-system.test.ts	unit-test-imports-game-source	-	100644	c4dbc9e713a4c65bdb1b107a0df97bc3cb48ec40		保持・必要箇所の参照整理
+ゲーム側残置	tests/vitest-test-discovery-policy.test.ts	game-test-discovery-or-build-boundary	-	100644	a75518d8cae9ab4d90d427b0b0626f6af57dd59b		保持・必要箇所の参照整理
+ゲーム側残置	tsconfig.json	game-build-dev-environment	-	100644	1ab38c85c5c279c70aa859036a64129a6c4d7ef4		保持・必要箇所の参照整理
+ゲーム側残置	uv.lock	game-build-dev-environment	-	100644	090588a760d6027d4861e2f9e0eaa2bfbad0c1ee		保持・必要箇所の参照整理
+ゲーム側残置	vite.config.ts	game-build-dev-environment	-	100644	16fdded450b256206c1a225e0660f66d1faea786		保持・必要箇所の参照整理
+ゲーム側残置	vitest.visual.config.ts	game-build-dev-environment	-	100644	20245110271ead8d86240d449fc4092a92d2c1fc		保持・必要箇所の参照整理
