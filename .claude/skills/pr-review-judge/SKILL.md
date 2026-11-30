@@ -59,7 +59,9 @@ D13 時点の方針: `disable-model-invocation: true` は維持する。Claude �
 
 **手順**: 上記「Manual Read-only Review (D13)」の M1→M8（M5 (a)(b) と M6 の manual 適用条件を含む）を **同じ順序・同じ禁止事項で** 実行する。M1〜M8 を省略・並べ替えしない。PR 番号が無い・複数 PR・PR が存在しない場合は何もせず `insufficient_context` で停止する。
 
-**caller の事前準備**: 対象 worktree で M4 に定める比較 objects を準備し、PR の固定 HEAD にある本 Skill の blob が起動時に preload される実行コンテキストで dispatch する。Reviewer は M1 の HEAD に対する preload の出所と M4 の object binding を照合する。旧 preload、後から本ファイルを読むだけの代用、必要な権限や照合を省く経路は認めない。出所・権限が確認できなければ未検証で停止する。
+**caller の事前準備**: 対象 PR の固定 HEAD と実行 worktree を照合し、当該 HEAD の Skill と `pr-reviewer` Agent 定義（`skills:` の指定を含む）がそのコンテキストに配置されていることを確認する。M4 の比較 objects を準備し、そこで明示 dispatch する。実 preload 本文は既存のローカル transcript 等で容易に決定論的照合ができる場合だけ caller が照合する。取得不能なら未観測と記録し、追加計測や再実行は要求しない。旧 Skill の使用や対象不一致が明らかな場合は正規レビューとして扱わず、後からのファイル読取で preload を代用しない。
+
+**Reviewer の責務**: M1 の対象 binding と M4 の object binding を含む M1〜M8 の独立審査に集中する。preload の出所を自己証明する必要はなく、その観測証跡がないことだけを理由に審査を止めない。明確な旧 Skill・対象不一致・実効 permission 拒否は既存の停止条件に従う。
 
 **native 証跡の責務**: dispatch 元は既存の入力で単一 PR を指定する。親の raw ページの手渡しは不要で、Reviewer 自身が M3 で取得した fresh な応答だけを native 判定に使う。適用時は M8 でも自ら fresh 取得して再確認する。D13 と同じ固定 query・照合・停止条件を適用する。
 
